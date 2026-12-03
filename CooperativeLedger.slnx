@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CooperativeLedger.Application/CooperativeLedger.Application.csproj" />
+    <Project Path="src/CooperativeLedger.Desktop/CooperativeLedger.Desktop.csproj" />
+    <Project Path="src/CooperativeLedger.Domain/CooperativeLedger.Domain.csproj" />
+    <Project Path="src/CooperativeLedger.Infrastructure/CooperativeLedger.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CooperativeLedger.Desktop.Smoke/CooperativeLedger.Desktop.Smoke.csproj" />
+    <Project Path="tests/CooperativeLedger.Tests/CooperativeLedger.Tests.csproj" />
+  </Folder>
+</Solution>

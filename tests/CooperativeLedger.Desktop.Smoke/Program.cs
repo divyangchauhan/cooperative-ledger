@@ -1,0 +1,132 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using CooperativeLedger.Application;
+using CooperativeLedger.Desktop;
+using CooperativeLedger.Infrastructure;
+
+namespace CooperativeLedger.Desktop.Smoke;
+
+internal static class Program
+{
+    private static int checks;
+    // In-process WPF integration checks using synthetic accounts, never the operator's data.
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "CooperativeLedger.Desktop.Smoke", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        var ledger = new LedgerApplication(new SqliteLedgerStore(Path.Combine(folder, "ledger.sqlite")), new ExcelLedgerExporter());
+        var wpf = new System.Windows.Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        wpf.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CooperativeLedger.Desktop;component/Theme.xaml", UriKind.Relative) });
+        var window = new MainWindow(ledger, folder);
+        var result = 0;
+        window.Loaded += async (_, _) =>
+        {
+            try
+            {
+                await Capture(window, "setup");
+                Control<TextBox>(window, "SocietyInput").Text = "Synthetic Housing Society";
+                Control<TextBox>(window, "UsernameInput").Text = "admin";
+                Control<PasswordBox>(window, "PasswordInput").Password = "synthetic-admin-password";
+                Control<PasswordBox>(window, "ConfirmPasswordInput").Password = "synthetic-admin-password";
+                await Click(window, "Create administrator");
+                Require(Control<TabControl>(window, "Workspace").Visibility == Visibility.Visible, "Setup opens member register");
+                Control<TextBox>(window, "MemberIdInput").Text = "0012";
+                Control<TextBox>(window, "MemberNameInput").Text = "Asha Shah";
+                Control<DatePicker>(window, "JoiningDateInput").SelectedDate = new DateTime(2020, 2, 29);
+                await Click(window, "Save member");
+                Require(Control<DataGrid>(window, "MembersGrid").Items.Count == 1, "Member saved and listed");
+                Control<TextBox>(window, "MemberIdInput").Text = "0012";
+                Control<TextBox>(window, "MemberNameInput").Text = "Duplicate";
+                await Click(window, "Save member");
+                Require(Control<TextBlock>(window, "StatusText").Text.Contains("already in use", StringComparison.Ordinal), "Duplicate ID feedback");
+                // Restore the empty editor directly so this test does not interact with a native confirmation dialog.
+                Control<TextBox>(window, "MemberIdInput").Clear(); Control<TextBox>(window, "MemberNameInput").Clear();
+                Control<DatePicker>(window, "JoiningDateInput").SelectedDate = DateTime.Today;
+                var grid = Control<DataGrid>(window, "MembersGrid"); grid.SelectedIndex = 0;
+                await Click(window, "Edit selected");
+                Require(Control<TextBox>(window, "MemberIdInput").Text == "0012", "Leading zeros in editor");
+                Control<TextBox>(window, "MemberNameInput").Text = "Asha S. Shah";
+                await Click(window, "Save member");
+                Control<TextBox>(window, "SearchInput").Text = "asha";
+                await Click(window, "Search");
+                Require(grid.Items.Count == 1, "Case-insensitive name search");
+                var tabs = Control<TabControl>(window, "Workspace"); tabs.SelectedIndex = 2; window.UpdateLayout();
+                Control<TextBox>(window, "StaffUsernameInput").Text = "operator";
+                Control<PasswordBox>(window, "StaffPasswordInput").Password = "synthetic-staff-password";
+                Control<PasswordBox>(window, "StaffConfirmInput").Password = "synthetic-staff-password";
+                await Click(window, "Create staff account");
+                Require(Control<DataGrid>(window, "StaffGrid").Items.Count == 2, "Staff account creation");
+                await Capture(window, "administrator-accounts");
+                await Click(window, "Sign out");
+                Control<TextBox>(window, "UsernameInput").Text = "operator";
+                Control<PasswordBox>(window, "PasswordInput").Password = "wrong-password";
+                await Click(window, "Sign in");
+                Require(Control<TextBlock>(window, "StatusText").Text.Contains("incorrect", StringComparison.Ordinal), "Invalid login feedback");
+                Control<PasswordBox>(window, "PasswordInput").Password = "synthetic-staff-password";
+                await Click(window, "Sign in");
+                Require(Control<TabControl>(window, "Workspace").Visibility == Visibility.Visible, "Staff sign-in");
+                Require(Control<StackPanel>(window, "AdminAccountsPanel").Visibility == Visibility.Collapsed, "Staff cannot see account administration");
+                Require(Control<StackPanel>(window, "RestorePanel").Visibility == Visibility.Collapsed, "Staff cannot see restore");
+                Require(Control<DataGrid>(window, "MembersGrid").Items.Count == 1, "Records persist across sign-out");
+                window.Width = 980; window.Height = 660; window.UpdateLayout();
+                var save = Button(window, "Save member"); var cancel = Button(window, "Cancel");
+                var saveBottom = save.TransformToAncestor(window).Transform(new Point(0, save.ActualHeight)).Y;
+                var cancelBottom = cancel.TransformToAncestor(window).Transform(new Point(0, cancel.ActualHeight)).Y;
+                Require(saveBottom < window.ActualHeight && cancelBottom < window.ActualHeight, "Save and Cancel fit the minimum window");
+                await Capture(window, "members-minimum-window");
+                tabs.SelectedIndex = 1; window.UpdateLayout(); await Capture(window, "backup-export-minimum-window");
+                tabs.SelectedIndex = 0;
+                Console.WriteLine($"PASS: {checks} WPF interaction/layout checks.");
+                Console.WriteLine("Synthetic data folder: " + folder);
+                if (args.Contains("--inspect")) { window.Closed += (_, _) => wpf.Shutdown(); return; }
+            }
+            catch (Exception error) { Console.Error.WriteLine(error); result = 1; }
+            window.Close(); wpf.Shutdown();
+        };
+        wpf.Run(window);
+        return result;
+    }
+
+    private static T Control<T>(Window window, string name) where T : FrameworkElement => (T)window.FindName(name);
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i); yield return child;
+            foreach (var descendant in Descendants(child)) yield return descendant;
+        }
+    }
+    private static Button Button(Window window, string content) => Descendants(window).OfType<Button>().Single(b => b.IsVisible && b.Content as string == content);
+    private static async Task Click(Window window, string content)
+    {
+        window.UpdateLayout();
+        Button(window, content).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+        var timeout = DateTime.UtcNow.AddSeconds(15);
+        do
+        {
+            await Task.Delay(20);
+            if (DateTime.UtcNow > timeout) throw new TimeoutException("UI operation did not finish: " + content);
+        } while (!Control<Grid>(window, "ContentRoot").IsEnabled);
+        window.UpdateLayout();
+    }
+    private static void Require(bool value, string scenario)
+    {
+        if (!value) throw new InvalidOperationException(scenario + " failed.");
+        checks++;
+        Console.WriteLine("PASS: " + scenario);
+    }
+    private static async Task Capture(Window window, string name)
+    {
+        await window.Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        window.UpdateLayout();
+        var target = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        target.Render(window);
+        var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(target));
+        Directory.CreateDirectory("artifacts/ui");
+        using var file = File.Create($"artifacts/ui/{name}.png"); encoder.Save(file);
+    }
+}
