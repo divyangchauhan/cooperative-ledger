@@ -130,22 +130,60 @@ internal static class Program
                 Require(historyGrid.Items.Count == 10, "Pending-only history hides paid periods and retains unposted ones");
                 Require(historyGrid.ActualHeight >= 100, "History table fits the minimum window");
                 await Capture(historyWindow, "history-minimum-window"); historyWindow.Close();
-                var testLoan = ledger.RecordLoan(testSession, Guid.NewGuid(), historyMember.Id, "00001", 100000, 12, new(2024, 1, 1), new(2024, 1, 10), CooperativeLedger.Domain.LoanFrequency.Monthly,
-                    firstInstallmentOn: new(2024, 2, 1), agreedInstallment: 5000);
+                var loanMember = ledger.SaveMember(testSession, null, "L0012", "Meera Shah", new(2026, 1, 1));
+                var arun = ledger.SaveMember(testSession, null, "L0018", "Arun Patel", new(2026, 1, 1));
+                var farah = ledger.SaveMember(testSession, null, "L0024", "Farah Khan", new(2026, 1, 1));
+                var testLoan = ledger.RecordLoan(testSession, Guid.NewGuid(), loanMember.Id, "LN-0001", 100000, 12, new(2026, 1, 1), new(2026, 1, 1), CooperativeLedger.Domain.LoanFrequency.Monthly,
+                    firstInstallmentOn: new(2026, 2, 1), agreedInstallment: 5000);
+                ledger.EnableMonthlyLoan(testSession, testLoan.Id);
+                ledger.RecordLoanPayment(testSession, Guid.NewGuid(), testLoan.Id, new(2026, 2, 10), 5000, "R-1048");
+                ledger.RecordLoanPayment(testSession, Guid.NewGuid(), testLoan.Id, new(2026, 3, 1), 500, "R-1050");
+                ledger.RecordLoan(testSession, Guid.NewGuid(), arun.Id, "LN-0002", 60000, 10, new(2026, 1, 1), new(2026, 1, 1), CooperativeLedger.Domain.LoanFrequency.Monthly);
+                ledger.RecordLoan(testSession, Guid.NewGuid(), farah.Id, "LN-0003", 80000, 12, new(2026, 1, 1), new(2026, 1, 1), CooperativeLedger.Domain.LoanFrequency.Yearly);
+                var paidLoan = ledger.RecordLoan(testSession, Guid.NewGuid(), loanMember.Id, "LN-0004", 25000, 0, new(2026, 1, 1), new(2026, 1, 1), CooperativeLedger.Domain.LoanFrequency.Monthly,
+                    firstInstallmentOn: new(2026, 2, 1), agreedInstallment: 5000);
+                ledger.EnableMonthlyLoan(testSession, paidLoan.Id); ledger.RecordLoanPayment(testSession, Guid.NewGuid(), paidLoan.Id, new(2026, 1, 2), 25000, "Final receipt");
                 tabs.SelectedIndex = 4; await Task.Delay(100); window.UpdateLayout();
-                var loans = Descendants(window).OfType<DataGrid>().Single(g => g.Name == "LoansGrid");
-                Console.WriteLine($"Loan table height {loans.ActualHeight}, rows {loans.Items.Count}");
-                await Capture(window, "loans-minimum-window");
-                Require(loans.ActualHeight >= 100 && loans.Items.Count == 1, "Loan register shows saved terms at the minimum window");
-                var loanDetails = Button(window, "View loan details");
-                Require(loanDetails.TransformToAncestor(window).Transform(new Point(0, loanDetails.ActualHeight)).Y < window.ActualHeight, "Loan details button fits the minimum window");
-                await Capture(window, "loans-minimum-window");
-                ledger.EnableMonthlyLoan(testSession, testLoan.Id); ledger.PostLoanInterest(testSession, testLoan.Id, new(2024, 1, 31));
-                var loanWindow = new LoanLedgerWindow(ledger, testSession, ledger.SearchLoans(testSession).Single()) { Owner = window, Width = 980, Height = 660 };
+                Control<DatePicker>(window, "RegisterDate").SelectedDate = new DateTime(2026, 3, 15);
+                var loans = Control<DataGrid>(window, "LoansGrid");
+                window.Width = 1180; window.Height = 900; window.UpdateLayout();
+                await Capture(window, "loans-layout-b-register");
+                Require(loans.Items.Count == 4, "Loan register includes active, setup, yearly and zero posted debt records");
+                Control<ComboBox>(window, "LoanFilter").SelectedIndex = 1;
+                Require(loans.Items.Count == 1, "Overdue filter uses posted balances at the register date");
+                Control<TextBox>(window, "LoanSearch").Text = "LN-0001";
+                await Click(window, "Open loan");
+                Require(Control<TextBlock>(window, "PrincipalTotal").Text.Contains("96,019.18") && Control<TextBlock>(window, "OverdueTotal").Text.Contains("4,500.00"), "Detail summary matches the approved monthly example");
+                await Capture(window, "loans-layout-b-detail");
+                CaptureElement((FrameworkElement)Control<ScrollViewer>(window, "DetailScroll").Content, "loans-layout-b-full-card");
+                var receiptCount = ledger.GetLoanHistory(testSession, testLoan.Id).Count;
+                await CaptureDialog(window, "Record payment", "Loan payment", "loans-layout-b-receipt");
+                Require(ledger.GetLoanHistory(testSession, testLoan.Id).Count == receiptCount, "Opening and cancelling the receipt form leaves loan history unchanged");
+                Control<TabControl>(window, "LoanTabs").SelectedIndex = 1; window.UpdateLayout(); await Capture(window, "loans-layout-b-history");
+                Control<TabControl>(window, "LoanTabs").SelectedIndex = 2; window.UpdateLayout(); await Capture(window, "loans-layout-b-terms");
+                Control<TabControl>(window, "LoanTabs").SelectedIndex = 0;
+                window.Width = 980; window.Height = 660; window.UpdateLayout(); await Capture(window, "loans-layout-b-minimum-detail");
+                Button(window, "Record payment").BringIntoView(); window.UpdateLayout();
+                Require(Button(window, "Record payment").TransformToAncestor(window).Transform(new Point(0, 0)).Y < window.ActualHeight, "Scrolling reveals the receipt action at the minimum window");
+                await Capture(window, "loans-layout-b-minimum-actions");
+                await Click(window, "← Back to loan register");
+                Require(Control<TextBox>(window, "LoanSearch").Text == "LN-0001" && Control<ComboBox>(window, "LoanFilter").SelectedIndex == 1, "Back preserves register search and status filter");
+                Control<TextBox>(window, "LoanSearch").Clear(); Control<ComboBox>(window, "LoanFilter").SelectedIndex = 2;
+                Require(loans.Items.Count == 2, "Setup filter includes unsupported yearly and unconfigured monthly loans");
+                loans.SelectedItem = loans.Items.Cast<LoanRegisterRow>().Single(r => r.Reference == "LN-0003");
+                loans.RaiseEvent(new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice, PresentationSource.FromVisual(loans), 0, System.Windows.Input.Key.Enter) { RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent });
+                window.UpdateLayout();
+                Require(!Control<Button>(window, "PaymentButton").IsEnabled && !Control<Button>(window, "InterestButton").IsEnabled && Control<TabItem>(window, "TermsTab").IsSelected, "Yearly loan shows terms and disables posting actions");
+                await Capture(window, "loans-layout-b-yearly");
+                await Click(window, "← Back to loan register");
+                Control<ComboBox>(window, "LoanFilter").SelectedIndex = 3; await Click(window, "Open loan");
+                Require(!Control<Button>(window, "PaymentButton").IsEnabled, "Zero posted debt disables another payment");
+                await Click(window, "← Back to loan register"); Control<ComboBox>(window, "LoanFilter").SelectedIndex = 0;
+                await Capture(window, "loans-layout-b-minimum-register");
+                Require(loans.ActualHeight >= 100, "Loan register remains usable at the minimum window");
+                var loanWindow = new LoanLedgerWindow(ledger, testSession, ledger.SearchLoans(testSession).Single(l => l.Loan.Id == testLoan.Id), new(2026, 3, 15)) { Owner = window, Width = 980, Height = 660 };
                 loanWindow.Show(); await Task.Delay(100); loanWindow.UpdateLayout();
-                Require(Control<DataGrid>(loanWindow, "LoanInstallments").ActualHeight >= 100, "Monthly installment table fits the minimum window");
-                var loanPayment = Button(loanWindow, "Record loan payment");
-                Require(loanPayment.TransformToAncestor(loanWindow).Transform(new Point(0, loanPayment.ActualHeight)).Y < loanWindow.ActualHeight, "Loan payment button fits the minimum window");
+                Require(Control<DataGrid>(loanWindow, "LoanInstallments").Items.Count == 2, "Member-details shortcut uses the shared loan detail view");
                 await Capture(loanWindow, "loan-ledger-minimum-window"); loanWindow.Close();
                 var memberWindow = new MemberDetailsWindow(ledger, testSession, historyMember.Id) { Owner = window, Width = 980, Height = 660 };
                 memberWindow.Show(); await Task.Delay(100); memberWindow.UpdateLayout();
@@ -182,6 +220,7 @@ internal static class Program
                 Require(((DataGrid)navigationView.FindName("DuesGrid")).Items.Count == 0 && !((Button)navigationView.FindName("CalculateButton")).IsEnabled && ((StackPanel)navigationView.FindName("PaymentPanel")).Visibility == Visibility.Collapsed, "Empty search clears stale member actions");
                 ((TextBox)navigationView.FindName("MemberSearch")).Text = "";
                 Require(((DataGrid)navigationView.FindName("DuesGrid")).Items.Count > 0, "Clearing search restores member periods");
+                navigationView.ShowMember(historyMember.Id, new(2026,12,4));
                 var currentMember = ledger.SearchMembers(testSession).Single(m => m.Id == historyMember.Id);
                 ledger.SetMembership(testSession, currentMember.Id, currentMember.Terms with { StartDate = new DateOnly(2026,11,15), Basis = CooperativeLedger.Domain.BillingBasis.Anniversary }, currentMember.Revision);
                 Button(navigationWindow, "Refresh balances").RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
@@ -200,7 +239,7 @@ internal static class Program
         return result;
     }
 
-    private static T Control<T>(Window window, string name) where T : FrameworkElement => (T)window.FindName(name);
+    private static T Control<T>(Window window, string name) where T : FrameworkElement => window.FindName(name) as T ?? Descendants(window).OfType<T>().Single(e => e.Name == name);
     private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
     {
         for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
@@ -227,6 +266,32 @@ internal static class Program
         if (!value) throw new InvalidOperationException(scenario + " failed.");
         checks++;
         Console.WriteLine("PASS: " + scenario);
+    }
+    private static async Task CaptureDialog(Window owner, string action, string title, string name)
+    {
+        var captured = new TaskCompletionSource();
+        _ = owner.Dispatcher.BeginInvoke(new Action(async () =>
+        {
+            var dialog = System.Windows.Application.Current.Windows.Cast<Window>().Single(w => w.Title == title);
+            try
+            {
+                var deadline = DateTime.UtcNow.AddSeconds(5);
+                while (dialog.ActualWidth == 0 && DateTime.UtcNow < deadline) await Task.Delay(20);
+                await Capture(dialog, name); captured.SetResult();
+            }
+            catch (Exception error) { captured.SetException(error); }
+            finally { dialog.Close(); }
+        }));
+        Button(owner, action).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+        await captured.Task;
+    }
+    private static void CaptureElement(FrameworkElement element, string name)
+    {
+        element.UpdateLayout();
+        var target = new RenderTargetBitmap((int)Math.Ceiling(element.ActualWidth), (int)Math.Ceiling(element.ActualHeight), 96, 96, PixelFormats.Pbgra32);
+        target.Render(element);
+        var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(target));
+        using var file = File.Create($"artifacts/ui/{name}.png"); encoder.Save(file);
     }
     private static async Task Capture(Window window, string name)
     {

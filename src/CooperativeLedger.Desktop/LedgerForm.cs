@@ -41,7 +41,7 @@ internal sealed class LedgerForm : Window
             try { foreach (var date in dates) DateInput.Validate(date); submit(); submitted = true; DialogResult = true; }
             catch (Exception e)
             {
-                error.Text = e.Message;
+                error.Text = e.Message; error.Visibility = Visibility.Visible;
                 var target = namedFields.Select(item => (Key: item.Label.Replace(" in INR", "").Replace(" INR", "").Replace("Approved ", "").TrimEnd(' ', '%'), item.Field))
                     .OrderByDescending(item => item.Key.Length).FirstOrDefault(item => e.Message.Contains(item.Key, StringComparison.OrdinalIgnoreCase)).Field;
                 if (target is not null) { target.BringIntoView(); target.Focus(); if (target is TextBox text) text.SelectAll(); }
@@ -51,10 +51,51 @@ internal sealed class LedgerForm : Window
         Content = root;
         Loaded += (_, _) => firstField?.Focus();
     }
+    // Opt-in styling for the loan workspace. Existing forms retain their layout.
+    public void UseLoanLayout(string heading)
+    {
+        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CooperativeLedger.Desktop;component/LoanWorkspaceStyles.xaml", UriKind.Relative) });
+        Width = 560; Background = System.Windows.Media.Brushes.White; FontSize = 14;
+        Foreground = (System.Windows.Media.Brush)FindResource("Ink"); FontFamily = new System.Windows.Media.FontFamily("Arial");
+        error.Visibility = Visibility.Collapsed;
+        var root = (DockPanel)Content;
+        var footer = (StackPanel)root.Children[0];
+        var buttons = footer.Children.OfType<StackPanel>().Single();
+        var save = (Button)buttons.Children[0]; var cancel = (Button)buttons.Children[1];
+        buttons.Children.Clear(); buttons.HorizontalAlignment = HorizontalAlignment.Right;
+        buttons.Children.Add(cancel); buttons.Children.Add(save); save.Style = (Style)FindResource("Primary");
+        var title = new TextBlock { Text = heading, FontFamily = new System.Windows.Media.FontFamily("Georgia"), FontSize = 23, Margin = new(0, 0, 0, 12) };
+        DockPanel.SetDock(title, Dock.Top); root.Children.Insert(1, title);
+        context.FontWeight = FontWeights.Normal;
+        footer.Children.Remove(summary); fields.Children.Add(summary); summary.Visibility = Visibility.Collapsed;
+    }
+    public ComboBox Selection<T>(string label, IReadOnlyList<T> choices, string displayMember)
+    {
+        var field = Add(label, new ComboBox { ItemsSource = choices, SelectedIndex = 0, DisplayMemberPath = displayMember, MinHeight = 38, Padding = new(8) });
+        firstField ??= field; changed.Add(() => field.SelectedIndex != 0); return field;
+    }
+    public void Pair(Control first, Control second)
+    {
+        var firstLabel = fields.Children.OfType<Label>().Single(l => l.Target == first);
+        var secondLabel = fields.Children.OfType<Label>().Single(l => l.Target == second);
+        var index = Math.Min(fields.Children.IndexOf(firstLabel), fields.Children.IndexOf(secondLabel));
+        fields.Children.Remove(firstLabel); fields.Children.Remove(first); fields.Children.Remove(secondLabel); fields.Children.Remove(second);
+        var grid = new Grid(); grid.ColumnDefinitions.Add(new()); grid.ColumnDefinitions.Add(new());
+        var left = new StackPanel { Margin = new(0, 0, 6, 0) }; var right = new StackPanel { Margin = new(6, 0, 0, 0) };
+        left.Children.Add(firstLabel); left.Children.Add(first); right.Children.Add(secondLabel); right.Children.Add(second);
+        Grid.SetColumn(right, 1); grid.Children.Add(left); grid.Children.Add(right); fields.Children.Insert(index, grid);
+    }
+    public void Notice(string text, bool warning = false) => fields.Children.Add(new Border
+    {
+        Background = (System.Windows.Media.Brush)FindResource(warning ? "WarningPaper" : "Paper"), CornerRadius = new(6), Padding = new(12), Margin = new(0, 12, 0, 12),
+        Child = new TextBlock { Text = text, FontSize = 13, TextWrapping = TextWrapping.Wrap, LineHeight = 20, Foreground = (System.Windows.Media.Brush)FindResource(warning ? "WarningInk" : "Ink") }
+    });
     public void Hint(string text) => fields.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new(0, 0, 0, 12) });
     public void Context(string text) => context.Text = text;
     public void Summary(Func<string> text)
     {
+        if (summary.Parent == fields) { fields.Children.Remove(summary); fields.Children.Add(summary); }
+        summary.Visibility = Visibility.Visible;
         summary.Text = text();
         fields.AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler((_, _) => summary.Text = text()));
         fields.AddHandler(Selector.SelectionChangedEvent, new SelectionChangedEventHandler((_, _) => summary.Text = text()));

@@ -89,3 +89,16 @@ The visual pass passed 84 application tests, 39 WPF checks and the Release solut
 Live inspection of the user's open window could not run: both available desktop helpers failed with "failed to launch codex app-server: The system cannot find the path specified. (os error 3)". This pass used WPF-rendered captures instead. The earlier 18 native UI checks apply to the preceding implementation; the corrected package has not repeated that native run. Native calendar and year controls remain Windows controls, and the real screen retains filters omitted from the prototype.
 
 Corrected local package: `artifacts/portable/layout-a-visual`. Review screenshots are in `docs/reviews/membership-dues/`.
+
+
+## Loans option B, 4 December 2026
+
+Implemented locally on feature/loans-workspace-b, based on main at 21ed425 after membership PR 4. Tested on Windows 11 Home Single Language x64, build 26300, using .NET SDK 10.0.404. Windows 10 and 32-bit Windows were not tested.
+
+- The final Release solution build passed with zero warnings and errors. All 84 application tests passed. Financial operations and their worked-example expectations did not change.
+- All 46 WPF interaction and layout checks passed. Loan coverage includes register filters, the approved balance example, back navigation preserving search and filter, yearly terms, disabled posting actions, zero posted debt, cancellation without writes and the shared member-details shortcut. Captures cover 1180 by 900 and the 980 by 660 minimum window.
+- The final self-contained x64 build passed 14 real Windows UI Automation loan checks. These cover disbursement fields, full rate precision, duplicate references, cancelled entry, enabling the monthly policy, late and partial payments, extra principal, month closing and rejection of a closed-month receipt. Native evidence is in artifacts/windows-ui-20261204-231335.
+- Compared fresh HTML renders of option B with actual WPF renders of the register, full detail card, history, terms and receipt form. Review images are in docs/reviews/loans-workspace. The detail image renders the complete scroll content; it is not a claim that the whole card fits at minimum height. At smaller heights the card scrolls while navigation remains available.
+- The UI retains editable balance dates and native Windows date/dropdown controls. No posted debt replaces the prototype's Paid status because unposted interest can remain. The desktop navigation order stays consistent with the existing app.
+
+All checks used isolated synthetic data. The local portable build is artifacts/portable/loans-layout-b. The owner requested a PR after these checks. No release was published. Linear tools were unavailable; the scope is recorded in docs/specs/loans-workspace.md.

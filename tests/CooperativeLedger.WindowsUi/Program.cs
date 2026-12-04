@@ -48,6 +48,14 @@ internal static partial class Program
                 Fill("MemberIdInput", "0012"); Fill("MemberNameInput", "Asha Shah"); Fill("JoiningDateInput", "16 July 2024"); Click("Save member"); Status("Member saved");
                 VerifyDues(); Console.WriteLine($"PASS: {passed} dues Windows UI checks."); return 0;
             }
+            if (args.Length == 2 && args[1] == "--loans")
+            {
+                Launch(); Fill("SocietyInput", "Loans Workspace Test"); Fill("UsernameInput", "admin");
+                Fill("PasswordInput", AdminPassword); Fill("ConfirmPasswordInput", AdminPassword);
+                Click("Create administrator"); Status("Society created");
+                Fill("MemberIdInput", "0012"); Fill("MemberNameInput", "Meera Shah"); Fill("JoiningDateInput", "1 January 2024"); Click("Save member"); Status("Member saved");
+                VerifyLoans(); VerifyMonthlyLoan(); Console.WriteLine($"PASS: {passed} loans Windows UI checks."); return 0;
+            }
             if (args.Length == 2 && args[1] == "--files") { FileRecovery(); return 0; }
             Launch();
             Fill("SocietyInput", "UI Test Housing Society"); Fill("UsernameInput", "admin");
@@ -174,34 +182,34 @@ internal static partial class Program
         FormFill("Record disbursed loan", "Disbursement date", "1 January 2026"); FormFill("Record disbursed loan", "First installment date", "1 February 2026");
         FormFill("Record disbursed loan", "Agreed installment INR", "5000"); Click("Save loan", "Record disbursed loan");
         Wait(() => Id("LoanStatus").Current.Name.Contains("Loan recorded", StringComparison.Ordinal), "monthly loan saved");
-        SelectRow("LoansGrid", "monthly-1"); Click("Open loan ledger"); Click("Enable approved monthly policy", "Loan ledger");
+        Click("Enable approved monthly policy");
         Wait(() => Query("SELECT rules_version FROM loans WHERE reference='monthly-1'") == "monthly-principal-v1", "policy saved");
         Check(Query("SELECT rules_version FROM loans WHERE reference='monthly-1'") == "monthly-principal-v1", "Administrator enables the approved monthly policy");
         void Pay(string date, string amount, string reference)
         {
-            Click("Record loan payment", "Loan ledger"); FormFill("Loan payment", "Receipt date", date);
+            Click("Record payment", "Cooperative Ledger"); FormFill("Loan payment", "Receipt date", date);
             FormFill("Loan payment", "Payment INR", amount); FormFill("Loan payment", "Receipt reference", reference);
             Click("Save loan payment", "Loan payment");
             Wait(() => Query("SELECT COUNT(*) FROM loan_entries WHERE json_extract(payload,'$.Kind')=2 AND json_extract(payload,'$.Reference')='" + reference + "'") == "1", "receipt committed");
-            Wait(() => Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanLedgerStatus")).Current.Name.Contains("Payment recorded", StringComparison.Ordinal), "loan receipt saved");
+            Wait(() => Find(Window("Cooperative Ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanLedgerStatus")).Current.Name.Contains("Payment recorded", StringComparison.Ordinal), "loan receipt saved");
         }
         Pay("10 February 2026", "5000", "late"); Pay("1 March 2026", "500", "partial");
         Check(Query("SELECT SUM(json_extract(payload,'$.InterestPaise')) FROM loan_entries WHERE json_extract(payload,'$.Kind')=2") == "151918", "Late and partial receipts allocate the expected interest");
-        FormFill("Loan ledger", "Loan balances as of", "2 March 2026"); Click("Refresh loan balances", "Loan ledger");
-        var totals = Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
+        FormFill("Cooperative Ledger", "Loan balances as of", "2 March 2026"); Click("Refresh loan balances", "Cooperative Ledger");
+        var totals = Find(Window("Cooperative Ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
         Check(totals.Contains("395.68", StringComparison.Ordinal) && totals.Contains("4,500.00", StringComparison.Ordinal), "Partial installment stays open with unpaid interest and overdue balance");
-        Pay("15 March 2026", "14500", "extra"); Click("Post monthly interest", "Loan ledger");
+        Pay("15 March 2026", "14500", "extra"); Click("Post monthly interest", "Cooperative Ledger");
         FormFill("Post loan interest", "Close through month end", "31 March 2026"); Click("Post interest", "Post loan interest");
         Wait(() => Query("SELECT COUNT(*) FROM loan_entries WHERE json_extract(payload,'$.Kind')=0 AND json_extract(payload,'$.Date')='2026-03-31'") == "1", "March interest committed");
-        FormFill("Loan ledger", "Loan balances as of", "2 April 2026"); Click("Refresh loan balances", "Loan ledger");
-        totals = Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
+        FormFill("Cooperative Ledger", "Loan balances as of", "2 April 2026"); Click("Refresh loan balances", "Cooperative Ledger");
+        totals = Find(Window("Cooperative Ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
         Check(totals.Contains("81,914.86", StringComparison.Ordinal) && totals.Contains("899.78", StringComparison.Ordinal), "Monthly loan UI matches approved principal and posted interest");
         Capture("10-monthly-loan-ledger");
-        Click("Record loan payment", "Loan ledger"); FormFill("Loan payment", "Receipt date", "20 March 2026"); FormFill("Loan payment", "Payment INR", "100");
+        Click("Record payment", "Cooperative Ledger"); FormFill("Loan payment", "Receipt date", "20 March 2026"); FormFill("Loan payment", "Payment INR", "100");
         Click("Save loan payment", "Loan payment");
         Check(Window("Loan payment").FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
             .Cast<AutomationElement>().Any(e => e.Current.Name.Contains("Backdated corrections", StringComparison.Ordinal)), "Closed-month receipt is rejected without changing history");
-        Click("Cancel", "Loan payment"); Click("Close", "Loan ledger");
+        Click("Cancel", "Loan payment"); Click("← Back to loan register");
     }
 
     private static void VerifyLoans()
@@ -221,21 +229,18 @@ internal static partial class Program
         Check(Query("SELECT reference || ':' || principal_paise || ':' || annual_rate FROM loans") == "00001:10000000:12.3456", "Loan reference, principal and approved rate saved");
         Check(Query("SELECT repayment_frequency || ':' || interest_frequency FROM loans") == "Yearly:Monthly", "Loan repayment and interest posting frequencies are independent");
         Check(Query("SELECT first_installment_on || ':' || installment_paise FROM loans") == "2025-01-10:2000000", "Optional agreed installment terms saved");
-        Fill("LoanSearch", "absent"); Click("Search loans");
+        Click("← Back to loan register");
+        Fill("LoanSearch", "absent");
         Check(((GridPattern)Id("LoansGrid").GetCurrentPattern(GridPattern.Pattern)).Current.RowCount == 0, "Loan search filters unmatched references");
-        Fill("LoanSearch", "shah"); Click("Search loans"); SelectRow("LoansGrid", "00001"); Click("View loan details");
-        var detail = Window("Loan details").FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
-            .Cast<AutomationElement>().Select(e => e.Current.Name);
-        Check(detail.Any(t => t.Contains("Rules not configured", StringComparison.Ordinal) && t.Contains("1,00,000.00", StringComparison.Ordinal)), "Loan details show original principal and pending calculation rules");
-        Capture("08-loan-details"); Click("Close", "Loan details");
-        if (Round2)
-        {
-            Click("Open loan ledger");
-            Check(!Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "PaymentButton")).Current.IsEnabled
-                && !Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "EnablePolicy")).Current.IsEnabled,
-                "Register-only yearly loan explains unsupported calculations before an action");
-            Click("Close", "Loan ledger");
-        }
+        Fill("LoanSearch", "shah"); Click("Open loan 00001");
+        var detail = Window("Cooperative Ledger").FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+            .Cast<AutomationElement>().Select(e => e.Current.Name).ToArray();
+        Check(detail.Any(t => t.Contains("Register-only loan", StringComparison.Ordinal)) && detail.Any(t => t.Contains("1,00,000.00", StringComparison.Ordinal)), "Loan details show original principal and pending calculation rules");
+        Check(detail.Any(t => t == "12.3456%"), "Loan terms retain the full approved rate precision");
+        Capture("08-loan-details");
+        Check(!Id("PaymentButton").Current.IsEnabled && !Id("EnablePolicy").Current.IsEnabled,
+            "Register-only yearly loan explains unsupported calculations before an action");
+        Click("← Back to loan register");
         Click("Record disbursed loan"); FormFill("Record disbursed loan", "Loan reference", "00001");
         FormFill("Record disbursed loan", "Original principal INR", "100"); FormFill("Record disbursed loan", "Approved annual rate %", "12");
         Click("Save loan", "Record disbursed loan");
