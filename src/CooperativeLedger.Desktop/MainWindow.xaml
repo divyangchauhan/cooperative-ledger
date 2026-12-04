@@ -26,7 +26,9 @@
      </StackPanel>
     </Border>
    </ScrollViewer>
-   <TabControl x:Name="Workspace" Visibility="Collapsed" BorderBrush="{StaticResource Line}" Background="{StaticResource Paper}" SelectionChanged="Workspace_Changed">
+   <TabControl x:Name="Workspace" Visibility="Collapsed" BorderThickness="0" BorderBrush="{StaticResource Line}" Background="{StaticResource Paper}" SelectionChanged="Workspace_Changed">
+    <TabControl.Resources><Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}"><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="Underline" BorderBrush="Transparent" BorderThickness="0,0,0,3" Padding="0,10,0,12" Margin="0,0,24,0"><ContentPresenter x:Name="HeaderContent" ContentSource="Header" RecognizesAccessKey="True"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Underline" Property="BorderBrush" Value="{StaticResource Ink}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter TargetName="HeaderContent" Property="TextElement.FontWeight" Value="SemiBold"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Underline" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></TabControl.Resources>
+
     <TabItem Header="Members">
      <Grid Margin="20">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="24" /><ColumnDefinition Width="330" /></Grid.ColumnDefinitions>

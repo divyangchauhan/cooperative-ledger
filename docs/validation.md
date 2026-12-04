@@ -68,3 +68,24 @@ Extract the entire ZIP and run `CooperativeLedger.Desktop.exe`. The .NET runtime
 - A Windows installer and updater are not implemented.
 - Automated billing, late fees, adjustments/reversals, yearly loan calculations, custom first-due-date arrangements, workbook migration and statements remain outside this increment. Loan views use posted installments and balances; they do not show a projected future payoff schedule. No A4 statement pagination or PDF output has been validated.
 - No Linear tool was available. Specs remain in `docs/specs`; no tickets were created or updated.
+
+## Membership dues layout A, 4 December 2026
+
+Implemented on `feature/membership-dues-workspace`, based on main at `9c7d3d3`. Tested on Windows 11 Home Single Language x64, build 26300, with the user-local .NET SDK 10.0.404. Windows 10 and a 32-bit Windows installation were not tested for this change.
+
+- Release solution build passed with zero warnings and errors. All 84 application tests passed.
+- 38 WPF interaction and layout checks passed. New coverage includes calculation review invalidation, inline partial payment, overpayment entry retention, empty member search, selection from member details and overlapping proposals.
+- The final portable x64 app passed 18 membership checks through Windows UI Automation. Evidence is in `artifacts/windows-ui-20261204-221403`. The earlier supplemental journey run in `artifacts/windows-ui-20261204-221146` also passed, including impossible typed receipt dates, correction without losing the amount/reference and navigation back to the selected period.
+- Inspected rendered captures at the 980 by 660 minimum window size. The member list remains visible while the right pane scrolls to the payment form. Overview and payment captures are in `artifacts/ui/dues-overview-minimum-window.png` and `artifacts/ui/dues-minimum-window.png`.
+
+These checks use isolated synthetic data. No production records were used. The build produced a local portable ZIP; no release was published.
+
+### Visual correction after prototype comparison
+
+The owner reported that the first WPF implementation did not visually match prototype A. Compared the packaged-app screenshot with a fresh HTML render. Added the white detail card, pale selection, bordered member tiles with unpaid amounts, status badges, row actions, rounded controls, full-width receipt reference and right-aligned payment actions. Changed workspace navigation to an underline and stopped table selection from scrolling the member heading out of view.
+
+The visual pass passed 84 application tests, 39 WPF checks and the Release solution build with no warnings. The added WPF check catches selected navigation styles leaking bold text into the workspace. Actual WPF captures are `artifacts/ui/dues-layout-a-overview.png` and `artifacts/ui/dues-minimum-window.png`.
+
+Live inspection of the user's open window could not run: both available desktop helpers failed with "failed to launch codex app-server: The system cannot find the path specified. (os error 3)". This pass used WPF-rendered captures instead. The earlier 18 native UI checks apply to the preceding implementation; the corrected package has not repeated that native run. Native calendar and year controls remain Windows controls, and the real screen retains filters omitted from the prototype.
+
+Corrected local package: `artifacts/portable/layout-a-visual`. Review screenshots are in `docs/reviews/membership-dues/`.

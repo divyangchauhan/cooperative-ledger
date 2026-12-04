@@ -40,6 +40,14 @@ internal static partial class Program
         try
         {
             if (args.Length == 2 && args[1] == "--journeys") { Journeys(); return 0; }
+            if (args.Length == 2 && args[1] == "--dues")
+            {
+                Launch(); Fill("SocietyInput", "Dues Workspace Test"); Fill("UsernameInput", "admin");
+                Fill("PasswordInput", AdminPassword); Fill("ConfirmPasswordInput", AdminPassword);
+                Click("Create administrator"); Status("Society created");
+                Fill("MemberIdInput", "0012"); Fill("MemberNameInput", "Asha Shah"); Fill("JoiningDateInput", "16 July 2024"); Click("Save member"); Status("Member saved");
+                VerifyDues(); Console.WriteLine($"PASS: {passed} dues Windows UI checks."); return 0;
+            }
             if (args.Length == 2 && args[1] == "--files") { FileRecovery(); return 0; }
             Launch();
             Fill("SocietyInput", "UI Test Housing Society"); Fill("UsernameInput", "admin");
@@ -248,17 +256,17 @@ internal static partial class Program
         Check(Query("SELECT joining_mode FROM fee_policies") == "Prorated", "Administrator configures fees and prorating");
         Fill("PeriodDate", "20 July 2024"); Click("Calculate charge");
         Check(Id("QuoteText").Current.Name.Contains("160.00", StringComparison.Ordinal), "UI preview prorates 16 inclusive days to INR 160");
-        Click("Post charge"); DuesStatus("Charge recorded"); Click("Post charge"); DuesStatus("Charge recorded");
-        Check(Query("SELECT COUNT(*) FROM dues_assessments") == "1", "Repeated UI charge generation is idempotent");
+        Click("Post charge"); DuesStatus("Charge recorded"); Click("Refresh balances");
+        Check(Query("SELECT COUNT(*) FROM dues_assessments") == "1", "Refreshing a posted charge creates no duplicate");
         Check(Query("SELECT due_date FROM dues_assessments") == "2024-07-01", "Calendar due date defaults to the first");
-        SelectRow("DuesGrid", "0012"); Click("Record payment");
-        FormFill("Dues payment", "Payment in INR", "60"); FormFill("Dues payment", "Payment date", "21 July 2024");
-        FormFill("Dues payment", "Receipt or reference", "0001"); Click("Save payment", "Dues payment"); DuesStatus("Payment recorded");
+        SelectRow("DuesGrid", "01 Jul 2024");
+        Fill("PaymentAmount", "60"); Fill("PaymentDate", "21 July 2024");
+        Fill("PaymentReference", "0001"); Click("Record payment"); DuesStatus("Payment recorded");
         Check(Query("SELECT SUM(amount_paise) FROM dues_payments") == "6000", "Partial dues payment saved through UI");
-        SelectRow("DuesGrid", "0012"); Click("Record payment"); FormFill("Dues payment", "Payment in INR", "100.01"); Click("Save payment", "Dues payment");
-        Check(Window("Dues payment").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "The payment exceeds this charge's remaining balance.")) != null,
+        SelectRow("DuesGrid", "01 Jul 2024"); Fill("PaymentAmount", "100.01"); Click("Record payment");
+        Check(Id("DuesStatus").Current.Name.Contains("exceeds", StringComparison.Ordinal),
             "Payment form rejects overpayment");
-        Click("Cancel", "Dues payment");
+        Click("Cancel payment");
         Click("Year and past dues"); FormFill("Year and past dues", "History as of", "31 December 2024");
         var history = Window("Year and past dues");
         var historyGrid = Find(history, new PropertyCondition(AutomationElement.AutomationIdProperty, "HistoryGrid"));
@@ -271,19 +279,19 @@ internal static partial class Program
         Capture("05-monthly-history");
         var july = historyGrid.FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.DataItem)).Cast<AutomationElement>().First();
         ((SelectionItemPattern)july.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
-        Click("Open selected period", "Year and past dues"); DuesStatus("Posted period selected");
-        Click("Record payment"); Check(Window("Dues payment") != null, "History opens a posted period for payment"); Click("Cancel", "Dues payment");
+        Click("Open selected period", "Year and past dues");
+        Check(Id("PaymentButton").Current.IsEnabled, "History opens a posted period for inline payment"); Click("Cancel payment");
         Click("Membership dates"); FormFill("Membership dates", "Membership start", "15 August 2024");
         FormFill("Membership dates", "Membership end", "14 August 2027"); FormChoice("Membership dates", "Billing basis", 1);
         Click("Save membership", "Membership dates"); DuesStatus("Membership dates saved");
         Check(Query("SELECT billing_basis FROM members") == "Anniversary", "Per-member anniversary dates saved");
-        Fill("PeriodDate", "20 August 2024"); Click("Post charge"); DuesStatus("Charge recorded");
+        Fill("PeriodDate", "20 August 2024"); Click("Calculate charge"); Click("Post charge"); DuesStatus("Charge recorded");
         Check(Query("SELECT due_date FROM dues_assessments WHERE period_start='2024-08-15'") == "2024-08-15", "Anniversary charge is due on period start");
         Click("Add fee policy"); FormFill("Fee policy", "Effective from", "1 January 2025");
         FormFill("Fee policy", "Monthly fee in INR", "620"); FormFill("Fee policy", "Yearly fee in INR", "7320"); FormFill("Fee policy", "Calendar due day", "5");
         Click("Save fee policy", "Fee policy"); DuesStatus("Fee policy saved");
         Click("Membership dates"); FormChoice("Membership dates", "Billing frequency", 1); Click("Save membership", "Membership dates"); DuesStatus("Membership dates saved");
-        Fill("PeriodDate", "20 August 2025"); Click("Post charge"); DuesStatus("Charge recorded");
+        Fill("PeriodDate", "20 August 2025"); Click("Calculate charge"); Click("Post charge"); DuesStatus("Charge recorded");
         Check(Query("SELECT amount_paise FROM dues_assessments WHERE period_start='2025-08-15'") == "732000", "Yearly anniversary uses the effective yearly fee");
         Check(Query("SELECT amount_paise FROM dues_assessments WHERE period_start='2024-07-01'") == "16000", "Fee and membership changes preserve historical assessments");
         Click("Year and past dues"); FormFill("Year and past dues", "History as of", "4 December 2026");
@@ -338,11 +346,19 @@ internal static partial class Program
         : new AndCondition(new PropertyCondition(AutomationElement.NameProperty, name), new PropertyCondition(AutomationElement.ControlTypeProperty, type)));
     private static void Fill(string id, string value)
     {
+        if (id == "PeriodDate") OpenBillingTools();
         Trace($"Enter {id} = {(id.Contains("Password") || id.Contains("Confirm") ? "[redacted]" : value)}");
         ((ValuePattern)Id(id).GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
     }
+    private static void OpenBillingTools()
+    {
+        var expander = Id("BillingTools");
+        var pattern = (ExpandCollapsePattern)expander.GetCurrentPattern(ExpandCollapsePattern.Pattern);
+        if (pattern.Current.ExpandCollapseState == ExpandCollapseState.Collapsed) pattern.Expand();
+    }
     private static void Click(string name, string window = "Cooperative Ledger")
     {
+        if (window == "Cooperative Ledger" && name is "Add fee policy" or "Membership dates" or "Year and past dues") OpenBillingTools();
         Trace($"Click {name} in {window}", true);
         var button = Named(Window(window), name, ControlType.Button);
         var action = Task.Run(() => ((InvokePattern)button.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
