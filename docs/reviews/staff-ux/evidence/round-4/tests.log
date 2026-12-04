@@ -1,0 +1,44 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  CooperativeLedger.Domain -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Domain\bin\Release\net10.0\CooperativeLedger.Domain.dll
+  CooperativeLedger.Application -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Application\bin\Release\net10.0\CooperativeLedger.Application.dll
+  CooperativeLedger.Infrastructure -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Infrastructure\bin\Release\net10.0\CooperativeLedger.Infrastructure.dll
+  CooperativeLedger.Tests -> C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.Tests\bin\Release\net10.0\CooperativeLedger.Tests.dll
+Test run for C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.Tests\bin\Release\net10.0\CooperativeLedger.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    84, Skipped:     0, Total:    84, Duration: 4 s - CooperativeLedger.Tests.dll (net10.0)
+PASS: Setup opens member register
+PASS: Member saved and listed
+PASS: Invalid joining date cannot silently save the previous date
+PASS: Duplicate ID feedback
+PASS: Leading zeros in editor
+PASS: Case-insensitive name search
+PASS: Staff account creation
+PASS: Invalid login feedback
+PASS: Staff sign-in
+PASS: Staff cannot see account administration
+PASS: Staff cannot see restore
+PASS: Records persist across sign-out
+PASS: Save and Cancel fit the minimum window
+PASS: Staff see fee setup instructions and the required effective date before calculating
+PASS: Missing fees disable charge calculation and posting
+PASS: A future fee policy does not cover the selected period
+PASS: Covered period enables staff calculation and posting
+PASS: Staff can calculate after administrator fee setup
+Dues table height 106.24333333333331, rows 1
+PASS: Dues table shows records at the minimum window
+PASS: Dues payment button fits the minimum window
+PASS: History shows every active monthly period in the year
+PASS: Pending-only history hides paid periods and retains unposted ones
+PASS: History table fits the minimum window
+Loan table height 108.14333333333332, rows 1
+PASS: Loan register shows saved terms at the minimum window
+PASS: Loan details button fits the minimum window
+PASS: Monthly installment table fits the minimum window
+PASS: Loan payment button fits the minimum window
+PASS: Member details dues fit the minimum window
+PASS: Member details loans fit the minimum window
+PASS: Opening dues before its first load preserves the selected period
+PASS: 30 WPF interaction/layout checks.
+Synthetic data folder: C:\Users\divya\AppData\Local\Temp\CooperativeLedger.Desktop.Smoke\58cfcfab3bff4f80a99f572807e6b710

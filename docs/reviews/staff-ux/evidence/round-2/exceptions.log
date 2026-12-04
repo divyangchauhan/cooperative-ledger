@@ -1,0 +1,26 @@
+Evidence: C:\Users\divya\devel\project\cooperative-ledger\artifacts\windows-ui-20261204-193101
+PASS: Dues selection survives leaving and returning
+PASS: Receipt completion shows the updated dated dues balance
+PASS: Corrected amount in same form settles the charge
+PASS: Member edit preserves search and selected member
+PASS: Payment dialog names the loan and member
+PASS: Saved settlement immediately shows zero principal
+PASS: Wrong current password keeps the change form open
+PASS: Keyboard sign-in completes with Enter
+PASS: Keyboard Down selects the first search result without a pointer
+PASS: Enter opens the selected member after keyboard search
+PASS: Escape returns from member details
+PASS: Declining discard keeps the loan form open
+PASS: Impossible typed receipt date cannot save under the previous date
+PASS: Invalid date gives an inline correction instruction
+PASS: Correcting only the date saves the retained amount and reference on the chosen date
+PASS: Duplicate reference leaves approved terms in the form
+PASS: Invalid optional installment date blocks saving approved terms
+PASS: Staff sees why an eligible but unconfigured loan cannot accept payments
+PASS: Cancelling an edited fee policy leaves its history unchanged
+System.InvalidOperationException: Repeating explicit month close preserves posted history
+   at CooperativeLedger.WindowsUi.Program.Check(Boolean value, String message) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 431
+   at CooperativeLedger.WindowsUi.Program.AdditionalExceptions() in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Journeys.cs:line 153
+   at CooperativeLedger.WindowsUi.Program.UpdatedEdges() in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Journeys.cs:line 122
+   at CooperativeLedger.WindowsUi.Program.Journeys() in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Journeys.cs:line 70
+   at CooperativeLedger.WindowsUi.Program.Main(String[] args) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 41

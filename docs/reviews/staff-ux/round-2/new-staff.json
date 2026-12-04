@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0001 makes society/admin setup the only first-run action; artifacts/windows-ui-20261204-192640 screenshot 0195 presents staff creation and reset under Accounts.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 actions 0002-0006 create the society, and 0099-0108 create staff then sign in as that staff member.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0105 retains the society name at sign-in; screenshot 0111 shows operator and Staff in the workspace header.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0105 explains local sign-in, staff password reset, lack of email recovery and the administrator credential contact.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. Account setup and password management do not present assessed, paid, principal or interest values.",
+    "obstacle": "N/A. No financial balance is entered or displayed in this workflow.",
+    "improvement": "Not applicable."
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0118 identifies the incorrect current password and retains both new-password entries for correction.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 actions 0120-0121 demonstrate username, Tab to password and Enter to sign in without pointer activation.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0116-0119 rejects the incorrect current password, keeps the change form open and permits correction.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0195 shows the created operator account and Staff account created; artifacts/windows-ui-20261204-192521 0121 observes successful keyboard sign-in.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0116-0119 permits correcting the current password without re-entering the new password, and the form has Cancel.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshots 0001, 0105 and 0118 use administrator, staff, current password and new password consistently.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0105 establishes pre-sign-in recovery guidance. artifacts/windows-ui-20261204-192640 stops at 0206, before incorrect sign-in, administrator reset and restored-credential scenarios. No later completed A evidence was supplied.",
+    "obstacle": "Not tested. Required account exception paths did not complete in this round.",
+    "improvement": "Replay incorrect sign-in, administrator reset and sign-in with restored credentials on the frozen build."
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0007-0011 and screenshot 0015 show the Members tab, New member form and View details together.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0018-0024 follow search, select, edit and save without leaving the register.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 actions 0059-0066 and screenshot 0065 retain Meera search and selected row after editing; artifacts/windows-ui-20261204-192640 0186-0189 returns from other work.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0065 explains leading-zero IDs and how Enter or double-click opens details.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0018 distinguishes zero posted dues, 36 unposted periods needing fees and no loans.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0015 retains the duplicate ID and name with an explicit ID-in-use error; artifacts/windows-ui-20261204-192521 0065 shows the edited name.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 actions 0120-0126 document keyboard sign-in, search, Down selection, Enter details and Escape return.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0012-0015 reject duplicate 0012 without replacing Asha's record.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0015 names the failed field; artifacts/windows-ui-20261204-192521 0065 shows Meera P. Patel and Member saved after saving.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0016-0017 cancel the unsaved duplicate through a discard prompt; artifacts/windows-ui-20261204-192521 0126 returns from details with Escape.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0065 uses Member ID, Full name, Joining date, View details and Edit selected consistently.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0018 explains no loans and fee-needed periods instead of presenting blank details as settled debt.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0026 names Add fee policy as the remedy beside disabled Calculate charge and Post charge.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0028-0037 add the dated policy, return to dues and calculate the chosen period.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0154 identifies Meera above membership dates; artifacts/windows-ui-20261204-192640 0072-0088 retains historical assessments while changing dates and frequency.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0033 explains effective dates, inclusive prorating, due days and unchanged posted charges alongside the form.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0037 displays INR 160 for 16 active days of 31; artifacts/windows-ui-20261204-192640 0087-0088 observes the yearly policy and unchanged historical charges.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0033 uses Effective from, Monthly fee in INR and Yearly fee in INR; artifacts/windows-ui-20261204-192521 0154 retains an invalid start for correction.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0076-0087 add the second policy and switch to yearly anniversary billing within Membership dues.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0026-0027 disables unconfigured charges; artifacts/windows-ui-20261204-192521 0153-0154 rejects membership before joining without losing the form.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0034, 0072, 0075 and 0087-0088 observe configured fees, saved dates and resulting charges.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0033 explains that policies cannot be edited and posted charges stay unchanged. artifacts/windows-ui-20261204-193101 0180-0184 cancels an edited policy through discard confirmation and observes unchanged history.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0033 explains Prorated by active days in plain terms; artifacts/windows-ui-20261204-192521 0154 says both membership dates are inclusive.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0111 directs staff to an administrator and specifies a policy effective on or before 01 Jan 2024.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0056 exposes Year and past dues with year, pending and date controls; artifacts/windows-ui-20261204-192640 0176-0180 opens dues and loans from member details.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0056-0065 move from history to a posted period and its payment; 0181-0185 open the selected member's loan and dues.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0092 retains Asha's identity and shows earlier unpaid INR 410 despite the 2025 filter.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0056 separates posted totals, unposted estimate counts and fee-needed rows, with a next action.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0180 distinguishes original principal, calculated principal, posted interest, overdue and a register-only loan; screenshot 0092 separates assessed and paid dues.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0057-0062 change as-of date and period-start year; screenshot 0092 labels both controls and the resulting range.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0063-0065 open the selected historical period directly for payment; 0181-0185 reuse the selected member.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0092 states that reading history changes no records and keeps older unpaid periods visible in a separate notice.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0092 updates the totals after filtering, and artifacts/windows-ui-20261204-192640 0185 observes the correct member selected when opening dues.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0093 and 0189 close read-only views; artifacts/windows-ui-20261204-192521 0126 documents Escape returning from member details.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0180 exposes Calculation rules: monthly-principal-v1 in the member overview.",
+    "obstacle": "The member overview exposes the internal rule name monthly-principal-v1 without explaining what staff should infer from it.",
+    "improvement": "Use a readable policy name such as Approved monthly policy and keep the implementation identifier out of the staff summary."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshots 0018 and 0056 distinguish no posted history from fee-needed estimates and explain how to resolve missing policy dates.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0037 places Calculate charge beside Post charge; artifacts/windows-ui-20261204-192521 screenshot 0041 places Record payment below the selected charge.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0035-0048 calculates, posts, selects and records a partial payment; artifacts/windows-ui-20261204-192521 0046-0054 corrects and completes the balance in the same form.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0031-0035 preserves the selected charge across Backup and export; screenshot 0051 names the member and period in the payment form.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0051 shows the remaining INR 60 and warns that saved receipts cannot be reversed.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0041 shows assessed 100, paid 40, outstanding 60 and overdue 60, explicitly dated 01 Feb 2026.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshots 0051 and 0145 retain amount, date and reference after invalid amount or impossible date.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0052-0054 changes only the overpaid amount; 0147-0149 changes only the invalid date before saving.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0038-0040 repeats Post charge without duplication; artifacts/windows-ui-20261204-192521 0142-0149 blocks 31 February and saves the corrected chosen date.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0041 confirms the payment and dated remaining balance, while the global footer still says Member saved.",
+    "obstacle": "The global footer still says Member saved after the dues receipt is completed. A new operator sees two completion messages for different tasks.",
+    "improvement": "Clear or update the global footer when payment completion updates the dues status."
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0054-0055 cancels a drafted payment with discard confirmation; artifacts/windows-ui-20261204-192521 0051 explains irreversible receipts before save.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshots 0041 and 0051 use INR, member ID, full period dates and the same Record payment/Save payment language.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0026 explains no posted charges; artifacts/windows-ui-20261204-192521 0051 and 0145 give local overpayment and invalid-date correction messages.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 actions 0094-0095 and 0137-0138 enter loan recording and the selected loan ledger from Loans.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0128-0140 records monthly approved terms, selects the new loan and enables its monthly policy.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0130 keeps the member identity fixed above the form; 0097-0098 returns to the selected SETTLE-1 loan.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0105 keeps a save summary visible but omits approval date, first installment date and agreed installment from that summary.",
+    "obstacle": "The fixed save summary omits approval date and installment terms, so checking all immutable terms requires scrolling back through the form.",
+    "improvement": "Include approval date, first installment date and agreed installment in the review summary, with explicit empty values when omitted."
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0116 explicitly calls INR 1,00,000 original principal and separates repayment from interest posting frequency.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshots 0105 and 0123 show labelled principal, annual rate and dates. artifacts/windows-ui-20261204-193101 0167-0171 retains approved terms across duplicate-reference and impossible-installment-date errors, then saves after correction.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0109-0115 searches loans by name and selects the reference; 0136-0138 selects the new monthly loan for ledger work.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101 0166-0173 rejects duplicate SETTLE-1, blocks an impossible installment date and shows staff why monthly policy enablement requires an administrator.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0098 TXT says Loan recorded and selected, then directs the operator to the ledger; artifacts/windows-ui-20261204-192640 0106-0108 confirms saved terms.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0128-0134 tests Escape, declines discard to retain the draft, then explicitly cancels and discards.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0130 says Saved terms cannot be edited in this increment.",
+    "obstacle": "The phrase in this increment describes software delivery rather than the operator's available action.",
+    "improvement": "Say Saved loan terms cannot be edited, without release-stage language."
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 0010 explains no members or loans. artifacts/windows-ui-20261204-193101 screenshot 0173 explains policy eligibility and disables payments and interest posting for staff until an administrator enables the policy.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0140 places Record loan payment first in the named loan ledger; artifacts/windows-ui-20261204-192521 0083 opens the matching loan/member payment form.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0141-0159 records late, partial and extra-principal receipts in date order within the same ledger.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0083 names SETTLE-1, 0100 and Meera P. Patel. artifacts/windows-ui-20261204-193101 screenshot 0093 advances the balance date to 01 Feb 2026 after the receipt entered from a January view.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0083 explains oldest installments, interest first, extra principal and automatic posting of earlier months before saving.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0154 TXT separates principal 96,019.18, posted unpaid interest 395.68 and overdue 4,500. artifacts/windows-ui-20261204-193101 screenshot 0093 shows zero principal, zero posted unpaid interest and the settlement allocation.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0089 retains receipt date, 1001 amount and settlement reference; 0090-0093 corrects only amount and saves.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0146-0150 and 0155-0159 reopen payment from the same loan with no member reselection.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0170 rejects a receipt dated in the closed month; artifacts/windows-ui-20261204-192521 0089 rejects overpayment and retains fields.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0089 tells a zero-rate loan operator that unposted interest must be posted before final settlement; correcting 1001 to 1000 succeeds at 0091-0093.",
+    "obstacle": "The overpayment error tells staff to post unposted interest for a zero-rate loan, although correcting the amount alone succeeds.",
+    "improvement": "Separate overpayment and unposted-interest errors. Show the maximum payable amount and ask the operator to correct the amount when that is the cause."
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0083 warns that correction/reversal is unavailable; artifacts/windows-ui-20261204-192640 0171-0172 cancels the rejected draft through discard confirmation.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0083 uses member, reference, receipt date and INR consistently; artifacts/windows-ui-20261204-192640 0170 identifies closed interest through 31 Mar 2026.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521 0088-0093 rejects an excessive settlement but gives an unnecessary interest-posting instruction for the zero-rate loan.",
+    "obstacle": "The zero-rate settlement exception gives an interest-posting remedy that does not apply.",
+    "improvement": "Use the zero-rate loan's principal balance in the message and reserve interest-posting advice for loans with pending interest."
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0140 exposes Post monthly interest beside Record loan payment in the loan ledger.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0159-0165 records the March receipt first, then explicitly closes through March and refreshes April balances.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0162 repeats monthly-1, Asha and the prior close through 28 Feb above the chosen 31 Mar close date.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0162 explains that all receipts must be entered first, closure includes earlier months and reopening is unavailable.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0165 TXT reports dated principal 81,914.86, posted unpaid interest 899.78 and overdue installments 5,000 separately.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0162 labels the single Close through month end field and gives an explicit Post interest button.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-193101 actions 0194-0199 repeat February close. artifacts/ux-round-2/exceptions.log ends with a failed history-count check. The driver owner reports the first count preceded dialog closure and read-only inspection found one January and one February interest entry.",
+    "obstacle": "Not tested conclusively. The asynchronous count check cannot establish repeated-close completion. No duplicate-interest defect is established.",
+    "improvement": "Wait for each dialog to close, capture the completed ledger, then compare posted entries and installments after the repeated close."
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0162 warns that closure blocks backdated receipts, and 0170 visibly rejects the closed-month receipt.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 0165 TXT shows the post-close balances and 0170 identifies interest closed through 31 Mar 2026.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0162 explains irreversible closure before the action and offers Cancel.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshots 0140 and 0162 consistently use Post monthly interest, close through month end and posted unpaid interest.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101 screenshot 0096 says Settled as of this balance date and explains the zero-rate loan has no remaining debt; screenshot 0173 explains disabled posting until an administrator enables a supported policy.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0199 shows the Backup and export tab, Back up now, Export all to Excel and Restore a backup sections.",
+    "obstacle": "None observed in the cited journey.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-192640 0197-0202 completes initial backup/export. artifacts/windows-ui-20261204-193445 0009-0011 attempts an existing name and dismisses the warning; files-retry.log times out waiting for filename entry.",
+    "obstacle": "Not tested to completion. Renaming after the existing-file warning did not complete, so the full recovery sequence cannot be scored.",
+    "improvement": "Replay the native filename recovery with explicit focus on File name, then verify a newly named file is saved."
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0199 shows the society, last backup date and full destination path; artifacts/windows-ui-20261204-193445 screenshot 0011 retains the current folder and existing filename.",
+    "obstacle": "None observed in the completed navigation and retained dialog context.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0113 explains that complete backups include accounts/settings, Excel is for reading/sharing, and restore requires an administrator.",
+    "obstacle": "None observed in the cited guidance.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. The backup/export UI does not present assessed, paid, principal or interest values; workbook financial content is outside this interface assessment.",
+    "obstacle": "N/A. There is no financial-entry or balance decision on this screen.",
+    "improvement": "Not applicable."
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-193445 screenshots 0011, failure and file-dialog retain first.sqlite; files-retry.log reports a timeout waiting for file name entry after dismissal of the existing-file warning.",
+    "obstacle": "Not tested to completion. The evidence does not establish that a corrected filename could be entered and saved, or whether the cause is dialog focus or application behavior.",
+    "improvement": "Verify normal typing into the native File name field after warning dismissal and capture the successful renamed save."
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-192640 0203-0206 and artifacts/windows-ui-20261204-193445 0009-0011 both attempt another backup; neither run demonstrates completion after the existing-name warning.",
+    "obstacle": "Not tested to completion. Repeat-backup recovery has no successful endpoint.",
+    "improvement": "Capture a second backup with a new filename, including the dialog focus and final last-backup path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193445 0011 TXT says existing files are preserved and requests a new filename or folder. artifacts/windows-ui-20261204-192521 screenshot 0113 exposes the administrator-only restore restriction.",
+    "obstacle": "None observed in existing-file prevention and staff restriction. Corrupt restore remains untested.",
+    "improvement": "None required for the observed prevention; test corrupt restore separately."
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0199 shows a dated last-backup path after success. artifacts/windows-ui-20261204-193445 0011 and files-retry.log show no confirmed completion after filename correction.",
+    "obstacle": "Not tested to completion for the failed-backup recovery path. First-save success does not establish recovery feedback.",
+    "improvement": "Repeat the filename correction and capture the resulting new last-backup status, or a clear failure message with a working next action."
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-193445 stops after OK on Choose a new filename. No completed cancellation, corrupt restore, valid restore, prior-copy or startup-recovery journey follows.",
+    "obstacle": "Not tested. Recovery and cancellation after the filename warning and restore consequences were not exercised to completion.",
+    "improvement": "Complete cancellation, corrupt and valid restore, verify the prior copy and restored sign-in, then exercise damaged-database startup recovery."
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640 screenshot 0199 distinguishes Back up now, Export all to Excel and Restore a backup; artifacts/windows-ui-20261204-193445 0011 TXT uses the direct instruction Enter a new filename.",
+    "obstacle": "None observed in the cited labels and instructions.",
+    "improvement": "None required for the observed journey."
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-192521 screenshot 0113 explains no backup saved yet and staff restore restrictions. artifacts/windows-ui-20261204-193445 0011 fails to proceed, leaving corrupt/cancelled/valid restore and damaged-database startup untested.",
+    "obstacle": "Not tested. The required backup and restore exception journey is incomplete.",
+    "improvement": "Resolve or isolate the filename interaction, then replay the remaining file and startup exceptions."
+  }
+]

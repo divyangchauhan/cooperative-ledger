@@ -2,6 +2,22 @@
 
 Updated on 4 December 2026 using synthetic records. The test computer runs Windows 11 Home Single Language x64, build 26300, with .NET SDK 10.0.404. Both the x64 executable and the x86 executable ran on this computer. This does not establish compatibility with a 32-bit Windows installation or with Windows 10.
 
+## Staff workflow UX verification
+
+The [staff workflow review](reviews/staff-ux/README.md) records the baseline, independent council assessments and changes on `feature/staff-workflow-ux`. The earlier member-overview verification below remains as historical evidence.
+
+The round 4 Release solution build passed with zero warnings and errors. All 84 application/domain/storage/export tests and 30 in-process WPF checks passed. The added WPF check verifies that an impossible joining date cannot silently save using the previous selected date.
+
+Both self-contained executable architectures passed 69 real Windows UI checks on this Windows 11 x64 host. The x64 run is `artifacts/windows-ui-20261204-195701`, and the x86 run is `artifacts/windows-ui-20261204-200148`. PE machine values were checked as 0x8664 and 0x14c respectively. Logs are in `artifacts/ux-round-4/ui.log` and `ui-x86.log`.
+
+The expanded x64 journeys in `artifacts/windows-ui-20261204-195405` passed 27 assertions and completed. They cover retained selection/search/date context, historical-date receipt completion, corrected amounts, zero-rate settlement, rejected current passwords, injected keyboard sign-in and navigation, declining dirty-form discard, impossible required and optional dates, duplicate loan terms, staff policy restrictions, cancelled fee edits, repeated interest close, and correction of an incorrectly entered closed-month receipt date. The last scenario does not authorize changing the actual date of a genuine historical receipt. Backdated correction rules remain unresolved.
+
+All claimed interaction changes were exercised on the published application. In particular, invalid-date errors preserve the typed date and other fields, focus returns to the date, and the loan review summary says invalid date. Existing backup/export filenames reopen in the same folder for correction. Corrupt, cancelled and successful restore paths retain the documented data behavior. Some transient dismissed-window screenshots failed; ordered logs and later states remain available. No unavailable screenshot is counted as visual proof.
+
+The runnable demo is `artifacts/staff-ux-demo/Start-demo.cmd`. It always passes its isolated `data` directory. The round 4 x64 binary was copied there, launched and signed in as the synthetic administrator; all four seeded members appeared. Its credentials, database, starting backup and binaries are ignored by Git. The owner's default ledger was not used for testing.
+
+This is automated interaction evidence and independent reviewer judgment. It is not owner usability feedback, screen-reader validation or a physical-keyboard staff session. Windows 10, 32-bit Windows, additional display scales, society hardware and interruption of backup by disk failure, USB removal or power loss remain untested.
+
 ## Verified
 
 - The Release solution build passed with zero warnings and errors.

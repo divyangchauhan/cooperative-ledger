@@ -1,0 +1,16 @@
+  Determining projects to restore...
+  Restored C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Desktop\CooperativeLedger.Desktop.csproj (in 176 ms).
+  6 of 7 projects are up-to-date for restore.
+  CooperativeLedger.Domain -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Domain\bin\Release\net10.0\CooperativeLedger.Domain.dll
+  CooperativeLedger.Application -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Application\bin\Release\net10.0\CooperativeLedger.Application.dll
+  CooperativeLedger.Infrastructure -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Infrastructure\bin\Release\net10.0\CooperativeLedger.Infrastructure.dll
+  CooperativeLedger.WindowsUi -> C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\bin\Release\net10.0-windows\CooperativeLedger.WindowsUi.dll
+  CooperativeLedger.Tests -> C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.Tests\bin\Release\net10.0\CooperativeLedger.Tests.dll
+  CooperativeLedger.Desktop -> C:\Users\divya\devel\project\cooperative-ledger\src\CooperativeLedger.Desktop\bin\Release\net10.0-windows\CooperativeLedger.Desktop.dll
+  CooperativeLedger.Desktop.Smoke -> C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.Desktop.Smoke\bin\Release\net10.0-windows\CooperativeLedger.Desktop.Smoke.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.52

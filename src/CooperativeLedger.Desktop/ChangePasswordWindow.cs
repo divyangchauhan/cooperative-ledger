@@ -10,7 +10,7 @@ public sealed class ChangePasswordWindow : Window
     private readonly PasswordBox confirm = new();
     public string CurrentPassword { get; private set; } = "";
     public string NewPassword { get; private set; } = "";
-    public ChangePasswordWindow()
+    public ChangePasswordWindow(Action<string, string> change)
     {
         Title = "Change my password"; Width = 440; SizeToContent = SizeToContent.Height;
         Style = (Style)FindResource(typeof(Window));
@@ -29,9 +29,15 @@ public sealed class ChangePasswordWindow : Window
         save.Click += (_, _) =>
         {
             if (next.Password != confirm.Password) { error.Text = "The new passwords do not match."; return; }
-            CurrentPassword = current.Password; NewPassword = next.Password; DialogResult = true;
+            try
+            {
+                change(current.Password, next.Password);
+                CurrentPassword = current.Password; NewPassword = next.Password; DialogResult = true;
+            }
+            catch (Exception exception) { error.Text = exception.Message; current.Focus(); }
         };
         buttons.Children.Add(save); buttons.Children.Add(new Button { Content = "Cancel", IsCancel = true });
         panel.Children.Add(buttons); Content = panel;
+        Loaded += (_, _) => current.Focus();
     }
 }

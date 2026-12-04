@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "core": "artifacts/windows-ui-20261204-190222",
+    "supplement": "artifacts/windows-ui-20261204-190523",
+    "logs": "artifacts/ux-baseline"
+  },
+  "round-1": {
+    "core": "artifacts/windows-ui-20261204-191329",
+    "supplement": "artifacts/windows-ui-20261204-191936",
+    "logs": "artifacts/ux-round-1"
+  },
+  "round-2": {
+    "core": "artifacts/windows-ui-20261204-192640",
+    "supplement": "artifacts/windows-ui-20261204-193101",
+    "logs": "artifacts/ux-round-2"
+  },
+  "round-3": {
+    "core": "artifacts/windows-ui-20261204-194026",
+    "supplement": "artifacts/windows-ui-20261204-194446",
+    "logs": "artifacts/ux-round-3"
+  },
+  "round-4": {
+    "core": "artifacts/windows-ui-20261204-195701",
+    "supplement": "artifacts/windows-ui-20261204-195405",
+    "logs": "artifacts/ux-round-4",
+    "x86": "artifacts/windows-ui-20261204-200148"
+  }
+}

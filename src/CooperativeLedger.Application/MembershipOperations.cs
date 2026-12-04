@@ -85,7 +85,7 @@ public sealed partial class LedgerApplication
 
     private static void ValidateMembership(MembershipTerms membership, DateOnly joiningDate)
     {
-        if (membership.StartDate < joiningDate) throw new LedgerException("Membership cannot start before the member's joining date.");
+        if (membership.StartDate < joiningDate) throw new LedgerException($"Membership start cannot be before the joining date, {joiningDate:dd MMM yyyy}.");
         if (membership.EndDate < membership.StartDate) throw new LedgerException("Membership end must be on or after its start date.");
         if (!Enum.IsDefined(membership.Frequency) || !Enum.IsDefined(membership.Basis)) throw new LedgerException("Choose a supported billing frequency and basis.");
     }

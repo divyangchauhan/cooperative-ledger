@@ -1,0 +1,76 @@
+WINDOW Cooperative Ledger
+ControlType.TitleBar id=TitleBar name=Cooperative Ledger value= enabled=True selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=True selected=False focus=True offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Minimize name=Minimize value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Maximize name=Maximize value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=IdentityText name=admin · Administrator value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=SignOutButton name=Sign out value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Sign out value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=COOPERATIVE LEDGER value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=SocietyHeading name=UI Test Housing Society value= enabled=True selected=False focus=False offscreen=False
+ControlType.Tab id=Workspace name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Members value= enabled=True selected=True focus=False offscreen=False
+ControlType.Text id= name=Members value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member register value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=MemberGuidance name=Select a member and View details for dues and loans. Double-click or Enter also opens details. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Search value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Search value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=SearchInput name=Search by Member ID or name value= enabled=True selected=False focus=False offscreen=False
+ControlType.DataGrid id=MembersGrid name=Members value= enabled=True selected=False focus=False offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Full name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Full name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Joined value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Joined value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.DataItem id= name=0012, Asha S. Shah, joined 16 Jul 2024 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=0012 value=0012 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=0012 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Asha S. Shah value=Asha S. Shah enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Asha S. Shah value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=16 Jul 2024 value=16 Jul 2024 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=16 Jul 2024 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=View details value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=View details value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Edit selected value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Edit selected value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=New member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=New member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=MemberCount name=1 member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=EditorHeading name=New member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Pane id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=MemberIdInput name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Leading zeros are kept, for example 0012. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Full name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Full name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=MemberNameInput name=Full name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Joining date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Joining date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id=JoiningDateInput name=Joining date value=04/12/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Joining date value=04/12/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=MemberError name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Save member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Save member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Backup and export value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Backup and export value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Accounts value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Accounts value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Membership dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Membership dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=StatusText name=Signed in. value= enabled=True selected=False focus=False offscreen=False

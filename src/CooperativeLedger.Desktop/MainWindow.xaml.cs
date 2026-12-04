@@ -17,6 +17,7 @@ public partial class MainWindow : Window
     private Member? editing;
     private DateTime blankJoiningDate = DateTime.Today;
     private bool busy;
+    private readonly Dictionary<Guid, DateOnly> memberDates = [];
 
     public MainWindow(LedgerApplication ledger, string dataDirectory)
     {
@@ -45,7 +46,9 @@ public partial class MainWindow : Window
         DuesHost.Content = null;
         LoanHost.Content = null;
         editing = null; MemberIdInput.Clear(); MemberNameInput.Clear();
-        UsernameInput.Focus();
+        memberDates.Clear();
+        AccessHint.Text += setup ? "" : " Forgotten your staff password? Ask the administrator to reset it under Accounts. There is no email recovery. Administrator passwords cannot be reset here. Contact the person who keeps the society's administrator credentials.";
+        Dispatcher.BeginInvoke(() => { if (setup) SocietyInput.Focus(); else UsernameInput.Focus(); });
     }
 
     private async void Access_Click(object sender, RoutedEventArgs e)
@@ -65,6 +68,7 @@ public partial class MainWindow : Window
             AccessPanel.Visibility = Visibility.Collapsed;
             Workspace.Visibility = SignOutButton.Visibility = Visibility.Visible;
             AdminAccountsPanel.Visibility = RestorePanel.Visibility = account.Role == StaffRole.Administrator ? Visibility.Visible : Visibility.Collapsed;
+            RestoreRestriction.Visibility = account.Role == StaffRole.Administrator ? Visibility.Collapsed : Visibility.Visible;
             Workspace.SelectedIndex = 0;
             if (account.Role == StaffRole.Administrator) StaffGrid.ItemsSource = ledger.GetStaff(session);
             SearchInput.Clear(); RefreshMembers(); ClearEditor(); RefreshBackup();
@@ -73,9 +77,14 @@ public partial class MainWindow : Window
 
     private void RefreshMembers()
     {
+        var selected = (MembersGrid.SelectedItem as Member)?.Id;
         var members = ledger.SearchMembers(session, SearchInput.Text);
         MembersGrid.ItemsSource = members;
+        MembersGrid.SelectedItem = members.FirstOrDefault(m => m.Id == selected);
         MemberCount.Text = $"{members.Count} member{(members.Count == 1 ? "" : "s")}";
+        MemberGuidance.Text = members.Count == 0
+            ? string.IsNullOrWhiteSpace(SearchInput.Text) ? "No members yet. Enter Member ID, full name and joining date, then Save member." : "No matching members. Change the Member ID or name, or clear the search."
+            : "Select a member and View details for dues and loans. Double-click or Enter also opens details.";
     }
     private async void Search_Click(object sender, RoutedEventArgs e) => await Run(() => { RefreshMembers(); return Task.CompletedTask; }, "Register refreshed.");
     private void Search_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) { e.Handled = true; Search_Click(sender, e); } }
@@ -84,6 +93,7 @@ public partial class MainWindow : Window
     private bool CanDiscard() => !HasDraft() || MessageBox.Show(this, "Discard the unsaved member changes?", "Unsaved member", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
     private void ClearEditor()
     {
+        MemberError.Text = "";
         editing = null; MemberIdInput.Clear(); MemberNameInput.Clear(); blankJoiningDate = DateTime.Today;
         JoiningDateInput.SelectedDate = blankJoiningDate; EditorHeading.Text = "New member";
     }
@@ -102,13 +112,18 @@ public partial class MainWindow : Window
         { e.Handled = true; OpenMemberDetails(); }
     }
     private void Member_KeyDown(object sender, KeyEventArgs e)
-    { if (e.Key == Key.Enter) { e.Handled = true; OpenMemberDetails(); } }
+    {
+        if (e.Key is Key.Down or Key.Home && MembersGrid.SelectedItem is null && MembersGrid.Items.Count > 0)
+        { MembersGrid.SelectedIndex = 0; MembersGrid.ScrollIntoView(MembersGrid.SelectedItem); e.Handled = true; }
+        if (e.Key == Key.Enter) { e.Handled = true; OpenMemberDetails(); }
+    }
     private void MemberDetails_Click(object sender, RoutedEventArgs e) => OpenMemberDetails();
     private void OpenMemberDetails()
     {
         if (MembersGrid.SelectedItem is not Member member) { SetStatus("Select a member to view.", true); return; }
-        var window = new MemberDetailsWindow(ledger, session, member.Id) { Owner = this };
+        var window = new MemberDetailsWindow(ledger, session, member.Id, memberDates.GetValueOrDefault(member.Id, DateOnly.FromDateTime(DateTime.Today))) { Owner = this };
         window.ShowDialog();
+        memberDates[member.Id] = window.LastViewedDate;
         if (window.OpenDuesRequested)
         {
             Workspace.SelectedIndex = 3;
@@ -121,9 +136,13 @@ public partial class MainWindow : Window
         await Run(async () =>
         {
             if (date is null) throw new LedgerException("Choose a valid joining date.");
-            await Task.Run(() => ledger.SaveMember(session, previous?.Id, id, name, DateOnly.FromDateTime(date.Value), previous?.Revision ?? 0));
-            SearchInput.Clear(); RefreshMembers(); ClearEditor();
-        }, "Member saved.");
+            DateInput.Validate(JoiningDateInput);
+            var saved = await Task.Run(() => ledger.SaveMember(session, previous?.Id, id, name, DateOnly.FromDateTime(date.Value), previous?.Revision ?? 0));
+            RefreshMembers();
+            if (!MembersGrid.Items.Cast<Member>().Any(m => m.Id == saved.Id)) { SearchInput.Clear(); RefreshMembers(); }
+            MembersGrid.SelectedItem = MembersGrid.Items.Cast<Member>().Single(m => m.Id == saved.Id);
+            MembersGrid.ScrollIntoView(MembersGrid.SelectedItem); ClearEditor();
+        }, $"Member saved: {id} · {name}. The member is selected for View details.");
     }
     private void SignOut_Click(object sender, RoutedEventArgs e)
     {
@@ -138,13 +157,13 @@ public partial class MainWindow : Window
     private async void Backup_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new SaveFileDialog { Title = "Save a complete backup", Filter = "Ledger backup (*.sqlite)|*.sqlite", FileName = $"cooperative-backup-{DateTime.Now:yyyyMMdd-HHmmss}.sqlite", OverwritePrompt = false };
-        if (dialog.ShowDialog(this) != true) return;
+        if (!ChooseDestination(dialog)) return;
         await Run(async () => { await Task.Run(() => ledger.Backup(session, dialog.FileName)); RefreshBackup(); }, "Backup saved to " + dialog.FileName);
     }
     private async void Export_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new SaveFileDialog { Title = "Export all to Excel", Filter = "Excel workbook (*.xlsx)|*.xlsx", FileName = $"cooperative-export-{DateTime.Now:yyyyMMdd-HHmmss}.xlsx", OverwritePrompt = false };
-        if (dialog.ShowDialog(this) != true) return;
+        if (!ChooseDestination(dialog)) return;
         await Run(() => Task.Run(() => ledger.ExportExcel(session, dialog.FileName)), "Excel export saved to " + dialog.FileName);
     }
     private async void Restore_Click(object sender, RoutedEventArgs e)
@@ -158,7 +177,19 @@ public partial class MainWindow : Window
             var result = await Task.Run(() => ledger.Restore(session, dialog.FileName));
             ShowAccess();
             MessageBox.Show(this, "Backup restored. The previous database is saved at:\n\n" + result.PreviousDatabasePath, "Restore complete");
-        }, "Backup restored. Sign in using an account from that backup.");
+        }, "Backup restored. Sign in using an account from that backup.", "Restore could not finish. If the backup was rejected, the current ledger is unchanged. Choose another valid backup. ");
+    }
+    private bool ChooseDestination(SaveFileDialog dialog)
+    {
+        while (dialog.ShowDialog(this) == true)
+        {
+            if (!File.Exists(dialog.FileName) && !Directory.Exists(dialog.FileName)) return true;
+            // Reopen in the same folder after the warning, outside the native FileOk callback.
+            dialog.InitialDirectory = Path.GetDirectoryName(dialog.FileName);
+            dialog.FileName = Path.GetFileName(dialog.FileName);
+            MessageBox.Show(this, "Existing files are preserved. Enter a new filename in the same folder, or choose another folder.", "Choose a new filename", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        return false;
     }
     private string StaffPassword()
     {
@@ -176,32 +207,51 @@ public partial class MainWindow : Window
     }
     private async void ResetStaff_Click(object sender, RoutedEventArgs e)
     {
+        if (StaffGrid.SelectedItem is not StaffAccount account) { SetStatus("Select the staff account whose password needs resetting.", true); return; }
+        if (account.Role != StaffRole.Staff) { SetStatus("Use Change my password for the administrator account.", true); return; }
+        PasswordBox password = null!, confirmation = null!;
+        var form = new LedgerForm(this, "Reset staff password", "Save staff password", () =>
+        {
+            if (password.Password != confirmation.Password) throw new LedgerException("The new passwords do not match.");
+            ledger.ResetStaffPassword(session, account.Id, password.Password);
+        });
+        form.Context("Reset password for " + account.Username);
+        form.Hint("Use 8 to 256 characters. This signs out the staff account. Give the new password to that operator.");
+        password = form.Password("New password"); confirmation = form.Password("Confirm new password");
+        if (form.ShowDialog() != true) return;
         await Run(async () =>
         {
-            if (StaffGrid.SelectedItem is not StaffAccount account) throw new LedgerException("Select the staff account whose password needs resetting.");
-            var password = StaffPassword();
-            await Task.Run(() => ledger.ResetStaffPassword(session, account.Id, password));
+            await Task.CompletedTask;
             StaffPasswordInput.Clear(); StaffConfirmInput.Clear();
-        }, "Staff password reset.");
+        }, "Staff password reset for " + account.Username + ".");
     }
     private async void ChangePassword_Click(object sender, RoutedEventArgs e)
     {
         if (!CanDiscard()) return;
-        var dialog = new ChangePasswordWindow { Owner = this };
+        var dialog = new ChangePasswordWindow((current, next) => ledger.ChangePassword(session, current, next)) { Owner = this };
         if (dialog.ShowDialog() != true) return;
-        await Run(async () => { await Task.Run(() => ledger.ChangePassword(session, dialog.CurrentPassword, dialog.NewPassword)); ShowAccess(); }, "Password changed. Sign in with your new password.");
+        await Run(() => { ShowAccess(); return Task.CompletedTask; }, "Password changed. Sign in with your new password.");
     }
-    private async Task Run(Func<Task> work, string success)
+    private async Task Run(Func<Task> work, string success, string failureContext = "")
     {
         if (busy) return;
         busy = true; ContentRoot.IsEnabled = false; SignOutButton.IsEnabled = false; SetStatus("Working...");
         try { await work(); SetStatus(success); }
-        catch (Exception error) { SetStatus(error is LedgerException ? error.Message : "The operation could not finish. " + error.Message, true); }
+        catch (Exception error) { SetStatus(failureContext + (error is LedgerException ? error.Message : "The operation could not finish. " + error.Message), true); }
         finally { busy = false; ContentRoot.IsEnabled = true; SignOutButton.IsEnabled = true; }
     }
     private void SetStatus(string message, bool error = false)
     {
         StatusText.Text = message; StatusText.Foreground = error ? Brushes.Firebrick : (Brush)FindResource("Ink");
+        if (error && Workspace.SelectedIndex == 0 && HasDraft())
+        {
+            MemberError.Text = message;
+            if (message.Contains("Member ID", StringComparison.OrdinalIgnoreCase)) Dispatcher.BeginInvoke(() => { MemberIdInput.Focus(); MemberIdInput.SelectAll(); });
+        }
+    }
+    private void Workspace_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (ReferenceEquals(e.Source, Workspace) && session != Guid.Empty) SetStatus("");
     }
     protected override void OnClosing(CancelEventArgs e)
     {

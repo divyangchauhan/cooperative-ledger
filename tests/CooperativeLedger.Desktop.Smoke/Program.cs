@@ -39,6 +39,14 @@ internal static class Program
                 Control<DatePicker>(window, "JoiningDateInput").SelectedDate = new DateTime(2020, 2, 29);
                 await Click(window, "Save member");
                 Require(Control<DataGrid>(window, "MembersGrid").Items.Count == 1, "Member saved and listed");
+                Control<TextBox>(window, "MemberIdInput").Text = "invalid-date";
+                Control<TextBox>(window, "MemberNameInput").Text = "Synthetic invalid date";
+                Control<DatePicker>(window, "JoiningDateInput").Text = "31 February 2026";
+                await Task.Delay(50); await Click(window, "Save member");
+                Require(Control<DataGrid>(window, "MembersGrid").Items.Count == 1
+                    && Control<TextBlock>(window, "StatusText").Text.Contains("not a valid date", StringComparison.Ordinal), "Invalid joining date cannot silently save the previous date");
+                Control<DatePicker>(window, "JoiningDateInput").SelectedDate = DateTime.Today.AddDays(-1);
+                Control<DatePicker>(window, "JoiningDateInput").SelectedDate = DateTime.Today;
                 Control<TextBox>(window, "MemberIdInput").Text = "0012";
                 Control<TextBox>(window, "MemberNameInput").Text = "Duplicate";
                 await Click(window, "Save member");

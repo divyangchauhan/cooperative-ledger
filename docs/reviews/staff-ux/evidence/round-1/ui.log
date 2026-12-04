@@ -1,0 +1,70 @@
+Evidence: C:\Users\divya\devel\project\cooperative-ledger\artifacts\windows-ui-20261204-191329
+PASS: Initial administrator setup
+PASS: Member ID preserves leading zeros
+PASS: Duplicate member ID rejected
+PASS: Member search and edit
+PASS: Missing fee setup is visible before calculation
+PASS: Unconfigured charges cannot be calculated or posted
+PASS: Administrator configures fees and prorating
+PASS: UI preview prorates 16 inclusive days to INR 160
+PASS: Repeated UI charge generation is idempotent
+PASS: Calendar due date defaults to the first
+PASS: Partial dues payment saved through UI
+PASS: Payment form rejects overpayment
+PASS: Monthly history includes all six periods since joining
+PASS: History shows partial-payment arrears and unpaid count
+PASS: History exposes five unposted months
+PASS: Year filter preserves the whole monthly year
+PASS: History opens a posted period for payment
+PASS: Per-member anniversary dates saved
+PASS: Anniversary charge is due on period start
+PASS: Yearly anniversary uses the effective yearly fee
+PASS: Fee and membership changes preserve historical assessments
+PASS: Yearly view retains the earlier unpaid balance
+PASS: Loan reference, principal and approved rate saved
+PASS: Loan repayment and interest posting frequencies are independent
+PASS: Optional agreed installment terms saved
+PASS: Loan search filters unmatched references
+PASS: Loan details show original principal and pending calculation rules
+PASS: Duplicate loan reference rejected in the form
+PASS: Cancelled loan form leaves register unchanged
+PASS: Administrator enables the approved monthly policy
+PASS: Late and partial receipts allocate the expected interest
+PASS: Partial installment stays open with unpaid interest and overdue balance
+PASS: Monthly loan UI matches approved principal and posted interest
+PASS: Closed-month receipt is rejected without changing history
+PASS: Double-clicking a member opens that member's details
+PASS: Member details include posted membership balances
+PASS: Member details show past and unposted dues periods
+PASS: Member details show both of the member's loans
+PASS: Member overview separates calculated balances from register-only loans
+PASS: Member details open the selected loan ledger
+PASS: Member details open dues with the correct member selected
+PASS: Enter opens member details from the register
+PASS: Staff account creation
+PASS: Native backup save dialog and file creation
+PASS: Native Excel export dialog produces a workbook
+PASS: Existing backup cannot be overwritten
+PASS: Existing export cannot be overwritten
+PASS: Cancel native backup dialog
+PASS: Administrator resets staff password
+PASS: Old staff password rejected
+PASS: Staff cannot configure fee policies
+PASS: Staff account administration hidden
+PASS: Staff changes own password and is signed out
+PASS: Staff restore action hidden
+PASS: Staff Excel export
+PASS: Later record exists before restore
+PASS: Corrupt backup leaves current records untouched
+PASS: Cancelled restore leaves records untouched
+PASS: Restore replaces live records
+PASS: Restore preserves posted dues payments
+PASS: Restore preserves approved loan terms
+PASS: Restore preserves loan payment allocations
+PASS: Restore retains previous database
+PASS: Restored staff credentials work
+PASS: Restart preserves records and administrator login
+PASS: Second application instance is refused
+PASS: Startup recovery restores a damaged database
+PASS: Startup recovery preserves damaged file
+PASS: 68 real Windows UI checks.

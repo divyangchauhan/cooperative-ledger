@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0005-C0006. Society setup asks for society name and administrator credentials, then opens the member workspace.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0193-C0198, C0220-C0227. Staff creation and the separate named-account reset form follow the administrator's task.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0226, C0239. The reset heading names operator; the signed-in identity and role remain visible in the workspace.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0232, C0241. Before sign-in, recovery guidance names the administrator; own-password change warns that another sign-in follows.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "C0005, C0226. N/A. Society setup and credential management do not display or enter assessed, paid, principal or interest amounts.",
+    "obstacle": "N/A. No financial entry or balance display in this workflow.",
+    "improvement": "Not applicable."
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "S0117-S0121. Wrong current password leaves the new password fields populated; correcting it and signing in with Tab and Enter succeeds.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "S0120-S0121, C0226. Keyboard sign-in completes with Enter, and reset needs only the two new-password fields in its own form.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0232, S0117. Old reset credentials fail at sign-in, and a wrong current password cannot change the account.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0198, C0227, C0242-C0245. Staff creation reports completion; reset and own-password change are followed by successful sign-in with the appropriate credentials.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0226, C0241, S0117-S0119. Password forms offer Cancel, explain sign-out, and allow correction without re-entering the proposed password.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0226, C0232, C0239. Administrator, staff, reset and change-my-password language consistently identify the account and actor.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "C0005, C0232, C0275-C0278. Setup explains staff accounts come later; sign-in explains local recovery limits; restored staff credentials work.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0015, C0179-C0191. Members has visible View details and Edit selected actions, with double-click and Enter explained and exercised.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0018-C0024. Search, select, edit and save operate in the member register without another workspace.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "S0065-S0066, S0226. Editing and leaving for Backup and export retain Meera search and the selected member even after a second member exists.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0015, S0018. The register shows ID, name and joining date; details separate membership terms, posted dues and unposted periods.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "S0018, C0183. No-history details show zero posted dues alongside 36 fee-needed periods, while loan details distinguish calculated and register-only balances.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0015-C0024. Member ID keeps 0012; duplicate rejection leaves the ID and name available for correction; editing saves the revised name.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "S0123-S0126. Keyboard Down selects the search result, Enter opens it and Escape returns without a pointer selection.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0015, C0179, S0226. Duplicate ID cannot save, and opened details identify the selected member by ID and name.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0024, S0065. The edited name appears in the filtered register with the same selected member.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0016-C0017, S0126. Cancel asks before discarding the duplicate draft; Escape exits the read-only details window.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0015, C0179. Member ID, Full name and Joining date match the labels and values shown in details.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "S0018. A member without posted history shows fee-needed periods and an Open membership dues action rather than an unexplained blank table.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0026, S0111. Membership dues exposes Add fee policy for the administrator and names the missing effective date before calculation.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0028-C0037, C0067-C0087. Configure fees, set the member's dates and frequency, then calculate or post the chosen billing period.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0071, C0087. Membership dates names Asha and the dues page retains her selected identity and chosen billing date after changes.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 8,
+    "evidence": "C0033, C0081. The second fee-policy form shows new values and immutable-policy guidance, but no existing policy values beside them.",
+    "obstacle": "Adding the later immutable fee policy provides no on-screen comparison with the saved policy's fees, due day or partial-period treatment. A bookkeeper must remember or retrieve those values elsewhere.",
+    "improvement": "Show the policy effective for the chosen period, including effective date, monthly/yearly fees, due day and partial-period treatment, beside the new-policy entry."
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0033, C0037, C0087-C0088. Prorating explains inclusive calendar days and paisa rounding; July previews INR160 and the later yearly charge uses INR7320 without rewriting July.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0071, S0154. Inclusive start/end labels and frequency choices are readable; a start before joining gives the actual joining date and retains the form.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0067-C0087. Membership choices remain in the same member's dues workflow; monthly and yearly changes need no member reselection.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0026-C0027, S0111, S0154. Missing policy disables posting; staff receives an administrator instruction; invalid membership start cannot save.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0034-C0037, C0072-C0075. After saving policy or membership terms, the page shows the resulting terms and charge or due date.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0033, S0155-S0156, S0180-S0184. Fee-policy immutability is explained before Save; edited membership and fee drafts can be discarded without changing history.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0033, C0071. Monthly/yearly and calendar/anniversary are distinct choices; both forms use INR and explicit date labels.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "S0008, S0111. Empty setup and missing historical fees identify the prerequisite and the administrator's next action.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0056, C0179. Year and past dues and member details are visible entry points to period and loan balances.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0056-C0065, C0184-C0188. Select history period and open it for payment, or select a member loan and open its ledger.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0092, S0228. The year view retains member identity and earlier arrears; reopening member details retains the chosen balance date.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0059, C0092, S0056. Posted totals, unposted counts, fee-needed counts and earlier-year totals remain separate above the period table.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0092, C0183. The 2025 filter still reports INR410 of earlier unpaid posted dues; original loan principal and calculated balances use different columns.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0059, S0228. Period start year and As of are explicit; dates appear in day-month-year form with a date-entry example in the tooltip.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0063-C0065, C0184-C0188. Opening a selected period or loan carries its identity into the existing action rather than asking the operator to search again.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0059, S0056. Unposted rows have blank paid/outstanding fields and a Not posted or Fee needed status, avoiding false zero or collectible totals.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0092, S0228. Changing the year or reopening a chosen balance date shows corresponding dated records and totals.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0059, C0093, S0126. History says reading changes no records and has a Close action; member details also returns with Escape.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0059, C0183. Assessed, Paid, Outstanding, Overdue and original loan amounts remain distinguishable across the history and member views.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "S0018, S0056, C0119. No-history, missing-policy and register-only records explain why balances are absent and where to act next.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0037, C0040. Calculate charge, Post charge and Record payment are visible actions next to the member and charge table.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0035-C0048, S0047-S0054. Preview, post, select charge, enter receipt, then correct an overpayment in place and settle it.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "S0034-S0042. Returning from Backup and export keeps the selected charge; the payment dialog retains member and period context.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0047, S0051. Before Save, the receipt names the member, full period and remaining amount after all recorded payments.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0048, S0041-S0054. Partial payment shows assessed100, paid40 and remaining60 as of its receipt date; the next receipt shows paid100 and remaining0.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "S0051-S0054, S0146-S0149. Overpayment and impossible date leave amount, receipt reference and other valid inputs available; changing only the bad field succeeds.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "S0034-S0054. Selection survives navigation and the payment amount defaults to the remaining balance, reducing repeated lookup.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0040, S0051, S0144-S0149. Repeated posting keeps one charge; overpayment and invalid dates cannot save; correcting the date creates the receipt on the chosen date.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0048, S0041, S0054. Completion identifies amount, receipt date, member, period and remaining balance, then tells the operator whether the period is paid.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 8,
+    "evidence": "C0037-C0040, C0047. The payment form warns that corrections and reversals are unavailable, but the charge-preview page does not plainly say the new charge cannot be edited or reversed.",
+    "obstacle": "The charge preview explains Preview only and that existing posted charges remain unchanged, but does not plainly warn that the newly posted charge cannot be edited or reversed. The receipt form gives that warning only later.",
+    "improvement": "Place a short warning beside Post charge that the new assessment cannot be edited or reversed, and ask the operator to check member, period and amount."
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0047-C0048, S0054. Receipt inputs use INR and completion reports the same member, dates and amount with two decimals.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "C0026, C0037, S0146. Missing fees disable posting, empty charges explain Calculate then Post, and bad dates provide a concrete example.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0094-C0095, S0240. Loans provides Record disbursed loan and Open loan ledger as distinct actions.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0095-C0108, C0131-C0143. Approved terms are entered once, saved, selected in the register and opened for administrator policy enablement.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0105, S0240. The loan form keeps the member heading visible while scrolling, and the register preserves STAFF-2 search and selection after navigation.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 8,
+    "evidence": "S0170. After an impossible first-installment date is typed, the review summary still says 01 Feb 2026 while the field and inline error say 31 February 2026 is invalid.",
+    "obstacle": "With 31 February 2026 rejected in the first-installment field, the review summary still presents 01 Feb 2026 as the installment date. Two different dates compete while the operator corrects the form.",
+    "improvement": "Show Invalid date in the summary or omit the date until the typed field is valid; retain the inline error and block Save as now."
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0116, C0119. Original principal is labelled original; register-only yearly terms show no fabricated current principal or interest balance.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0126, S0167-S0172. Duplicate reference preserves approved terms, and invalid optional installment date blocks Save until corrected.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "S0167-S0172, S0240. Reference correction reuses entered terms; reopening work retains the reference filter and selected loan.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0105, C0126, C0119, S0173. Immutable terms are warned before Save; duplicate references fail; unsupported yearly policy and staff enablement are blocked with reasons.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0106-C0108, C0143. Saved terms appear in the register and details; enabling monthly policy returns a ledger that allows receipts.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "S0130-S0134, C0105. Declining discard keeps the loan draft; confirmed cancellation removes it, and saved-term immutability is stated.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "C0105, S0240. The review summary uses raw 100000 while the register uses 1,00,000.00; the register also splits Member and Repayment across letters.",
+    "obstacle": "The final review summary displays principal as 100000 rather than the register's 1,00,000.00. In the register, Member ID and Repayment split within words at the observed size.",
+    "improvement": "Format valid review amounts as INR with grouping and two decimals, and give the narrow register headings enough minimum width to wrap only between words."
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "S0010, C0119, S0173. Empty loans require a member; yearly loans explain unsupported calculations; staff is told an administrator must enable the policy.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0143-C0144. Record loan payment is the main action in an enabled loan ledger.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0144-C0162, S0203-S0210. Enter receipts in date order, save and inspect balances; a rejected closed-month date can be corrected in the same form.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0148, S0083. Each receipt heading names the loan reference, member ID and member name.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0148, C0173. Receipt guidance explains interest-first allocation, extra principal, automatic earlier postings and the latest closed month before Save.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0154, C0168, S0092. The INR500 receipt reports interest500 and principal0; later balances separate principal81914.86, posted interest899.78 and overdue5000.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "S0089-S0093, S0207-S0210. Invalid totals and closed-month dates retain amount and reference; correcting only the invalid input saves once.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0144-C0162. Consecutive receipts return to the same loan ledger, avoiding repeated member or loan selection.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0173, S0089-S0093, S0207. Closed-month receipts and amounts exceeding the debt fail without a new receipt; the operator can correct the entry.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0154, S0092. Completion reports the saved date and interest/principal allocation; settlement advances the historical balance date and immediately shows zero principal.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0148, C0174-C0175, S0207-S0210. The form warns against unavailable reversals, cancellation protects entered work, and correction keeps valid fields.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0148, C0154, S0092. Receipt labels and allocation feedback consistently distinguish interest, principal and extra principal in INR.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "C0119, C0173, S0096. Unsupported policy disables receipts; closed periods explain the restriction; the refreshed zero-rate ledger explicitly states settlement.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0163-C0165. Post monthly interest opens a dedicated month-close form from the loan ledger.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0144-C0168. Earlier completed months post during receipts, then explicit March close produces the next due installment.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0165. The close form repeats loan and member identity, the prior closed month and the chosen month end.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0165. The form tells the operator to enter all receipts first and explains that the selected month and earlier months close.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0168, S0201. Posted unpaid interest and overdue installments remain separate; completion says the next installment appears from its due date.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0165, S0195-S0199. A single Close through month end field accepts the intended date and remains a separate operation from viewing balances.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0163-C0168, S0197-S0201. Closing through a month needs one date and one action; repetition safely leaves the same posted row count.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0165, C0173, S0200-S0201. Closure warns about missing receipts, rejects a subsequent closed-month receipt and does not duplicate a repeated posting.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0168, S0201. After close, the latest closed month, principal, posted interest and installment table are visible together.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0165. Cancel remains available before posting; the form states that reopening or reversing a closed month is unavailable.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0165, C0168. Month end, closed through, posted interest and due installment have distinct labels and day-month-year dates.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "C0119, S0096. Register-only loans explain disabled posting; a settled zero-rate loan states that no debt remains.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0202, C0247. Backup and export is a top-level tab with separate backup, Excel export and administrator restore actions.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0200-C0218, C0261-C0269. Choose destination, save, inspect completion; restoration chooses a backup and requests confirmation before replacement.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0201-C0202, C0262. Native dialogs expose the chosen path and restore confirmation repeats the source file.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0202, C0262. Backup explains records, accounts and settings; Excel is for reading; restore explains replacement and restored credentials.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0202. Backup/export has no assessed or interest amounts. Its relevant distinction is explicit: Excel is for reading, the complete backup restores the ledger.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0201, C0208-C0215. Native file dialogs label backup type and filename; choosing an existing name gives a new-filename instruction without losing the dialog.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0200-C0205, C0208-C0215. Backup and Excel export each use a direct command and a native save dialog; filename correction stays in the same task.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0208-C0215, C0262-C0266. Existing files cannot be overwritten; restore requires confirmation, and corrupt or cancelled restore leaves records intact.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0202, C0205, C0263, C0269. Completion names the saved file and last-backup time; corrupt restore explains the error; successful restore names the retained prior database.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0216-C0218, C0265-C0274, C0285. Cancel backs out, restore keeps the previous database, and startup recovery promises to preserve the damaged file.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0202, C0262, C0269. Back up, export and restore remain distinct; the explanatory text consistently calls the retained database a safety copy.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "C0263, C0285-C0292, S0113. Corrupt restore directs the operator to another valid backup; damaged startup offers recovery; staff is directed to an administrator for restore.",
+    "obstacle": "No material obstacle observed in the supplied journeys.",
+    "improvement": "None required for the observed scenario."
+  }
+]

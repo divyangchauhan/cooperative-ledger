@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0005 and 0194-0195 show a single Create administrator action followed by the Accounts staff form.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0001-0006, 0190-0195 and 0212-0235 follow setup, staff creation, reset and own-password change without unrelated screens.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0216-0217 show the selected operator row and administrator identity; 0222 retains the entered username after rejection.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0005 states the password minimum; 0222 explains staff reset and the absence of an email bypass before sign-in.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: account setup and authentication show no financial assessment, payment or balance.",
+    "obstacle": "N/A: account setup and authentication show no financial assessment, payment or balance.",
+    "improvement": "Not applicable."
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Supplement 0117-0119 retain new-password entries and focus the incorrect current password for correction.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "Supplement 0120-0121 demonstrates injected Tab and Enter sign-in. Core 0213-0217 reuses the staff row for reset. Physical keyboard and full tab traversal are not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0222 rejects the old password; supplement 0117 rejects the wrong current password without closing the form.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0195 and 0217 show completion messages; 0232 signs out after a password change; 0268 confirms restored credentials.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": 7,
+    "evidence": "Core 0222 and supplement 0105 advise using a known-credential backup but show only username, password and Sign in.",
+    "obstacle": "The pre-sign-in advice says to use a known-credential backup, but the screen has no restore action or steps for reaching recovery while signed out.",
+    "improvement": "Link to the approved recovery procedure from sign-in and state how a locked-out administrator starts it without bypassing authentication."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "Core 0005, 0217, 0222 and 0231 use administrator, staff, sign in and password consistently.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "Core 0222 and supplement 0105 expose recovery advice before sign-in, but no way to reach the advised backup restoration is visible.",
+    "obstacle": "A staff password has an actionable administrator reset route, but lost-administrator guidance stops at 'use a backup' without a reachable next step.",
+    "improvement": "Add the exact supported recovery steps or a help entry beside sign-in, including the need for known backup credentials."
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0024 labels View details and explains double-click and Enter; member creation remains visible next to the register.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0007-0024 creates, rejects a duplicate, searches and edits in the member register; 0176 and 0188 open details.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Supplement 0059-0066 preserves Meera search and the selected edited member. Core 0184-0185 opens dues for the correct member.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0024 shows ID, full name and joining date beside a short editor; supplement 0018 explains the no-history member.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: member registration and search have no financial entry. The financial overview is assessed under workflow D.",
+    "obstacle": "N/A: member registration and search have no financial entry. The financial overview is assessed under workflow D.",
+    "improvement": "Not applicable."
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Core 0011 preserves ID 0012, 0015 rejects its duplicate, and 0023-0024 saves the corrected name without losing the search.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": null,
+    "evidence": "Not tested: a complete keyboard search-select-open journey. Final supplement 0123 records Down selected=False while focus is on View details; 0124 uses automation selection before Enter succeeds at 0125. Pointer opening and Enter on an already selected row are demonstrated, but independent keyboard selection is not.",
+    "obstacle": "Not tested: a complete keyboard search-select-open journey. Final supplement 0123 records Down selected=False while focus is on View details; 0124 uses automation selection before Enter succeeds at 0125. Pointer opening and Enter on an already selected row are demonstrated, but independent keyboard selection is not.",
+    "improvement": "Run and capture this scenario before assigning a score."
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0014-0015 rejects a duplicate ID and leaves the editor available. The selected member is named in details at 0176.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0024 updates the selected row to Asha S. Shah and reports Member saved.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "Core 0016-0017 asks before discarding an unsaved duplicate member; 0189 closes details without a write. Final supplement 0125-0126 also demonstrates injected Escape returning from member details.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "Core 0024 uses Member ID, Full name, Joined, New member and Edit selected consistently; the leading-zero hint gives 0012.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "Supplement 0018 shows no loans, zero posted totals and 36 periods needing fees, rather than implying billing is complete.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0026 identifies missing fees and points directly to Add fee policy; the button is beside charge actions.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0028-0037 adds effective fees, returns to dues and previews the prorated charge; 0067-0087 changes membership terms in place.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0071 names member 0012 and the inclusive dates; 0088 shows Yearly, Anniversary and the saved dates on returning.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0033 explains effective dates, historical charge preservation, due-day behavior and inclusive prorating next to the fields.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "Core 0037 shows INR 160 for 16 of 31 days; 0087-0088 show INR 7320 under the later annual policy while prior assessments remain.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Core 0033 labels monthly/yearly INR and due day separately; 0071 labels both inclusive dates and the optional end date.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "Core 0028-0037 and 0071-0075 keep fee and membership setup within dues, with a direct return to the selected member. Full keyboard operation is not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0026-0027 disables calculation/posting with no policy; 0227 hides staff fee configuration; supplement 0111 names the required administrator action and effective date.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0034 and 0072-0075 return to the dues screen with configured terms; 0088 verifies unchanged earlier assessments.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": null,
+    "evidence": "Not tested: the supplied core and initial supplemental sequence does not cancel an edited fee or membership form or demonstrate recovery from invalid membership dates.",
+    "obstacle": "Not tested: the supplied core and initial supplemental sequence does not cancel an edited fee or membership form or demonstrate recovery from invalid membership dates.",
+    "improvement": "Run and capture this scenario before assigning a score."
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "Core 0033 displays the implementation-style word FullPeriod in its explanation, despite otherwise plain labels.",
+    "obstacle": "The partial-period explanation exposes FullPeriod as one word, unlike the rest of the plain-language form.",
+    "improvement": "Display 'Full period' in the option and its explanation."
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "Supplement 0008 directs the operator to create a member; 0111 explains how an administrator must cover a missing historical fee period.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0056 and 0089 enter Year and past dues from dues; 0176-0180 open a combined member overview from the register.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0056-0065 filters history then opens a selected period for payment; 0181-0185 moves from overview to the selected loan or member dues.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0092 keeps the member heading and reports earlier unpaid periods outside the year filter; 0182 and 0185 retain the chosen loan/member.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0092 separates current-year totals, earlier arrears and unposted estimates; supplement 0056 counts missing fee periods separately.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "Core 0180 separates calculated loans from a register-only loan and excludes unposted interest; 0092 separates assessed, paid, outstanding and overdue.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Core 0092 labels Period start year, Pending only and As of; 0057-0062 changes date and year without financial entry.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "Core 0063-0065 opens the selected posted period directly; 0181-0182 opens the selected loan without reselection. Full keyboard history navigation is not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0058-0060 and supplement 0056 mark estimates as unposted and exclude them from posted totals; 0092 keeps earlier unpaid balances visible.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0092 updates totals for 2025; 0180 shows both member loans and their distinct calculation status.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "Core 0093 and 0189 close read-only views; the history hint explicitly says viewing history does not change records.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "Core 0180 exposes Calculation rules: monthly-principal-v1 in the selected loan summary.",
+    "obstacle": "The member overview exposes monthly-principal-v1 as calculation-rule language in the staff-facing summary.",
+    "improvement": "Use a readable approved-policy name in the main summary and reserve the version identifier for optional technical detail."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "Supplement 0018 and 0056 show empty posted history, no loans and Fee needed rows with no invented amounts.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0037 places Calculate charge, Post charge and Record payment on the dues screen with an explicit preview-only instruction.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0035-0048 previews, posts and pays a charge; supplement 0046-0054 corrects an overpayment in the same form.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0053 names member and period; supplement 0031-0035 retains selected charge and date after leaving dues.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0053 shows the remaining INR 100 and warns that corrections and reversals are unavailable before Save.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "Core 0037 labels the charge as preview; 0048 separates INR 60 paid from INR 100 remaining; supplement 0054 shows a paid period with zero remaining.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 2,
+    "evidence": "Supplement 0051 preserves amount 60.01, payment date and reference; 0052-0054 changes only the amount to 60 and saves. Final supplement 0142-0144 types impossible 31 February 2026, leaves the field, then saves one persisted receipt on 04 Dec 2026 with no validation error.",
+    "obstacle": "An impossible typed date silently reverts to 04 Dec 2026 on focus loss, and Save records that substituted date instead of keeping the invalid entry for correction.",
+    "improvement": "Preserve invalid date text, show a field-specific error and block Save until the operator supplies a valid date."
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "Core 0040 selects the posted charge and directs Record payment; supplement 0051-0054 needs only amount correction then Save. Full keyboard form completion is not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 2,
+    "evidence": "Core 0039-0040 repeats posting without duplication; supplement 0051 rejects overpayment before 0054 settles the exact remaining amount. Final supplement 0142-0144 types impossible 31 February 2026, leaves the field, then saves one persisted receipt on 04 Dec 2026 with no validation error.",
+    "obstacle": "The payment form accepts a receipt after an impossible date entry silently restores the prior date, creating a wrong-date financial record.",
+    "improvement": "Treat date parse failure as an invalid form state that survives focus changes and cannot reach the save operation."
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 7,
+    "evidence": "Supplement 0042 moves the balance date to the new receipt date and shows INR 60 remaining; 0054 states paid and offers another period/member. Final supplement 0142-0144 types impossible 31 February 2026, leaves the field, then saves one persisted receipt on 04 Dec 2026 with no validation error.",
+    "obstacle": "Completion reports a successful payment on the substituted date without explaining that the entered date was invalid.",
+    "improvement": "Reject before writing and show the invalid date beside its field; successful completion should only follow an explicitly valid entered date."
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 3,
+    "evidence": "Core 0054-0055 confirms discard; supplement 0051-0054 preserves rejected entries for correction. The irreversible-save warning is visible at core 0053. Final supplement 0142-0144 types impossible 31 February 2026, leaves the field, then saves one persisted receipt on 04 Dec 2026 with no validation error.",
+    "obstacle": "The silently substituted date creates a saved receipt that the form explicitly says cannot be corrected or reversed.",
+    "improvement": "Prevent this save before mutation and preserve all fields for date correction. Do not add or assume an unapproved reversal workflow."
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "Core 0053 and supplement 0054 consistently name member, billing period, Payment in INR, remaining balance and paid completion.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 3,
+    "evidence": "Core 0026-0027 blocks unconfigured posting with instructions; supplement 0054 distinguishes full payment from partial-payment feedback. Final supplement 0142-0144 types impossible 31 February 2026, leaves the field, then saves one persisted receipt on 04 Dec 2026 with no validation error.",
+    "obstacle": "The impossible-date exception receives no validation message and becomes a saved receipt on the previous date.",
+    "improvement": "Handle impossible dates as a recoverable validation error with a valid-date example and unchanged amount/reference fields."
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0095 exposes Record disbursed loan; 0138 opens the selected loan ledger; 0115 provides View loan details.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0128-0140 records approved terms, selects the new loan, opens its ledger and enables the eligible policy.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 8,
+    "evidence": "Core 0105 shows the scrolled lower half of the form at Save, with member identity and reference outside the visible area.",
+    "obstacle": "Scrolling to the lower loan fields removes the member identity and loan reference from view while Save remains available.",
+    "improvement": "Keep the selected member and loan reference in a fixed form header through scrolling."
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 8,
+    "evidence": "Core 0105 shows installment terms and Save while member, principal, annual rate and the immutable-terms warning are above the scroll viewport.",
+    "obstacle": "The operator reaches Save with the principal, annual rate and immutable-terms warning outside the visible viewport.",
+    "improvement": "Keep a compact identity and approved-terms summary beside the fixed Save area so staff can check the record before saving."
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "Core 0106-0108 retains original principal, precise approved rate and separate frequencies; 0116 distinguishes approved terms from unconfigured calculations.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "Core 0123 keeps duplicate-reference fields after rejection; 0105 shows a long vertical form with the earlier identifying fields offscreen at Save.",
+    "obstacle": "The long single-column loan form forces a separate scroll back to check earlier financial entries before Save.",
+    "improvement": "Reduce avoidable spacing or group related fields while preserving typography, and keep the record summary visible."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 8,
+    "evidence": "Core 0136-0138 auto-selects the new loan; supplement 0098 retains selection on return. The scrolled form at core 0105 requires a return to the top to verify identity before saving. Full keyboard traversal is not tested.",
+    "obstacle": "Verifying the chosen member and principal at the end of every loan entry requires returning to the top of the form.",
+    "improvement": "Keep identity and principal visible while staff enter the installment and notes fields."
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 8,
+    "evidence": "Core 0123 rejects a duplicate and 0139 gates policy activation; at core 0105 the irreversible Save button is visible after the chosen member and reference have scrolled away.",
+    "obstacle": "The irreversible save can be activated when the member, reference and original principal are no longer visible.",
+    "improvement": "Pin the member, reference and principal next to the save controls, with the existing no-edit warning."
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0136-0140 selects the recorded loan and directs the operator to its ledger; policy activation updates the ledger explanation.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "Core 0124-0126 confirms discard and leaves the register unchanged; 0123 retains the invalid form. Final supplement 0130-0132 uses Escape then No to retain keep-this-draft; 0133-0134 confirms discard.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "Core 0123 tells staff that saved terms cannot be edited 'in this increment'; 0116 calls eligibility 'Rules not configured'.",
+    "obstacle": "The immutable-terms warning says 'in this increment', which describes development scope instead of the operator's constraint.",
+    "improvement": "Say 'Saved loan terms cannot be edited' and use a readable calculation-policy status."
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "Supplement 0010 explains member creation when the register is empty; core 0116 explains unconfigured calculations. Staff policy activation restriction is not yet demonstrated in the initial supplemental sequence.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0141 exposes Record loan payment as the main ledger action; supplement 0083-0084 shows the opened payment form.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0141-0159 accepts late, partial and extra-principal receipts in chronological order and returns to the ledger after each.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0145 names monthly-1, 0012 and Asha S. Shah; supplement 0093 advances the earlier balance date to the settlement date.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0145 explains oldest installment allocation, interest before principal, automatic prior-month posting and unavailable reversals before Save.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "Core 0151 and 0162 report interest, principal and extra principal separately; supplement 0093 reports zero principal after full payment.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Supplement 0089 retains receipt date, amount and settlement reference after overpayment; 0090-0093 corrects only the amount and saves.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "Core 0145-0150 returns to the same ledger for the next payment; supplement 0089-0093 corrects in place. Full keyboard receipt completion is not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0170 rejects a receipt into a closed month; supplement 0089 rejects more than principal and due interest while preserving fields.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0162 reports INR 14500 split into interest 395.68, principal 14104.32 and extra principal 10000; supplement 0093 shows the updated dated balance immediately.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "Core 0171-0172 confirms discard; supplement 0089-0093 keeps rejected work for correction. Core 0145 explains that a saved receipt cannot be reversed.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "Core 0145 and 0162 consistently use receipt date, interest, principal and INR, with specific member/loan identity.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "Supplement 0096 shows a zero-rate fully paid loan but still instructs the operator to check for unposted interest before treating it as settled.",
+    "obstacle": "A fully paid zero-rate loan still tells staff to check for unposted interest before treating it as settled.",
+    "improvement": "For an established zero-rate loan with zero posted principal and interest, state that there is no remaining recorded debt and avoid implying interest may accrue."
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0160 exposes Post monthly interest beside Record loan payment, and 0162 clearly names the posting command.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0159-0165 records March receipts before the explicit March close, then displays April installments.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0162 repeats member and loan identity and the current closed-through date before accepting a later month end.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0162 warns to enter receipts first, says earlier months close too, and explains that repeating a close does not duplicate entries.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "Core 0165 separates principal, posted unpaid interest and overdue installments, explicitly excluding unposted interest and double counting.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Core 0162 uses one labelled Close through month end date field and distinct Post interest and Cancel buttons.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "Core 0160-0162 requires only opening the close form, entering month end and posting. Full keyboard close and repeat-close interaction are not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0162 warns that closed months cannot accept receipts; 0167-0170 demonstrates rejection after the March close.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "Core 0165 names 31 Mar 2026 as closed and explains when the next installment appears; totals include the posting.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "Core 0162 states that reopening or reversing is unavailable and presents Cancel before posting. Actual close-form cancellation is not tested.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "Core 0162 and 0165 consistently distinguish posting interest, month closing, installments and recorded receipts.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "Supplement 0096 keeps Post monthly interest enabled on a fully paid zero-rate loan and gives generic unposted-interest guidance.",
+    "obstacle": "The zero-rate settled case keeps the normal posting action and generic unposted-interest warning without explaining whether anything remains to close.",
+    "improvement": "Show specific no-debt guidance for this case and clarify the effect of a further close without changing the approved calculation rules."
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "Core 0199 uses a named Backup and export tab with separate backup, Excel and restore sections; 0275 offers startup recovery.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "Core 0197-0202 opens native Save dialogs and produces files; 0257-0268 confirms restore, signs out and accepts restored credentials.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "Core 0199 records the saved path and time; 0252 names the restore source and 0259 names the safety-copy destination.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "Core 0199 distinguishes complete backup from Excel export and warns about restored credentials; 0252 confirms replacement and preserving the current database.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: file backup, export and restore do not present a financial calculation or balance. Workbook financial content is not evaluated here.",
+    "obstacle": "N/A: file backup, export and restore do not present a financial calculation or balance. Workbook financial content is not evaluated here.",
+    "improvement": "Not applicable."
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "Core 0198 and 0201 use native filename dialogs; 0205 and 0208 reject an existing filename with plain instructions.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": 8,
+    "evidence": "Core 0203-0208 closes each save dialog after the existing-name rejection, requiring the operator to reopen the dialog to enter a new name. Full keyboard dialog operation is not tested.",
+    "obstacle": "An existing-name rejection returns staff to the main screen, so they must reopen the save dialog before entering a new filename.",
+    "improvement": "Reopen or retain the native save dialog at the same folder with the attempted name selected after a conflict."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "Core 0205 and 0208 preserve existing files; 0252 defaults No before replacement; 0253 rejects corrupt input without replacing live records.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "Core 0199 and 0202 report saved output; 0259 reports successful restore and a prior-copy path. At 0253 failure text does not confirm that current records survived.",
+    "obstacle": "The corrupt-restore failure does not tell the operator whether the current records are intact.",
+    "improvement": "State 'The backup could not be restored. Your current ledger is unchanged' and offer to choose another backup."
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "Core 0210-0211 cancels backup; 0255-0256 cancels restore; 0259-0264 preserves the prior database; 0275-0282 recovers damaged startup data.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "Core 0199 distinguishes backup, export and restore in plain words; dialogs retain Windows Save, Cancel and confirmation conventions.",
+    "obstacle": "No material obstacle observed in the cited interaction.",
+    "improvement": "No change requested for the observed path."
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "Core 0253 says only that the database is damaged or unsupported; supplement 0113 explains the staff restore restriction and next administrator step.",
+    "obstacle": "The corrupt-restore error explains the problem but gives no next action.",
+    "improvement": "Add a specific choose-another-backup instruction and keep the failed file's path available for identification."
+  }
+]
