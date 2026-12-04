@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using CooperativeLedger.Application;
@@ -42,6 +43,7 @@ public partial class MainWindow : Window
         StaffPasswordInput.Clear(); StaffConfirmInput.Clear();
         MembersGrid.ItemsSource = null; StaffGrid.ItemsSource = null;
         DuesHost.Content = null;
+        LoanHost.Content = null;
         editing = null; MemberIdInput.Clear(); MemberNameInput.Clear();
         UsernameInput.Focus();
     }
@@ -57,6 +59,7 @@ public partial class MainWindow : Window
             PasswordInput.Clear(); ConfirmPasswordInput.Clear();
             var account = ledger.CurrentAccount(session);
             DuesHost.Content = new DuesView(ledger, session);
+            LoanHost.Content = new LoanView(ledger, session);
             SocietyHeading.Text = ledger.SocietyName;
             IdentityText.Text = $"{account.Username} · {account.Role}";
             AccessPanel.Visibility = Visibility.Collapsed;
@@ -92,6 +95,25 @@ public partial class MainWindow : Window
         if (!CanDiscard()) return;
         editing = member; MemberIdInput.Text = member.MemberId; MemberNameInput.Text = member.FullName;
         JoiningDateInput.SelectedDate = member.JoiningDate.ToDateTime(TimeOnly.MinValue); EditorHeading.Text = "Edit member";
+    }
+    private void Member_DoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject source && ItemsControl.ContainerFromElement(MembersGrid, source) is DataGridRow { Item: Member })
+        { e.Handled = true; OpenMemberDetails(); }
+    }
+    private void Member_KeyDown(object sender, KeyEventArgs e)
+    { if (e.Key == Key.Enter) { e.Handled = true; OpenMemberDetails(); } }
+    private void MemberDetails_Click(object sender, RoutedEventArgs e) => OpenMemberDetails();
+    private void OpenMemberDetails()
+    {
+        if (MembersGrid.SelectedItem is not Member member) { SetStatus("Select a member to view.", true); return; }
+        var window = new MemberDetailsWindow(ledger, session, member.Id) { Owner = this };
+        window.ShowDialog();
+        if (window.OpenDuesRequested)
+        {
+            Workspace.SelectedIndex = 3;
+            ((DuesView)DuesHost.Content).ShowMember(member.Id, window.BalanceDate, window.SelectedDuesPeriod);
+        }
     }
     private async void SaveMember_Click(object sender, RoutedEventArgs e)
     {

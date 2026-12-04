@@ -1,0 +1,57 @@
+<Window x:Class="CooperativeLedger.Desktop.MemberDetailsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Member details" Width="1120" Height="780" MinWidth="980" MinHeight="660" Language="en-IN"
+ WindowStartupLocation="CenterOwner" Style="{StaticResource {x:Type Window}}">
+ <Grid Margin="24">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock x:Name="DetailsHeading" FontFamily="Georgia" FontSize="25" Margin="0,0,0,6" TextWrapping="Wrap"/>
+   <TextBlock x:Name="DetailsMembership" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
+   <TextBlock x:Name="DetailsDuesSummary" FontWeight="Bold" TextWrapping="Wrap"/>
+   <TextBlock x:Name="DetailsLoanSummary" TextWrapping="Wrap" Margin="0,6,0,0"/>
+  </StackPanel>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,12">
+   <Label Content="Balances as of" Target="{Binding ElementName=DetailsDate}"/>
+   <DatePicker x:Name="DetailsDate" AutomationProperties.Name="Member balances as of" Width="150"/>
+   <Button Content="Refresh member details" Click="Refresh_Click" Margin="12,0,0,0"/>
+  </StackPanel>
+  <TabControl x:Name="DetailsTabs" Grid.Row="2">
+   <TabItem Header="Membership dues">
+    <Grid Margin="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock x:Name="DetailsUnposted" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
+     <DataGrid x:Name="MemberDuesGrid" Grid.Row="1" AutomationProperties.Name="This member's dues">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="235"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
+       <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=dd MMM yyyy}" Width="115"/>
+       <DataGridTextColumn Header="Charge INR" Binding="{Binding Charge, StringFormat=N2}" Width="*"/>
+       <DataGridTextColumn Header="Paid INR" Binding="{Binding Paid, StringFormat=N2}" Width="*"/>
+       <DataGridTextColumn Header="Unpaid INR" Binding="{Binding Outstanding, StringFormat=N2}" Width="*"/>
+       <DataGridTextColumn Header="Overdue INR" Binding="{Binding Overdue, StringFormat=N2}" Width="*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <Button Grid.Row="2" Content="Open membership dues" Click="Dues_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Loans">
+    <Grid Margin="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock x:Name="MemberLoansHint" Text="Balances use posted records. Unposted interest is excluded. Select a loan to see its terms." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
+     <DataGrid x:Name="MemberLoansGrid" Grid.Row="1" AutomationProperties.Name="This member's loans" SelectionChanged="Loan_Changed" MouseDoubleClick="Loan_DoubleClick">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="110"/>
+       <DataGridTextColumn Header="Original INR" Binding="{Binding OriginalPrincipal, StringFormat=N2}" Width="115"/>
+       <DataGridTextColumn Header="Rate %" Binding="{Binding AnnualRatePercent}" Width="75"/>
+       <DataGridTextColumn Header="Principal INR" Binding="{Binding Principal, StringFormat=N2}" Width="115"/>
+       <DataGridTextColumn Header="Interest INR" Binding="{Binding PostedInterest, StringFormat=N2}" Width="110"/>
+       <DataGridTextColumn Header="Overdue INR" Binding="{Binding Overdue, StringFormat=N2}" Width="110"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="180"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <ScrollViewer Grid.Row="2" MaxHeight="110" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0"><TextBlock x:Name="MemberLoanTerms" TextWrapping="Wrap"/></ScrollViewer>
+     <Button x:Name="OpenMemberLoan" Grid.Row="3" Content="Open selected loan" Click="Loan_Click" HorizontalAlignment="Left" Margin="0,12,0,0" IsEnabled="False"/>
+    </Grid>
+   </TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="3" Margin="0,12,0,0"><Button Content="Close" IsCancel="True" DockPanel.Dock="Right" Margin="12,0,0,0"/><TextBlock x:Name="DetailsStatus" Text="Select a period or loan to open its ledger." TextWrapping="Wrap" VerticalAlignment="Center"/></DockPanel>
+ </Grid>
+</Window>

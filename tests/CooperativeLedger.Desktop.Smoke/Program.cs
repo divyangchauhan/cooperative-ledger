@@ -116,6 +116,38 @@ internal static class Program
                 Require(historyGrid.Items.Count == 10, "Pending-only history hides paid periods and retains unposted ones");
                 Require(historyGrid.ActualHeight >= 100, "History table fits the minimum window");
                 await Capture(historyWindow, "history-minimum-window"); historyWindow.Close();
+                var testLoan = ledger.RecordLoan(testSession, Guid.NewGuid(), historyMember.Id, "00001", 100000, 12, new(2024, 1, 1), new(2024, 1, 10), CooperativeLedger.Domain.LoanFrequency.Monthly,
+                    firstInstallmentOn: new(2024, 2, 1), agreedInstallment: 5000);
+                tabs.SelectedIndex = 4; await Task.Delay(100); window.UpdateLayout();
+                var loans = Descendants(window).OfType<DataGrid>().Single(g => g.Name == "LoansGrid");
+                Console.WriteLine($"Loan table height {loans.ActualHeight}, rows {loans.Items.Count}");
+                await Capture(window, "loans-minimum-window");
+                Require(loans.ActualHeight >= 100 && loans.Items.Count == 1, "Loan register shows saved terms at the minimum window");
+                var loanDetails = Button(window, "View loan details");
+                Require(loanDetails.TransformToAncestor(window).Transform(new Point(0, loanDetails.ActualHeight)).Y < window.ActualHeight, "Loan details button fits the minimum window");
+                await Capture(window, "loans-minimum-window");
+                ledger.EnableMonthlyLoan(testSession, testLoan.Id); ledger.PostLoanInterest(testSession, testLoan.Id, new(2024, 1, 31));
+                var loanWindow = new LoanLedgerWindow(ledger, testSession, ledger.SearchLoans(testSession).Single()) { Owner = window, Width = 980, Height = 660 };
+                loanWindow.Show(); await Task.Delay(100); loanWindow.UpdateLayout();
+                Require(Control<DataGrid>(loanWindow, "LoanInstallments").ActualHeight >= 100, "Monthly installment table fits the minimum window");
+                var loanPayment = Button(loanWindow, "Record loan payment");
+                Require(loanPayment.TransformToAncestor(loanWindow).Transform(new Point(0, loanPayment.ActualHeight)).Y < loanWindow.ActualHeight, "Loan payment button fits the minimum window");
+                await Capture(loanWindow, "loan-ledger-minimum-window"); loanWindow.Close();
+                var memberWindow = new MemberDetailsWindow(ledger, testSession, historyMember.Id) { Owner = window, Width = 980, Height = 660 };
+                memberWindow.Show(); await Task.Delay(100); memberWindow.UpdateLayout();
+                Require(Control<DataGrid>(memberWindow, "MemberDuesGrid").ActualHeight >= 100, "Member details dues fit the minimum window");
+                await Capture(memberWindow, "member-details-dues-minimum-window");
+                Control<TabControl>(memberWindow, "DetailsTabs").SelectedIndex = 1; await Task.Delay(100); memberWindow.UpdateLayout();
+                Require(Control<DataGrid>(memberWindow, "MemberLoansGrid").ActualHeight >= 100, "Member details loans fit the minimum window");
+                await Capture(memberWindow, "member-details-loans-minimum-window"); memberWindow.Close();
+                var navigationView = new DuesView(ledger, testSession);
+                var navigationWindow = new Window { Owner = window, Content = navigationView, Width = 980, Height = 660 };
+                var targetPeriod = ledger.GetDuesHistory(testSession, historyMember.Id, new(2026,12,4)).First(r => r.Posted is not null);
+                navigationView.ShowMember(historyMember.Id, new(2026,12,4), targetPeriod);
+                navigationWindow.Show(); await Task.Delay(100); navigationWindow.UpdateLayout();
+                Require(((DataGrid)navigationView.FindName("DuesGrid")).SelectedItem is CooperativeLedger.Domain.DuesBalance selectedDues
+                    && selectedDues.Assessment.Id == targetPeriod.Posted!.Assessment.Id, "Opening dues before its first load preserves the selected period");
+                navigationWindow.Close();
                 Console.WriteLine($"PASS: {checks} WPF interaction/layout checks.");
                 Console.WriteLine("Synthetic data folder: " + folder);
                 if (args.Contains("--inspect")) { window.Closed += (_, _) => wpf.Shutdown(); return; }

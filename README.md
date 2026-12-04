@@ -7,12 +7,17 @@ A Windows desktop ledger for a small housing cooperative society in India. Staff
 - Set up a society and local administrator. Create staff accounts, reset staff passwords and change your own password.
 - Create, edit and search members by Member ID or name. Member IDs remain text, including leading zeros. IDs are unique after trimming whitespace and ignoring case; internal record identities stay fixed when a Member ID changes.
 - Set each member's membership dates, monthly or yearly frequency, and calendar or anniversary billing. Configure dated fees, calculate and post charges, and record partial payments. Repeating charge generation preserves the existing charge.
+- Record approved, disbursed loans and search by loan reference, Member ID or name. Preserve original principal, fixed approved rate and repayment terms.
 - Save a complete SQLite backup to a chosen folder or removable drive. Restore a validated backup as an administrator, with a retained copy of the previous database.
-- Export society details, members, fee policies, dues assessments, payments, staff and change history to Excel. Password hashes stay out of Excel. Exports split large tables across worksheets. Excel does not need to be installed.
+- Export society details, members, fee policies, dues assessments, payments, loan records, staff and change history to Excel. Password hashes stay out of Excel. Exports split large tables across worksheets. Excel does not need to be installed.
 
-Loans, historical Excel import, late fees and printable statements remain planned. Their requirements and unresolved financial rules are in [the foundation spec](docs/specs/desktop-foundation.md). No payment allocation preview or in-app Excel importer is required.
+Yearly loan calculations, historical Excel import, late fees and printable statements remain planned. Their requirements and unresolved financial rules are in [the foundation spec](docs/specs/desktop-foundation.md). No payment allocation preview or in-app Excel importer is required.
 
 ## Membership dues
+
+Double-click a member in the Members register to open Member details. Enter or View details opens the same window. It shows joining and membership dates, billing settings, dues totals, all past dues periods, and that member's loans. Choose a balance date and Refresh member details to inspect earlier posted balances. Unposted dues and loans without enabled calculations remain clearly marked. Opening details does not post any charges.
+
+In Member details, select a dues period and choose Open membership dues to continue with that member and period selected. Under Loans, select a loan to see its approved terms and notes, then double-click it or choose Open selected loan for installments, interest and payments. Returning from the loan ledger refreshes the member overview.
 
 Under Membership dues, an administrator adds a fee policy with an effective date, monthly and yearly amounts, calendar due day and partial-period policy. No society fee amount is prefilled. Policies apply to billing periods starting on or after their effective date. Existing charges keep their recorded amount, due date and calculation rules.
 
@@ -27,6 +32,22 @@ Choose a date within the desired period, calculate the charge and post it. Posti
 Use **Year and past dues** to see the selected member's monthly or yearly history through the balance date. Choose All years or a period start year, and use Pending only to hide paid periods. The view shows the number of unpaid and overdue posted periods, assessed/paid totals, outstanding and overdue amounts. A year filter also shows unpaid balances from earlier years so they are not forgotten. Anniversary periods belong to the year in which they start.
 
 Periods without a posted charge appear as Not posted, with an estimate based on the current membership dates and applicable fee policy. They do not contribute to posted totals. Fee needed means no historical policy covers that period; Review dates means the proposed period overlaps an existing charge. Opening history does not create charges or payments. Use Open selected period to return to the main screen, where you can review and post an unposted period or record a payment against a posted charge.
+
+## Loan register
+
+Under Loans, choose a member and select Record disbursed loan. Copy the society's approved reference, original principal, fixed annual rate, approval date and actual disbursement date. References preserve leading zeros and must be unique after trimming and ignoring case. Monthly and yearly repayment are available; interest posting defaults to monthly and is a separate field. Optionally supply both the first installment date and agreed amount. No amount or rate is assumed for the society.
+
+Saved terms are immutable in this increment. Search by reference, Member ID or member name, then select View loan details. Both staff and administrators can record loans. The register shows original principal, not a current loan balance.
+
+[Indian bank research](docs/research/indian-bank-loan-rules.md) documents daily reducing balances, monthly rests and differences between lenders. The owner approved the [monthly policy and worked example](docs/specs/loan-calculation-proposal.md). It uses daily closing principal, actual days over 365 or 366 by year, monthly rounding to paisa and no interest on unpaid interest.
+
+Select Open loan ledger. An administrator can enable the policy for monthly repayment with monthly posting, an agreed installment above initial monthly interest, and the first installment on the first of the month after disbursement. The policy assignment is preserved with the loan. Yearly or other first-due-date arrangements remain register-only.
+
+Record loan payment accepts the receipt date, total amount and reference. It posts earlier completed months, then pays the oldest due installments, interest before principal. Remaining money reduces principal. Partial installments stay open. Extra principal keeps the agreed installment steady and reduces the remaining term, with a smaller final payment. The saved history shows the actual allocation after posting.
+
+Enter receipts in date order. Post monthly interest closes the selected completed month and earlier months, and records the following month's installment. Enter all receipts for a month before closing it. Repeating posting is safe. Receipts dated before a later entry or within a closed month are rejected; correction and reversal workflows are not implemented.
+
+The loan ledger shows posted principal, unpaid interest and overdue installments separately for the selected balance date. It also shows the latest closed month. Unposted accrual is excluded, and overdue installments are part of the existing debt. Fees and yearly interest due-date rules remain unresolved.
 
 ## Run on Windows
 
@@ -54,9 +75,9 @@ To restore, sign in as administrator and choose a backup. The app checks the dat
 
 On a replacement computer, create a temporary society/administrator, then restore the backup. The backup replaces those temporary records. If the current database is damaged and cannot open, startup offers backup recovery and retains the damaged file. This recovery path relies on access to the local Windows profile, consistent with the agreed simple local-security model.
 
-Export all to Excel saves a readable snapshot of every implemented business record type. It is not a full restore file. Use SQLite backups to recover account credentials and settings. The workbook includes Members, Staff, Change history, Export information, Fee policies, Dues assessments and Dues payments. Stable internal IDs connect payments to their assessments. All amounts use INR with two decimal places.
+Export all to Excel saves a readable snapshot of every implemented business record type. It is not a full restore file. Use SQLite backups to recover account credentials and settings. The workbook includes Members, Staff, Change history, Export information, Fee policies, Dues assessments, Dues payments, Loans, Loan entries and Loan allocations. Stable internal IDs connect payments to their installments or assessments and loans to their members. All amounts use INR with two decimal places. Annual rates retain their recorded precision.
 
-Opening a foundation database upgrades it for membership billing and first saves the old file under `BeforeUpgrade`. Restoring an older foundation backup upgrades a temporary copy before replacing the live database. The original backup stays unchanged.
+Opening an older database upgrades it to schema 4 and first saves the old file under `BeforeUpgrade`. Restoring an older backup upgrades a temporary copy before replacing the live database. The original backup stays unchanged. Backup validation also replays loan entries against their recorded policy to reject inconsistent balances or allocations.
 
 ## Development
 

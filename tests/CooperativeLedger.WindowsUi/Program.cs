@@ -47,6 +47,9 @@ internal static class Program
             Fill("MemberNameInput", "Asha S. Shah"); Click("Save member"); Status("Member saved");
             Check(Query("SELECT full_name FROM members") == "Asha S. Shah", "Member search and edit");
             VerifyDues();
+            VerifyLoans();
+            VerifyMonthlyLoan();
+            VerifyMemberDetails();
             Tab("Accounts"); Fill("StaffUsernameInput", "operator"); Fill("StaffPasswordInput", StaffPassword); Fill("StaffConfirmInput", StaffPassword);
             Click("Create staff account"); Status("Staff account created"); Pass("Staff account creation");
             Tab("Backup and export"); Click("Back up now"); SaveDialog("Save a complete backup", "baseline.sqlite"); Status("Backup saved");
@@ -81,6 +84,8 @@ internal static class Program
             Click("Choose backup to restore"); FileDialog("Choose a complete backup", "baseline.sqlite", "Open"); Click("Yes", "Restore backup"); Click("OK", "Restore complete"); Status("Backup restored");
             Check(Query("SELECT COUNT(*) FROM members") == "1", "Restore replaces live records");
             Check(Query("SELECT SUM(amount_paise) FROM dues_payments") == "6000", "Restore preserves posted dues payments");
+            Check(Query("SELECT reference || ':' || annual_rate FROM loans WHERE reference='00001'") == "00001:12.3456", "Restore preserves approved loan terms");
+            Check(Query("SELECT SUM(json_extract(payload,'$.PrincipalPaise')) FROM loan_entries WHERE json_extract(payload,'$.Kind')=2") == "1808514", "Restore preserves loan payment allocations");
             Check(Directory.GetFiles(Path.Combine(folder, "data", "BeforeRestore"), "*.sqlite").Length == 1, "Restore retains previous database");
             SignIn("operator", StaffPassword); Pass("Restored staff credentials work");
             Capture("03-restored-register");
@@ -101,6 +106,107 @@ internal static class Program
             return 1;
         }
         finally { if (process is not null && !process.HasExited) process.Kill(); }
+    }
+
+    private static void VerifyMemberDetails()
+    {
+        Tab("Members"); SelectRow("MembersGrid", "0012");
+        var row = Id("MembersGrid").FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.DataItem))
+            .Cast<AutomationElement>().Single();
+        SetForegroundWindow(new IntPtr(Window().Current.NativeWindowHandle));
+        var bounds = row.Current.BoundingRectangle;
+        SetCursorPos((int)bounds.Left + 70, (int)(bounds.Top + bounds.Height / 2));
+        mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero);
+        mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero);
+        var details = Window("Member details");
+        Check(Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"DetailsHeading")).Current.Name.Contains("0012",StringComparison.Ordinal), "Double-clicking a member opens that member's details");
+        Check(Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"DetailsDuesSummary")).Current.Name.Contains("7,730.00",StringComparison.Ordinal), "Member details include posted membership balances");
+        Check(((GridPattern)Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"MemberDuesGrid")).GetCurrentPattern(GridPattern.Pattern)).Current.RowCount > 1, "Member details show past and unposted dues periods");
+        ((SelectionItemPattern)Named(details,"Loans",ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+        var loans = Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"MemberLoansGrid"));
+        Check(((GridPattern)loans.GetCurrentPattern(GridPattern.Pattern)).Current.RowCount == 2, "Member details show both of the member's loans");
+        var summary = Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"DetailsLoanSummary")).Current.Name;
+        Check(summary.Contains("81,914.86",StringComparison.Ordinal) && summary.Contains("1 loans not calculated",StringComparison.Ordinal), "Member overview separates calculated balances from register-only loans");
+        Capture("11-member-details"); Click("Open selected loan","Member details");
+        Check(Find(Window("Loan ledger"),new PropertyCondition(AutomationElement.AutomationIdProperty,"LoanHeading")).Current.Name.Contains("monthly-1",StringComparison.Ordinal), "Member details open the selected loan ledger");
+        Click("Close","Loan ledger");
+        ((SelectionItemPattern)Named(Window("Member details"),"Membership dues",ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+        Click("Open membership dues","Member details"); DuesStatus("Member selected from details");
+        Check(Id("TermsText").Current.Name.Contains("15 Aug 2024",StringComparison.Ordinal), "Member details open dues with the correct member selected");
+        Tab("Members"); SelectRow("MembersGrid", "0012"); Id("MembersGrid").SetFocus();
+        System.Windows.Forms.SendKeys.SendWait("{ENTER}");
+        Check(Window("Member details") != null, "Enter opens member details from the register");
+        Click("Close", "Member details");
+    }
+
+    private static void VerifyMonthlyLoan()
+    {
+        Tab("Loans"); Click("Record disbursed loan");
+        FormFill("Record disbursed loan", "Loan reference", "monthly-1"); FormFill("Record disbursed loan", "Original principal INR", "100000");
+        FormFill("Record disbursed loan", "Approved annual rate %", "12"); FormFill("Record disbursed loan", "Approval date", "1 January 2026");
+        FormFill("Record disbursed loan", "Disbursement date", "1 January 2026"); FormFill("Record disbursed loan", "First installment date", "1 February 2026");
+        FormFill("Record disbursed loan", "Agreed installment INR", "5000"); Click("Save loan", "Record disbursed loan");
+        Wait(() => Id("LoanStatus").Current.Name.Contains("Loan recorded", StringComparison.Ordinal), "monthly loan saved");
+        SelectRow("LoansGrid", "monthly-1"); Click("Open loan ledger"); Click("Enable approved monthly policy", "Loan ledger");
+        Wait(() => Query("SELECT rules_version FROM loans WHERE reference='monthly-1'") == "monthly-principal-v1", "policy saved");
+        Check(Query("SELECT rules_version FROM loans WHERE reference='monthly-1'") == "monthly-principal-v1", "Administrator enables the approved monthly policy");
+        void Pay(string date, string amount, string reference)
+        {
+            Click("Record loan payment", "Loan ledger"); FormFill("Loan payment", "Receipt date", date);
+            FormFill("Loan payment", "Payment INR", amount); FormFill("Loan payment", "Receipt reference", reference);
+            Click("Save loan payment", "Loan payment");
+            Wait(() => Query("SELECT COUNT(*) FROM loan_entries WHERE json_extract(payload,'$.Kind')=2 AND json_extract(payload,'$.Reference')='" + reference + "'") == "1", "receipt committed");
+            Wait(() => Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanLedgerStatus")).Current.Name.Contains("Payment recorded", StringComparison.Ordinal), "loan receipt saved");
+        }
+        Pay("10 February 2026", "5000", "late"); Pay("1 March 2026", "500", "partial");
+        Check(Query("SELECT SUM(json_extract(payload,'$.InterestPaise')) FROM loan_entries WHERE json_extract(payload,'$.Kind')=2") == "151918", "Late and partial receipts allocate the expected interest");
+        FormFill("Loan ledger", "Loan balances as of", "2 March 2026"); Click("Refresh loan balances", "Loan ledger");
+        var totals = Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
+        Check(totals.Contains("395.68", StringComparison.Ordinal) && totals.Contains("4,500.00", StringComparison.Ordinal), "Partial installment stays open with unpaid interest and overdue balance");
+        Pay("15 March 2026", "14500", "extra"); Click("Post monthly interest", "Loan ledger");
+        FormFill("Post loan interest", "Close through month end", "31 March 2026"); Click("Post interest", "Post loan interest");
+        Wait(() => Query("SELECT COUNT(*) FROM loan_entries WHERE json_extract(payload,'$.Kind')=0 AND json_extract(payload,'$.Date')='2026-03-31'") == "1", "March interest committed");
+        FormFill("Loan ledger", "Loan balances as of", "2 April 2026"); Click("Refresh loan balances", "Loan ledger");
+        totals = Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
+        Check(totals.Contains("81,914.86", StringComparison.Ordinal) && totals.Contains("899.78", StringComparison.Ordinal), "Monthly loan UI matches approved principal and posted interest");
+        Capture("10-monthly-loan-ledger");
+        Click("Record loan payment", "Loan ledger"); FormFill("Loan payment", "Receipt date", "20 March 2026"); FormFill("Loan payment", "Payment INR", "100");
+        Click("Save loan payment", "Loan payment");
+        Check(Window("Loan payment").FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+            .Cast<AutomationElement>().Any(e => e.Current.Name.Contains("Backdated corrections", StringComparison.Ordinal)), "Closed-month receipt is rejected without changing history");
+        Click("Cancel", "Loan payment"); Click("Close", "Loan ledger");
+    }
+
+    private static void VerifyLoans()
+    {
+        Tab("Loans"); Click("Record disbursed loan");
+        FormFill("Record disbursed loan", "Loan reference", "00001");
+        FormFill("Record disbursed loan", "Original principal INR", "100000");
+        FormFill("Record disbursed loan", "Approved annual rate %", "12.3456");
+        FormFill("Record disbursed loan", "Approval date", "1 January 2024");
+        FormFill("Record disbursed loan", "Disbursement date", "10 January 2024");
+        FormChoice("Record disbursed loan", "Repayment frequency", 1);
+        FormFill("Record disbursed loan", "First installment date", "10 January 2025");
+        FormFill("Record disbursed loan", "Agreed installment INR", "20000");
+        FormFill("Record disbursed loan", "Notes", "Synthetic approved terms");
+        Capture("07-loan-form"); Click("Save loan", "Record disbursed loan");
+        Wait(() => Id("LoanStatus").Current.Name.Contains("Loan recorded", StringComparison.Ordinal), "loan saved");
+        Check(Query("SELECT reference || ':' || principal_paise || ':' || annual_rate FROM loans") == "00001:10000000:12.3456", "Loan reference, principal and approved rate saved");
+        Check(Query("SELECT repayment_frequency || ':' || interest_frequency FROM loans") == "Yearly:Monthly", "Loan repayment and interest posting frequencies are independent");
+        Check(Query("SELECT first_installment_on || ':' || installment_paise FROM loans") == "2025-01-10:2000000", "Optional agreed installment terms saved");
+        Fill("LoanSearch", "absent"); Click("Search loans");
+        Check(((GridPattern)Id("LoansGrid").GetCurrentPattern(GridPattern.Pattern)).Current.RowCount == 0, "Loan search filters unmatched references");
+        Fill("LoanSearch", "shah"); Click("Search loans"); SelectRow("LoansGrid", "00001"); Click("View loan details");
+        var detail = Window("Loan details").FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+            .Cast<AutomationElement>().Select(e => e.Current.Name);
+        Check(detail.Any(t => t.Contains("Rules not configured", StringComparison.Ordinal) && t.Contains("1,00,000.00", StringComparison.Ordinal)), "Loan details show original principal and pending calculation rules");
+        Capture("08-loan-details"); Click("Close", "Loan details");
+        Click("Record disbursed loan"); FormFill("Record disbursed loan", "Loan reference", "00001");
+        FormFill("Record disbursed loan", "Original principal INR", "100"); FormFill("Record disbursed loan", "Approved annual rate %", "12");
+        Click("Save loan", "Record disbursed loan");
+        Check(Window("Record disbursed loan").FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "That loan reference is already in use.")) != null, "Duplicate loan reference rejected in the form");
+        Click("Cancel", "Record disbursed loan"); Check(Query("SELECT COUNT(*) FROM loans") == "1", "Cancelled loan form leaves register unchanged");
+        Capture("09-loan-register");
     }
 
     private static void VerifyDues()
@@ -291,6 +397,8 @@ internal static class Program
         }
     }
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr handle);
+    [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] private static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr handle, out Rect rect);
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
     private static void Capture(string name)

@@ -19,6 +19,21 @@ public partial class DuesView : UserControl
         Loaded += (_, _) => Execute(Refresh);
     }
     private Member Selected() => (MemberChoice.SelectedItem as MemberOption)?.Member ?? throw new LedgerException("Choose a member.");
+    public void ShowMember(Guid memberId, DateOnly asOf, DuesHistoryRow? row = null) => Execute(() =>
+    {
+        BalanceDate.SelectedDate = asOf.ToDateTime(TimeOnly.MinValue); Refresh();
+        MemberChoice.SelectedItem = MemberChoice.Items.Cast<MemberOption>().Single(o => o.Member.Id == memberId);
+        var member = Selected();
+        var date = row?.BillingPeriod.Start ?? asOf;
+        if (row?.Posted is null && date < member.Terms.StartDate) date = member.Terms.StartDate;
+        PeriodDate.SelectedDate = date.ToDateTime(TimeOnly.MinValue); RefreshBalances();
+        if (row?.Posted is {} posted)
+        {
+            DuesGrid.SelectedItem = DuesGrid.Items.Cast<DuesBalance>().FirstOrDefault(b => b.Assessment.Id == posted.Assessment.Id);
+            if (DuesGrid.SelectedItem is {} selected) DuesGrid.ScrollIntoView(selected);
+        }
+        DuesStatus.Text = "Member selected from details. Review the period before posting or recording a payment.";
+    });
     private void Execute(Action action)
     {
         try { action(); }
