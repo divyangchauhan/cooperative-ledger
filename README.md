@@ -15,6 +15,10 @@ Yearly loan calculations, historical Excel import, late fees and printable state
 
 ## Membership dues
 
+The dues workspace uses layout A from the membership prototype. Find a member by name or Member ID in the left list. The right side shows all-year posted unpaid, overdue and paid totals, then the member's posted charges and unposted periods together. Filter by period start year or Pending only. Earlier unpaid amounts remain visible when filtering a year.
+
+Select a period to work below the table. For an unposted period, Calculate charge shows the amount and due date before Post charge becomes available. For a posted unpaid period, enter the amount, payment date and reference in the inline form and choose Record payment. The form shows the remaining amount after all receipts even when the table displays an earlier balance date. Paid periods cannot receive another payment. At smaller window heights, scroll the right pane to reach the form; the member list stays visible.
+
 Double-click a member in the Members register to open Member details. Enter or View details opens the same window. It shows joining and membership dates, billing settings, dues totals, all past dues periods, and that member's loans. Choose a balance date and Refresh member details to inspect earlier posted balances. Unposted dues and loans without enabled calculations remain clearly marked. Opening details does not post any charges.
 
 In Member details, select a dues period and choose Open membership dues to continue with that member and period selected. Under Loans, select a loan to see its approved terms and notes, then double-click it or choose Open selected loan for installments, interest and payments. Returning from the loan ledger refreshes the member overview.

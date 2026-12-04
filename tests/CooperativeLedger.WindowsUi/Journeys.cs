@@ -22,21 +22,20 @@ internal static partial class Program
         FormFill("Fee policy", "Effective from", "1 January 2025"); FormFill("Fee policy", "Monthly fee in INR", "100");
         FormFill("Fee policy", "Yearly fee in INR", "1200"); Click("Save fee policy", "Fee policy"); DuesStatus("Fee policy saved");
         Click("Calculate charge"); Click("Post charge"); DuesStatus("Charge recorded");
-        Fill("BalanceDate", "31 January 2026"); Click("Refresh balances"); SelectRow("DuesGrid", "0100");
+        Fill("BalanceDate", "31 January 2026"); Click("Refresh balances"); SelectRow("DuesGrid", "01 Jan 2026");
         Tab("Backup and export"); Tab("Membership dues"); Trace("Resume dues: selected charge after leaving and returning", true);
         if (Updated) Check(((SelectionPattern)Id("DuesGrid").GetCurrentPattern(SelectionPattern.Pattern)).Current.GetSelection().Length == 1, "Dues selection survives leaving and returning");
         // Re-select explicitly so the baseline can continue even when selection was lost.
-        if (!Updated) SelectRow("DuesGrid", "0100");
-        Click("Record payment");
-        FormFill("Dues payment", "Payment in INR", "40"); FormFill("Dues payment", "Payment date", "1 February 2026");
-        FormFill("Dues payment", "Receipt or reference", "partial-40"); Click("Save payment", "Dues payment"); DuesStatus("Payment recorded");
+        if (!Updated) SelectRow("DuesGrid", "01 Jan 2026");
+        Fill("PaymentAmount", "40"); Fill("PaymentDate", "1 February 2026");
+        Fill("PaymentReference", "partial-40"); Click("Record payment"); DuesStatus("Payment recorded");
         Trace("E: saved receipt after viewed balance date; inspect visible remaining balance", true);
         if (Updated) Check(Id("DuesStatus").Current.Name.Contains("Remaining INR 60.00", StringComparison.Ordinal), "Receipt completion shows the updated dated dues balance");
-        Fill("BalanceDate", "2 February 2026"); Click("Refresh balances"); SelectRow("DuesGrid", "0100"); Click("Record payment");
-        FormFill("Dues payment", "Payment in INR", "60.01"); FormFill("Dues payment", "Payment date", "2 February 2026");
-        FormFill("Dues payment", "Receipt or reference", "finish-60"); Click("Save payment", "Dues payment");
+        Fill("BalanceDate", "2 February 2026"); Click("Refresh balances"); SelectRow("DuesGrid", "01 Jan 2026");
+        Fill("PaymentAmount", "60.01"); Fill("PaymentDate", "2 February 2026");
+        Fill("PaymentReference", "finish-60"); Click("Record payment");
         Trace("E: overpayment with entered date and reference retained", true);
-        FormFill("Dues payment", "Payment in INR", "60"); Click("Save payment", "Dues payment"); DuesStatus("Payment recorded");
+        Fill("PaymentAmount", "60"); Click("Record payment"); DuesStatus("Payment recorded");
         Check(Query("SELECT SUM(amount_paise) FROM dues_payments") == "10000", "Corrected amount in same form settles the charge");
         Click("Year and past dues"); Trace("D: historical missing fees and unposted estimates", true); Click("Close", "Year and past dues");
         Tab("Members"); Fill("SearchInput", "Meera"); Click("Search"); SelectRow("MembersGrid", "0100");
@@ -99,30 +98,30 @@ internal static partial class Program
         Check(Windows().Any(w => w.Current.Name == "Record disbursed loan"), "Declining discard keeps the loan form open");
         Click("Cancel", "Record disbursed loan");
         // Exercise date typing separately from automation SetValue and record actual behavior.
-        Tab("Membership dues"); Fill("PeriodDate", "1 March 2026"); Click("Post charge"); DuesStatus("Charge recorded"); SelectRow("DuesGrid", "0100");
+        Tab("Membership dues"); Fill("PeriodDate", "1 March 2026"); Click("Calculate charge"); Click("Post charge"); DuesStatus("Charge recorded"); SelectRow("DuesGrid", "01 Mar 2026");
         // Select the unpaid March row rather than the earlier fully paid row.
         var march = Id("DuesGrid").FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.DataItem)).Cast<AutomationElement>()
             .First(r => r.Current.Name.Contains("2026-03-01", StringComparison.Ordinal) || r.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)).Cast<AutomationElement>().Any(t => t.Current.Name.Contains("01 Mar 2026", StringComparison.Ordinal)));
-        ((SelectionItemPattern)march.GetCurrentPattern(SelectionItemPattern.Pattern)).Select(); Click("Record payment");
-        FormFill("Dues payment", "Payment in INR", "10"); FormFill("Dues payment", "Receipt or reference", "invalid-date-probe");
-        var date = Window("Dues payment").FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "Payment date")).Cast<AutomationElement>().First(e => e.TryGetCurrentPattern(ValuePattern.Pattern, out _));
+        ((SelectionItemPattern)march.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+        Fill("PaymentAmount", "10"); Fill("PaymentReference", "invalid-date-probe");
+        var date = Window().FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "Payment date")).Cast<AutomationElement>().First(e => e.TryGetCurrentPattern(ValuePattern.Pattern, out _));
         date.SetFocus(); System.Windows.Forms.SendKeys.SendWait("^a31 February 2026{TAB}"); Trace("Typed impossible date and left date field", true);
-        Click("Save payment", "Dues payment");
-        var stillOpen = Windows().Any(w => w.Current.Name == "Dues payment");
+        Click("Record payment");
+        var stillOpen = Id("PaymentButton").Current.IsEnabled;
         Trace("Invalid date result: form remains open = " + stillOpen + "; persisted probe receipts = " + Query("SELECT COUNT(*) FROM dues_payments WHERE reference='invalid-date-probe'"), true);
         if (Round2)
         {
             Check(stillOpen && Query("SELECT COUNT(*) FROM dues_payments WHERE reference='invalid-date-probe'") == "0", "Impossible typed receipt date cannot save under the previous date");
-            Check(Find(Window("Dues payment"), new PropertyCondition(AutomationElement.AutomationIdProperty, "FormError")).Current.Name.Contains("not a valid date", StringComparison.Ordinal), "Invalid date gives an inline correction instruction");
+            Check(Id("DuesStatus").Current.Name.Contains("not a valid date", StringComparison.Ordinal), "Invalid date gives an inline correction instruction");
             if (Round4) Check(date.FindFirst(TreeScope.Subtree, new PropertyCondition(AutomationElement.HasKeyboardFocusProperty, true)) != null, "Invalid dues date keeps focus in the date field");
-            FormFill("Dues payment", "Payment date", "2 March 2026"); Click("Save payment", "Dues payment"); DuesStatus("Payment recorded");
+            Fill("PaymentDate", "2 March 2026"); Click("Record payment"); DuesStatus("Payment recorded");
             Check(Query("SELECT received_on FROM dues_payments WHERE reference='invalid-date-probe'") == "2026-03-02", "Correcting only the date saves the retained amount and reference on the chosen date");
             Tab("Membership dues"); Click("Membership dates"); FormFill("Membership dates", "Membership start", "1 January 2023");
             Click("Save membership", "Membership dates"); Trace("Membership dates reject a start before joining without losing the form", true);
             Click("Cancel", "Membership dates");
             AdditionalExceptions();
         }
-        else if (stillOpen) Click("Cancel", "Dues payment");
+        else if (stillOpen) Click("Cancel payment");
     }
     private static void AdditionalExceptions()
     {
