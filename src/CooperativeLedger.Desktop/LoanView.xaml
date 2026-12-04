@@ -8,7 +8,7 @@
    <StackPanel><Label Content="Member for new loan" Target="{Binding ElementName=LoanMemberChoice}"/><ComboBox x:Name="LoanMemberChoice" AutomationProperties.Name="Member for new loan" DisplayMemberPath="Label" MinHeight="34"/></StackPanel>
   </DockPanel>
   <DockPanel Grid.Row="2" Margin="0,0,0,16"><Button DockPanel.Dock="Right" Content="Search loans" Click="Search_Click" Margin="12,0,0,0"/><TextBox x:Name="LoanSearch" AutomationProperties.Name="Search loans by reference, Member ID or name" ToolTip="Search loans by reference, Member ID or name" KeyDown="Search_KeyDown"/></DockPanel>
-  <DataGrid x:Name="LoansGrid" Grid.Row="3" AutomationProperties.Name="Loans">
+  <DataGrid x:Name="LoansGrid" Grid.Row="3" AutomationProperties.Name="Loans" PreviewKeyDown="Loan_KeyDown" MouseDoubleClick="Loan_DoubleClick">
    <DataGrid.Columns>
     <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="100"/>
     <DataGridTextColumn Header="Member ID" Binding="{Binding MemberId}" Width="80"/>

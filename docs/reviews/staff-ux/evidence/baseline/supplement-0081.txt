@@ -1,0 +1,251 @@
+WINDOW Cooperative Ledger
+ControlType.Window id= name=Loan ledger offscreen=False
+ControlType.Window id= name=Loan payment offscreen=False
+ControlType.TitleBar id=TitleBar name=Loan payment offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=FormError name= offscreen=False
+ControlType.Button id= name=Save loan payment offscreen=False
+ControlType.Text id= name=Save loan payment offscreen=False
+ControlType.Button id= name=Cancel offscreen=False
+ControlType.Text id= name=Cancel offscreen=False
+ControlType.Pane id= name= offscreen=False
+ControlType.Text id= name=Pays oldest due installments, interest before principal. Any excess reduces principal after arrears are cleared. Future interest is not paid in advance. offscreen=False
+ControlType.Text id= name=Receipt date offscreen=False
+ControlType.Text id= name=Receipt date offscreen=False
+ControlType.Custom id= name=Receipt date offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Receipt date offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Text id= name=Payment INR offscreen=False
+ControlType.Text id= name=Payment INR offscreen=False
+ControlType.Edit id= name=Payment INR offscreen=False
+ControlType.Text id= name=Receipt reference offscreen=False
+ControlType.Text id= name=Receipt reference offscreen=False
+ControlType.Edit id= name=Receipt reference offscreen=False
+ControlType.TitleBar id=TitleBar name=Loan ledger offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Minimize name=Minimize offscreen=False
+ControlType.Button id=Maximize name=Maximize offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=LoanHeading name=SETTLE-1 · 0100 · Meera P. Patel offscreen=False
+ControlType.Text id=PolicyHint name=Daily closing principal, actual 365/366 days, monthly rounding to paisa. Unpaid interest does not earn interest. Enter receipts oldest first, before closing their month. Later receipts post earlier months automatically. Fees are disabled. offscreen=False
+ControlType.Button id=PaymentButton name=Record loan payment offscreen=False
+ControlType.Text id= name=Record loan payment offscreen=False
+ControlType.Button id=InterestButton name=Post monthly interest offscreen=False
+ControlType.Text id= name=Post monthly interest offscreen=False
+ControlType.Text id= name=Balances as of offscreen=False
+ControlType.Text id= name=Balances as of offscreen=False
+ControlType.Custom id=LoanBalanceDate name=Loan balances as of offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Loan balances as of offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Button id= name=Refresh loan balances offscreen=False
+ControlType.Text id= name=Refresh loan balances offscreen=False
+ControlType.Text id=LoanTotals name=Principal INR 1,000.00    Posted unpaid interest INR 0.00    Overdue installments INR 0.00
+Balances exclude unposted interest. Overdue installments are part of the debt, not an extra charge. offscreen=False
+ControlType.Tab id= name= offscreen=False
+ControlType.TabItem id= name=Installments offscreen=False
+ControlType.Text id= name=Installments offscreen=False
+ControlType.DataGrid id=LoanInstallments name=Loan installments offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= offscreen=False
+ControlType.HeaderItem id= name=Due date offscreen=False
+ControlType.Text id= name=Due date offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Assessed INR offscreen=False
+ControlType.Text id= name=Assessed INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Paid INR offscreen=False
+ControlType.Text id= name=Paid INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Outstanding INR offscreen=False
+ControlType.Text id= name=Outstanding INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.TabItem id= name=Posted history offscreen=False
+ControlType.Text id= name=Posted history offscreen=False
+ControlType.Text id=LoanLedgerStatus name=No interest posted yet. Record historical receipts in date order before closing months. offscreen=False
+ControlType.Button id= name=Close offscreen=False
+ControlType.Text id= name=Close offscreen=False
+ControlType.TitleBar id=TitleBar name=Cooperative Ledger offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Minimize name=Minimize offscreen=False
+ControlType.Button id=Maximize name=Maximize offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=IdentityText name=admin · Administrator offscreen=False
+ControlType.Button id=SignOutButton name=Sign out offscreen=False
+ControlType.Text id= name=Sign out offscreen=False
+ControlType.Text id= name=COOPERATIVE LEDGER offscreen=False
+ControlType.Text id=SocietyHeading name=Workflow Demo Society offscreen=False
+ControlType.Tab id=Workspace name= offscreen=False
+ControlType.TabItem id= name=Members offscreen=False
+ControlType.Text id= name=Members offscreen=False
+ControlType.TabItem id= name=Backup and export offscreen=False
+ControlType.Text id= name=Backup and export offscreen=False
+ControlType.TabItem id= name=Accounts offscreen=False
+ControlType.Text id= name=Accounts offscreen=False
+ControlType.TabItem id= name=Membership dues offscreen=False
+ControlType.Text id= name=Membership dues offscreen=False
+ControlType.TabItem id= name=Loans offscreen=False
+ControlType.Text id= name=Loans offscreen=False
+ControlType.Custom id= name= offscreen=False
+ControlType.Text id= name=Record approved disbursements. Open a loan ledger for interest, installments and payments. offscreen=False
+ControlType.Button id= name=Record disbursed loan offscreen=False
+ControlType.Text id= name=Record disbursed loan offscreen=False
+ControlType.Text id= name=Member for new loan offscreen=False
+ControlType.Text id= name=Member for new loan offscreen=False
+ControlType.ComboBox id=LoanMemberChoice name=Member for new loan offscreen=False
+ControlType.Button id= name=Search loans offscreen=False
+ControlType.Text id= name=Search loans offscreen=False
+ControlType.Edit id=LoanSearch name=Search loans by reference, Member ID or name offscreen=False
+ControlType.DataGrid id=LoansGrid name=Loans offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= offscreen=False
+ControlType.HeaderItem id= name=Reference offscreen=False
+ControlType.Text id= name=Reference offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Member ID offscreen=False
+ControlType.Text id= name=Member ID offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Member name offscreen=False
+ControlType.Text id= name=Member name offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Original principal INR offscreen=False
+ControlType.Text id= name=Original principal INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Annual rate % offscreen=False
+ControlType.Text id= name=Annual rate % offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Disbursed offscreen=False
+ControlType.Text id= name=Disbursed offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Repayment offscreen=False
+ControlType.Text id= name=Repayment offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.DataItem id= name=LoanListItem { Loan = LoanRecord { Id = 7e071921-1252-427c-b5d0-c07943f55c4e, MemberId = 8c97e503-c32f-4455-9413-c752853efd11, Reference = SETTLE-1, OriginalPrincipalPaise = 100000, AnnualRatePercent = 0, ApprovedOn = 01-01-2026, DisbursedOn = 01-01-2026, RepaymentFrequency = Monthly, InterestPostingFrequency = Monthly, FirstInstallmentOn = 01-02-2026, AgreedInstallmentPaise = 10000, Notes = , CalculationRulesVersion = , RecordedAt = 04-12-2026 01:35:47 PM +00:00, OriginalPrincipal = 1000, AgreedInstallment = 100, CalculationStatus = Rules not configured }, MemberId = 0100, FullName = Meera P. Patel, Reference = SETTLE-1, OriginalPrincipal = 1000, AnnualRatePercent = 0, DisbursedOn = 01-01-2026, RepaymentFrequency = Monthly } offscreen=False
+ControlType.Custom id= name=SETTLE-1 offscreen=False
+ControlType.Text id= name=SETTLE-1 offscreen=False
+ControlType.Custom id= name=0100 offscreen=False
+ControlType.Text id= name=0100 offscreen=False
+ControlType.Custom id= name=Meera P. Patel offscreen=False
+ControlType.Text id= name=Meera P. Patel offscreen=False
+ControlType.Custom id= name=1,000.00 offscreen=False
+ControlType.Text id= name=1,000.00 offscreen=False
+ControlType.Custom id= name=0 offscreen=False
+ControlType.Text id= name=0 offscreen=False
+ControlType.Custom id= name=01 Jan 2026 offscreen=False
+ControlType.Text id= name=01 Jan 2026 offscreen=False
+ControlType.Custom id= name=Monthly offscreen=False
+ControlType.Text id= name=Monthly offscreen=False
+ControlType.Button id= name=Open loan ledger offscreen=False
+ControlType.Text id= name=Open loan ledger offscreen=False
+ControlType.Button id= name=View loan details offscreen=False
+ControlType.Text id= name=View loan details offscreen=False
+ControlType.Text id=LoanStatus name=Loan recorded. An administrator can enable the monthly calculation policy in Open loan ledger. offscreen=False
+ControlType.Text id=StatusText name=Member saved. offscreen=False
+WINDOW Loan ledger
+ControlType.Window id= name=Loan payment offscreen=False
+ControlType.TitleBar id=TitleBar name=Loan payment offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=FormError name= offscreen=False
+ControlType.Button id= name=Save loan payment offscreen=False
+ControlType.Text id= name=Save loan payment offscreen=False
+ControlType.Button id= name=Cancel offscreen=False
+ControlType.Text id= name=Cancel offscreen=False
+ControlType.Pane id= name= offscreen=False
+ControlType.Text id= name=Pays oldest due installments, interest before principal. Any excess reduces principal after arrears are cleared. Future interest is not paid in advance. offscreen=False
+ControlType.Text id= name=Receipt date offscreen=False
+ControlType.Text id= name=Receipt date offscreen=False
+ControlType.Custom id= name=Receipt date offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Receipt date offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Text id= name=Payment INR offscreen=False
+ControlType.Text id= name=Payment INR offscreen=False
+ControlType.Edit id= name=Payment INR offscreen=False
+ControlType.Text id= name=Receipt reference offscreen=False
+ControlType.Text id= name=Receipt reference offscreen=False
+ControlType.Edit id= name=Receipt reference offscreen=False
+ControlType.TitleBar id=TitleBar name=Loan ledger offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Minimize name=Minimize offscreen=False
+ControlType.Button id=Maximize name=Maximize offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=LoanHeading name=SETTLE-1 · 0100 · Meera P. Patel offscreen=False
+ControlType.Text id=PolicyHint name=Daily closing principal, actual 365/366 days, monthly rounding to paisa. Unpaid interest does not earn interest. Enter receipts oldest first, before closing their month. Later receipts post earlier months automatically. Fees are disabled. offscreen=False
+ControlType.Button id=PaymentButton name=Record loan payment offscreen=False
+ControlType.Text id= name=Record loan payment offscreen=False
+ControlType.Button id=InterestButton name=Post monthly interest offscreen=False
+ControlType.Text id= name=Post monthly interest offscreen=False
+ControlType.Text id= name=Balances as of offscreen=False
+ControlType.Text id= name=Balances as of offscreen=False
+ControlType.Custom id=LoanBalanceDate name=Loan balances as of offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Loan balances as of offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Button id= name=Refresh loan balances offscreen=False
+ControlType.Text id= name=Refresh loan balances offscreen=False
+ControlType.Text id=LoanTotals name=Principal INR 1,000.00    Posted unpaid interest INR 0.00    Overdue installments INR 0.00
+Balances exclude unposted interest. Overdue installments are part of the debt, not an extra charge. offscreen=False
+ControlType.Tab id= name= offscreen=False
+ControlType.TabItem id= name=Installments offscreen=False
+ControlType.Text id= name=Installments offscreen=False
+ControlType.DataGrid id=LoanInstallments name=Loan installments offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= offscreen=False
+ControlType.HeaderItem id= name=Due date offscreen=False
+ControlType.Text id= name=Due date offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Assessed INR offscreen=False
+ControlType.Text id= name=Assessed INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Paid INR offscreen=False
+ControlType.Text id= name=Paid INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Outstanding INR offscreen=False
+ControlType.Text id= name=Outstanding INR offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.TabItem id= name=Posted history offscreen=False
+ControlType.Text id= name=Posted history offscreen=False
+ControlType.Text id=LoanLedgerStatus name=No interest posted yet. Record historical receipts in date order before closing months. offscreen=False
+ControlType.Button id= name=Close offscreen=False
+ControlType.Text id= name=Close offscreen=False
+WINDOW Loan payment
+ControlType.TitleBar id=TitleBar name=Loan payment offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=FormError name= offscreen=False
+ControlType.Button id= name=Save loan payment offscreen=False
+ControlType.Text id= name=Save loan payment offscreen=False
+ControlType.Button id= name=Cancel offscreen=False
+ControlType.Text id= name=Cancel offscreen=False
+ControlType.Pane id= name= offscreen=False
+ControlType.Text id= name=Pays oldest due installments, interest before principal. Any excess reduces principal after arrears are cleared. Future interest is not paid in advance. offscreen=False
+ControlType.Text id= name=Receipt date offscreen=False
+ControlType.Text id= name=Receipt date offscreen=False
+ControlType.Custom id= name=Receipt date offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Receipt date offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Text id= name=Payment INR offscreen=False
+ControlType.Text id= name=Payment INR offscreen=False
+ControlType.Edit id= name=Payment INR offscreen=False
+ControlType.Text id= name=Receipt reference offscreen=False
+ControlType.Text id= name=Receipt reference offscreen=False
+ControlType.Edit id= name=Receipt reference offscreen=False

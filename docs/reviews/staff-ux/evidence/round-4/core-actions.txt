@@ -1,0 +1,293 @@
+0001 19:57:02.424 Enter SocietyInput = UI Test Housing Society
+0002 19:57:02.463 Enter UsernameInput = admin
+0003 19:57:02.503 Enter PasswordInput = [redacted]
+0004 19:57:02.544 Enter ConfirmPasswordInput = [redacted]
+0005 19:57:02.581 Click Create administrator in Cooperative Ledger
+0006 19:57:03.533 Observed: Initial administrator setup
+0007 19:57:04.739 Enter MemberIdInput = 0012
+0008 19:57:04.801 Enter MemberNameInput = Asha Shah
+0009 19:57:04.869 Enter JoiningDateInput = 16 July 2024
+0010 19:57:04.934 Click Save member in Cooperative Ledger
+0011 19:57:05.805 Observed: Member ID preserves leading zeros
+0012 19:57:06.458 Enter MemberIdInput = 0012
+0013 19:57:06.518 Enter MemberNameInput = Duplicate
+0014 19:57:06.584 Click Save member in Cooperative Ledger
+0015 19:57:07.415 Observed: Duplicate member ID rejected
+0016 19:57:08.076 Click Cancel in Cooperative Ledger
+0017 19:57:08.794 Click Yes in Unsaved member
+0018 19:57:09.496 Enter SearchInput = asha
+0019 19:57:09.555 Click Search in Cooperative Ledger
+0020 19:57:10.411 Select Asha Shah in MembersGrid
+0021 19:57:10.483 Click Edit selected in Cooperative Ledger
+0022 19:57:11.209 Enter MemberNameInput = Asha S. Shah
+0023 19:57:11.268 Click Save member in Cooperative Ledger
+0024 19:57:12.050 Observed: Member search and edit
+0025 19:57:12.700 Navigate to Membership dues
+0026 19:57:12.845 Observed: Missing fee setup is visible before calculation
+0027 19:57:13.590 Observed: Unconfigured charges cannot be calculated or posted
+0028 19:57:14.231 Click Add fee policy in Cooperative Ledger
+0029 19:57:14.932 Enter Effective from = 1 January 2024 in Fee policy
+0030 19:57:15.054 Enter Monthly fee in INR = 310 in Fee policy
+0031 19:57:15.134 Enter Yearly fee in INR = 3660 in Fee policy
+0032 19:57:15.222 Choose option 1 for Partial-period fee in Fee policy
+0033 19:57:15.357 Click Save fee policy in Fee policy
+0034 19:57:16.347 Observed: Administrator configures fees and prorating
+0035 19:57:17.006 Enter PeriodDate = 20 July 2024
+0036 19:57:17.062 Click Calculate charge in Cooperative Ledger
+0037 19:57:17.845 Observed: UI preview prorates 16 inclusive days to INR 160
+0038 19:57:18.483 Click Post charge in Cooperative Ledger
+0039 19:57:19.284 Click Post charge in Cooperative Ledger
+0040 19:57:20.104 Observed: Repeated UI charge generation is idempotent
+0041 19:57:20.779 Observed: Calendar due date defaults to the first
+0042 19:57:21.485 Select 0012 in DuesGrid
+0043 19:57:21.538 Click Record payment in Cooperative Ledger
+0044 19:57:22.267 Enter Payment in INR = 60 in Dues payment
+0045 19:57:22.378 Enter Payment date = 21 July 2024 in Dues payment
+0046 19:57:22.445 Enter Receipt or reference = 0001 in Dues payment
+0047 19:57:22.514 Click Save payment in Dues payment
+0048 19:57:23.398 Observed: Partial dues payment saved through UI
+0049 19:57:24.084 Select 0012 in DuesGrid
+0050 19:57:24.143 Click Record payment in Cooperative Ledger
+0051 19:57:24.960 Enter Payment in INR = 100.01 in Dues payment
+0052 19:57:25.097 Click Save payment in Dues payment
+0053 19:57:25.995 Observed: Payment form rejects overpayment
+0054 19:57:26.707 Click Cancel in Dues payment
+0055 19:57:27.621 Click Yes in Unsaved changes
+0056 19:57:28.402 Click Year and past dues in Cooperative Ledger
+0057 19:57:29.194 Enter History as of = 31 December 2024 in Year and past dues
+0058 19:57:29.728 Observed: Monthly history includes all six periods since joining
+0059 19:57:31.105 Observed: History shows partial-payment arrears and unpaid count
+0060 19:57:32.350 Observed: History exposes five unposted months
+0061 19:57:33.649 Choose option 1 for Period start year in Year and past dues
+0062 19:57:33.793 Observed: Year filter preserves the whole monthly year
+Capture unavailable: The target element corresponds to UI that is no longer available (for example, the parent window has closed).
+0063 19:57:35.124 Click Open selected period in Year and past dues
+0064 19:57:36.439 Click Record payment in Cooperative Ledger
+0065 19:57:37.290 Observed: History opens a posted period for payment
+0066 19:57:38.074 Click Cancel in Dues payment
+0067 19:57:38.986 Click Membership dates in Cooperative Ledger
+0068 19:57:39.729 Enter Membership start = 15 August 2024 in Membership dates
+0069 19:57:39.862 Enter Membership end = 14 August 2027 in Membership dates
+0070 19:57:39.961 Choose option 1 for Billing basis in Membership dates
+0071 19:57:40.088 Click Save membership in Membership dates
+0072 19:57:41.056 Observed: Per-member anniversary dates saved
+0073 19:57:41.759 Enter PeriodDate = 20 August 2024
+0074 19:57:41.820 Click Post charge in Cooperative Ledger
+0075 19:57:42.662 Observed: Anniversary charge is due on period start
+0076 19:57:43.360 Click Add fee policy in Cooperative Ledger
+0077 19:57:44.153 Enter Effective from = 1 January 2025 in Fee policy
+0078 19:57:44.315 Enter Monthly fee in INR = 620 in Fee policy
+0079 19:57:44.415 Enter Yearly fee in INR = 7320 in Fee policy
+0080 19:57:44.504 Enter Calendar due day = 5 in Fee policy
+0081 19:57:44.596 Click Save fee policy in Fee policy
+0082 19:57:45.611 Click Membership dates in Cooperative Ledger
+0083 19:57:46.451 Choose option 1 for Billing frequency in Membership dates
+0084 19:57:46.663 Click Save membership in Membership dates
+0085 19:57:47.639 Enter PeriodDate = 20 August 2025
+0086 19:57:47.715 Click Post charge in Cooperative Ledger
+0087 19:57:48.692 Observed: Yearly anniversary uses the effective yearly fee
+0088 19:57:49.505 Observed: Fee and membership changes preserve historical assessments
+0089 19:57:50.247 Click Year and past dues in Cooperative Ledger
+0090 19:57:51.070 Enter History as of = 4 December 2026 in Year and past dues
+0091 19:57:51.308 Choose option 2 for Period start year in Year and past dues
+0092 19:57:51.645 Observed: Yearly view retains the earlier unpaid balance
+0093 19:57:53.241 Click Close in Year and past dues
+0094 19:57:54.891 Navigate to Loans
+0095 19:57:54.998 Click Record disbursed loan in Cooperative Ledger
+0096 19:57:55.728 Enter Loan reference = 00001 in Record disbursed loan
+0097 19:57:55.916 Enter Original principal INR = 100000 in Record disbursed loan
+0098 19:57:56.039 Enter Approved annual rate % = 12.3456 in Record disbursed loan
+0099 19:57:56.178 Enter Approval date = 1 January 2024 in Record disbursed loan
+0100 19:57:56.302 Enter Disbursement date = 10 January 2024 in Record disbursed loan
+0101 19:57:56.425 Choose option 1 for Repayment frequency in Record disbursed loan
+0102 19:57:56.555 Enter First installment date = 10 January 2025 in Record disbursed loan
+0103 19:57:56.647 Enter Agreed installment INR = 20000 in Record disbursed loan
+0104 19:57:56.742 Enter Notes = Synthetic approved terms in Record disbursed loan
+0105 19:57:57.349 Click Save loan in Record disbursed loan
+0106 19:57:58.363 Observed: Loan reference, principal and approved rate saved
+0107 19:57:59.018 Observed: Loan repayment and interest posting frequencies are independent
+0108 19:57:59.661 Observed: Optional agreed installment terms saved
+0109 19:58:00.330 Enter LoanSearch = absent
+0110 19:58:00.379 Click Search loans in Cooperative Ledger
+0111 19:58:01.152 Observed: Loan search filters unmatched references
+0112 19:58:01.779 Enter LoanSearch = shah
+0113 19:58:01.826 Click Search loans in Cooperative Ledger
+0114 19:58:02.508 Select 00001 in LoansGrid
+0115 19:58:02.566 Click View loan details in Cooperative Ledger
+0116 19:58:03.397 Observed: Loan details show original principal and pending calculation rules
+0117 19:58:04.529 Click Close in Loan details
+0118 19:58:05.238 Click Open loan ledger in Cooperative Ledger
+0119 19:58:06.231 Observed: Register-only yearly loan explains unsupported calculations before an action
+0120 19:58:07.033 Click Close in Loan ledger
+0121 19:58:07.889 Click Record disbursed loan in Cooperative Ledger
+0122 19:58:08.613 Enter Loan reference = 00001 in Record disbursed loan
+0123 19:58:08.777 Enter Original principal INR = 100 in Record disbursed loan
+0124 19:58:08.871 Enter Approved annual rate % = 12 in Record disbursed loan
+0125 19:58:08.952 Click Save loan in Record disbursed loan
+0126 19:58:09.882 Observed: Duplicate loan reference rejected in the form
+0127 19:58:10.695 Click Cancel in Record disbursed loan
+0128 19:58:11.733 Click Yes in Unsaved changes
+0129 19:58:12.604 Observed: Cancelled loan form leaves register unchanged
+0130 19:58:13.820 Navigate to Loans
+0131 19:58:13.873 Click Record disbursed loan in Cooperative Ledger
+0132 19:58:14.560 Enter Loan reference = monthly-1 in Record disbursed loan
+0133 19:58:14.711 Enter Original principal INR = 100000 in Record disbursed loan
+0134 19:58:14.797 Enter Approved annual rate % = 12 in Record disbursed loan
+0135 19:58:14.877 Enter Approval date = 1 January 2026 in Record disbursed loan
+0136 19:58:14.958 Enter Disbursement date = 1 January 2026 in Record disbursed loan
+0137 19:58:15.039 Enter First installment date = 1 February 2026 in Record disbursed loan
+0138 19:58:15.118 Enter Agreed installment INR = 5000 in Record disbursed loan
+0139 19:58:15.203 Click Save loan in Record disbursed loan
+0140 19:58:16.185 Select monthly-1 in LoansGrid
+0141 19:58:16.243 Click Open loan ledger in Cooperative Ledger
+0142 19:58:16.971 Click Enable approved monthly policy in Loan ledger
+0143 19:58:18.046 Observed: Administrator enables the approved monthly policy
+0144 19:58:18.824 Click Record loan payment in Loan ledger
+0145 19:58:19.684 Enter Receipt date = 10 February 2026 in Loan payment
+0146 19:58:19.820 Enter Payment INR = 5000 in Loan payment
+0147 19:58:19.910 Enter Receipt reference = late in Loan payment
+0148 19:58:19.992 Click Save loan payment in Loan payment
+0149 19:58:21.146 Click Record loan payment in Loan ledger
+0150 19:58:22.039 Enter Receipt date = 1 March 2026 in Loan payment
+0151 19:58:22.194 Enter Payment INR = 500 in Loan payment
+0152 19:58:22.285 Enter Receipt reference = partial in Loan payment
+0153 19:58:22.382 Click Save loan payment in Loan payment
+0154 19:58:23.601 Observed: Late and partial receipts allocate the expected interest
+0155 19:58:24.479 Enter Loan balances as of = 2 March 2026 in Loan ledger
+0156 19:58:24.554 Click Refresh loan balances in Loan ledger
+0157 19:58:25.623 Observed: Partial installment stays open with unpaid interest and overdue balance
+0158 19:58:26.469 Click Record loan payment in Loan ledger
+0159 19:58:27.392 Enter Receipt date = 15 March 2026 in Loan payment
+0160 19:58:27.541 Enter Payment INR = 14500 in Loan payment
+0161 19:58:27.640 Enter Receipt reference = extra in Loan payment
+0162 19:58:27.730 Click Save loan payment in Loan payment
+0163 19:58:28.965 Click Post monthly interest in Loan ledger
+0164 19:58:29.903 Enter Close through month end = 31 March 2026 in Post loan interest
+0165 19:58:30.033 Click Post interest in Post loan interest
+0166 19:58:31.114 Enter Loan balances as of = 2 April 2026 in Loan ledger
+0167 19:58:31.239 Click Refresh loan balances in Loan ledger
+0168 19:58:32.343 Observed: Monthly loan UI matches approved principal and posted interest
+0169 19:58:33.730 Click Record loan payment in Loan ledger
+0170 19:58:34.684 Enter Receipt date = 20 March 2026 in Loan payment
+0171 19:58:34.841 Enter Payment INR = 100 in Loan payment
+0172 19:58:34.937 Click Save loan payment in Loan payment
+0173 19:58:36.218 Observed: Closed-month receipt is rejected without changing history
+0174 19:58:37.251 Click Cancel in Loan payment
+0175 19:58:38.497 Click Yes in Unsaved changes
+0176 19:58:39.553 Click Close in Loan ledger
+0177 19:58:40.639 Navigate to Members
+0178 19:58:40.734 Select 0012 in MembersGrid
+0179 19:58:41.096 Observed: Double-clicking a member opens that member's details
+0180 19:58:42.150 Observed: Member details include posted membership balances
+0181 19:58:43.218 Observed: Member details show past and unposted dues periods
+0182 19:58:44.337 Observed: Member details show both of the member's loans
+0183 19:58:45.218 Observed: Member overview separates calculated balances from register-only loans
+0184 19:58:46.743 Click Open selected loan in Member details
+0185 19:58:47.884 Observed: Member details open the selected loan ledger
+0186 19:58:49.283 Click Close in Loan ledger
+0187 19:58:50.662 Click Open membership dues in Member details
+0188 19:58:52.044 Observed: Member details open dues with the correct member selected
+0189 19:58:52.778 Navigate to Members
+0190 19:58:52.833 Select 0012 in MembersGrid
+0191 19:58:53.093 Observed: Enter opens member details from the register
+0192 19:58:54.209 Click Close in Member details
+0193 19:58:55.362 Navigate to Accounts
+0194 19:58:55.471 Enter StaffUsernameInput = operator
+0195 19:58:55.528 Enter StaffPasswordInput = [redacted]
+0196 19:58:55.593 Enter StaffConfirmInput = [redacted]
+0197 19:58:55.651 Click Create staff account in Cooperative Ledger
+0198 19:58:56.451 Observed: Staff account creation
+0199 19:58:57.071 Navigate to Backup and export
+0200 19:58:57.119 Click Back up now in Cooperative Ledger
+0201 19:59:01.556 Click Save in Save a complete backup
+0202 19:59:03.217 Observed: Native backup save dialog and file creation
+0203 19:59:03.826 Click Export all to Excel in Cooperative Ledger
+0204 19:59:07.854 Click Save in Export all to Excel
+0205 19:59:10.201 Observed: Native Excel export dialog produces a workbook
+0206 19:59:11.322 Click Back up now in Cooperative Ledger
+0207 19:59:15.568 Click Save in Save a complete backup
+0208 19:59:16.999 Click OK in Choose a new filename
+0209 19:59:21.498 Click Save in Save a complete backup
+0210 19:59:23.195 Observed: Existing backup cannot be overwritten
+0211 19:59:23.820 Click Export all to Excel in Cooperative Ledger
+0212 19:59:28.142 Click Save in Export all to Excel
+0213 19:59:29.536 Click OK in Choose a new filename
+0214 19:59:33.974 Click Save in Export all to Excel
+0215 19:59:35.617 Observed: Existing export cannot be overwritten
+0216 19:59:36.226 Click Back up now in Cooperative Ledger
+0217 19:59:36.858 Click Cancel in Save a complete backup
+0218 19:59:38.566 Observed: Cancel native backup dialog
+0219 19:59:39.168 Navigate to Accounts
+0220 19:59:39.212 Select operator in StaffGrid
+0221 19:59:39.266 Click Reset selected staff password in Cooperative Ledger
+0222 19:59:39.951 Enter New password = [redacted] in Reset staff password
+0223 19:59:40.047 Enter Confirm new password = [redacted] in Reset staff password
+0224 19:59:40.109 Click Save staff password in Reset staff password
+0225 19:59:40.959 Observed: Administrator resets staff password
+0226 19:59:41.603 Click Sign out in Cooperative Ledger
+0227 19:59:42.283 Enter UsernameInput = operator
+0228 19:59:42.376 Enter PasswordInput = [redacted]
+0229 19:59:42.416 Click Sign in in Cooperative Ledger
+0230 19:59:43.131 Observed: Old staff password rejected
+0231 19:59:43.741 Enter UsernameInput = operator
+0232 19:59:43.783 Enter PasswordInput = [redacted]
+0233 19:59:43.821 Click Sign in in Cooperative Ledger
+0234 19:59:44.528 Navigate to Membership dues
+0235 19:59:44.717 Observed: Staff cannot configure fee policies
+0236 19:59:45.484 Navigate to Accounts
+0237 19:59:45.609 Observed: Staff account administration hidden
+0238 19:59:46.193 Click Change my password in Cooperative Ledger
+0239 19:59:47.010 Click Change password in Change my password
+0240 19:59:47.832 Observed: Staff changes own password and is signed out
+0241 19:59:48.427 Enter UsernameInput = operator
+0242 19:59:48.470 Enter PasswordInput = [redacted]
+0243 19:59:48.524 Click Sign in in Cooperative Ledger
+0244 19:59:49.291 Navigate to Backup and export
+0245 19:59:49.427 Observed: Staff restore action hidden
+0246 19:59:50.029 Click Export all to Excel in Cooperative Ledger
+0247 19:59:54.316 Click Save in Export all to Excel
+0248 19:59:56.013 Observed: Staff Excel export
+0249 19:59:56.652 Click Sign out in Cooperative Ledger
+0250 19:59:57.278 Enter UsernameInput = admin
+0251 19:59:57.327 Enter PasswordInput = [redacted]
+0252 19:59:57.363 Click Sign in in Cooperative Ledger
+0253 19:59:58.062 Navigate to Members
+0254 19:59:58.108 Enter MemberIdInput = 0020
+0255 19:59:58.170 Enter MemberNameInput = Later member
+0256 19:59:58.231 Click Save member in Cooperative Ledger
+0257 19:59:59.057 Observed: Later record exists before restore
+0258 19:59:59.739 Navigate to Backup and export
+0259 19:59:59.808 Click Choose backup to restore in Cooperative Ledger
+0260 20:00:03.882 Click Yes in Restore backup
+0261 20:00:04.756 Observed: Corrupt backup leaves current records untouched
+0262 20:00:05.386 Click Choose backup to restore in Cooperative Ledger
+0263 20:00:09.546 Click No in Restore backup
+0264 20:00:10.411 Observed: Cancelled restore leaves records untouched
+0265 20:00:11.030 Click Choose backup to restore in Cooperative Ledger
+0266 20:00:15.121 Click Yes in Restore backup
+0267 20:00:15.918 Click OK in Restore complete
+0268 20:00:16.619 Observed: Restore replaces live records
+0269 20:00:17.189 Observed: Restore preserves posted dues payments
+0270 20:00:17.752 Observed: Restore preserves approved loan terms
+0271 20:00:18.306 Observed: Restore preserves loan payment allocations
+0272 20:00:18.872 Observed: Restore retains previous database
+0273 20:00:19.450 Enter UsernameInput = operator
+0274 20:00:19.492 Enter PasswordInput = [redacted]
+0275 20:00:19.535 Click Sign in in Cooperative Ledger
+0276 20:00:20.368 Observed: Restored staff credentials work
+0277 20:00:22.347 Enter UsernameInput = admin
+0278 20:00:22.380 Enter PasswordInput = [redacted]
+0279 20:00:22.430 Click Sign in in Cooperative Ledger
+0280 20:00:23.335 Observed: Restart preserves records and administrator login
+0281 20:00:24.292 Observed: Second application instance is refused
+0282 20:00:24.763 Click OK in Cooperative Ledger
+0283 20:00:25.647 Click Yes in Recover ledger
+0284 20:00:29.555 Click Yes in Confirm recovery
+Capture unavailable: The target element corresponds to UI that is no longer available (for example, the parent window has closed).
+0285 20:00:29.843 Click OK in Recovery complete
+Capture unavailable: Sequence contains no matching element
+0286 20:00:30.002 Enter UsernameInput = admin
+0287 20:00:30.392 Enter PasswordInput = [redacted]
+0288 20:00:30.432 Click Sign in in Cooperative Ledger
+0289 20:00:31.310 Observed: Startup recovery restores a damaged database
+0290 20:00:32.005 Observed: Startup recovery preserves damaged file

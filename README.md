@@ -105,6 +105,8 @@ dotnet run --project tests/CooperativeLedger.WindowsUi -c Release -- artifacts/p
 
 ## Design and workflow
 
+The [staff workflow UX review](docs/reviews/staff-ux/README.md) contains the independent council scores, task sequences and Windows evidence. The local isolated demo starts with `artifacts/staff-ux-demo/Start-demo.cmd`; its synthetic account details are in that folder's `CREDENTIALS.txt`. The launcher supplies a separate data directory.
+
 [ADR 0002](docs/adr/0002-local-windows-desktop.md) supersedes the old cloud architecture. Domain types and application operations have no WPF dependency. Infrastructure owns SQLite and Excel output. The desktop handles interaction and calls application operations directly. There is no HTTP listener or Windows service.
 
 The theme preserves the earlier ink `#183c34`, muted `#62736b`, paper `#f7f8f3`, line `#dce3d9` and Arial/Georgia typography. The login layout was provisional and has been replaced.

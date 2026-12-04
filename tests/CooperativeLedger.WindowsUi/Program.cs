@@ -14,12 +14,17 @@ using Microsoft.Data.Sqlite;
 
 namespace CooperativeLedger.WindowsUi;
 
-internal static class Program
+internal static partial class Program
 {
     private static Process process = null!;
     private static string executable = "";
     private static string folder = "";
     private static int passed;
+    private static int step;
+    private static readonly bool Review = Environment.GetEnvironmentVariable("LEDGER_UX_REVIEW") == "1";
+    private static readonly bool Updated = Environment.GetEnvironmentVariable("LEDGER_UX_BASELINE") != "1";
+    private static readonly bool Round2 = Updated && Environment.GetEnvironmentVariable("LEDGER_UX_ROUND") != "1";
+    private static readonly bool Round4 = Updated && (!int.TryParse(Environment.GetEnvironmentVariable("LEDGER_UX_ROUND"), out var round) || round >= 4);
     private const string AdminPassword = "Synthetic-admin-42";
     private const string StaffPassword = "Synthetic-staff-42";
     private static AutomationElement Root => AutomationElement.RootElement;
@@ -27,13 +32,15 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        if (args.Length != 1) { Console.Error.WriteLine("Pass the published application executable."); return 2; }
+        if (args.Length is < 1 or > 2) { Console.Error.WriteLine("Pass the published application executable, optionally --journeys."); return 2; }
         executable = Path.GetFullPath(args[0]);
         folder = Path.GetFullPath(Path.Combine("artifacts", "windows-ui-" + DateTime.Now.ToString("yyyyMMdd-HHmmss")));
         Directory.CreateDirectory(folder);
         Console.WriteLine("Evidence: " + folder);
         try
         {
+            if (args.Length == 2 && args[1] == "--journeys") { Journeys(); return 0; }
+            if (args.Length == 2 && args[1] == "--files") { FileRecovery(); return 0; }
             Launch();
             Fill("SocietyInput", "UI Test Housing Society"); Fill("UsernameInput", "admin");
             Fill("PasswordInput", AdminPassword); Fill("ConfirmPasswordInput", AdminPassword);
@@ -57,12 +64,24 @@ internal static class Program
             Click("Export all to Excel"); SaveDialog("Export all to Excel", "export.xlsx"); Status("Excel export saved");
             using (var zip = ZipFile.OpenRead(Path.Combine(folder, "export.xlsx"))) Check(zip.GetEntry("xl/workbook.xml") != null, "Native Excel export dialog produces a workbook");
             Capture("02-backup-export");
-            Click("Back up now"); SaveDialog("Save a complete backup", "baseline.sqlite"); Status("Existing files are preserved"); Pass("Existing backup cannot be overwritten");
-            Click("Export all to Excel"); SaveDialog("Export all to Excel", "export.xlsx"); Status("Existing files are preserved"); Pass("Existing export cannot be overwritten");
+            Click("Back up now"); SaveDialog("Save a complete backup", "baseline.sqlite");
+            if (Round2) { Click("OK", "Choose a new filename"); SaveDialog("Save a complete backup", "backup-renamed.sqlite"); Status("Backup saved"); }
+            else Status("Existing files are preserved");
+            Pass("Existing backup cannot be overwritten");
+            Click("Export all to Excel"); SaveDialog("Export all to Excel", "export.xlsx");
+            if (Round2) { Click("OK", "Choose a new filename"); SaveDialog("Export all to Excel", "export-renamed.xlsx"); Status("Excel export saved"); }
+            else Status("Existing files are preserved");
+            Pass("Existing export cannot be overwritten");
             Click("Back up now"); Click("Cancel", "Save a complete backup"); Pass("Cancel native backup dialog");
             Tab("Accounts"); SelectRow("StaffGrid", "operator");
-            Fill("StaffPasswordInput", "Reset-staff-password"); Fill("StaffConfirmInput", "Reset-staff-password");
-            Click("Reset selected staff password"); Status("Staff password reset"); Pass("Administrator resets staff password");
+            if (!Round2) { Fill("StaffPasswordInput", "Reset-staff-password"); Fill("StaffConfirmInput", "Reset-staff-password"); }
+            Click("Reset selected staff password");
+            if (Round2)
+            {
+                FormFill("Reset staff password", "New password", "Reset-staff-password"); FormFill("Reset staff password", "Confirm new password", "Reset-staff-password");
+                Click("Save staff password", "Reset staff password");
+            }
+            Status("Staff password reset"); Pass("Administrator resets staff password");
             Click("Sign out"); Fill("UsernameInput", "operator"); Fill("PasswordInput", StaffPassword); Click("Sign in"); Status("incorrect"); Pass("Old staff password rejected");
             SignIn("operator", "Reset-staff-password");
             Tab("Membership dues"); Check(Window().FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "Add fee policy")) == null, "Staff cannot configure fee policies");
@@ -201,6 +220,14 @@ internal static class Program
             .Cast<AutomationElement>().Select(e => e.Current.Name);
         Check(detail.Any(t => t.Contains("Rules not configured", StringComparison.Ordinal) && t.Contains("1,00,000.00", StringComparison.Ordinal)), "Loan details show original principal and pending calculation rules");
         Capture("08-loan-details"); Click("Close", "Loan details");
+        if (Round2)
+        {
+            Click("Open loan ledger");
+            Check(!Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "PaymentButton")).Current.IsEnabled
+                && !Find(Window("Loan ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "EnablePolicy")).Current.IsEnabled,
+                "Register-only yearly loan explains unsupported calculations before an action");
+            Click("Close", "Loan ledger");
+        }
         Click("Record disbursed loan"); FormFill("Record disbursed loan", "Loan reference", "00001");
         FormFill("Record disbursed loan", "Original principal INR", "100"); FormFill("Record disbursed loan", "Approved annual rate %", "12");
         Click("Save loan", "Record disbursed loan");
@@ -269,12 +296,14 @@ internal static class Program
     private static void DuesStatus(string text) => Wait(() => Id("DuesStatus").Current.Name.Contains(text, StringComparison.Ordinal), "dues status " + text);
     private static void FormFill(string window, string name, string value)
     {
+        Trace($"Enter {name} = {(name.Contains("password", StringComparison.OrdinalIgnoreCase) ? "[redacted]" : value)} in {window}");
         var field = Window(window).FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, name))
             .Cast<AutomationElement>().First(e => e.TryGetCurrentPattern(ValuePattern.Pattern, out _));
         ((ValuePattern)field.GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
     }
     private static void FormChoice(string window, string name, int index)
     {
+        Trace($"Choose option {index} for {name} in {window}");
         var combo = Named(Window(window), name, ControlType.ComboBox); combo.SetFocus();
         System.Windows.Forms.SendKeys.SendWait("{HOME}" + string.Concat(Enumerable.Repeat("{DOWN}", index)));
     }
@@ -307,18 +336,37 @@ internal static class Program
     private static AutomationElement Named(AutomationElement root, string name, ControlType? type = null) => Find(root, type is null
         ? new PropertyCondition(AutomationElement.NameProperty, name)
         : new AndCondition(new PropertyCondition(AutomationElement.NameProperty, name), new PropertyCondition(AutomationElement.ControlTypeProperty, type)));
-    private static void Fill(string id, string value) => ((ValuePattern)Id(id).GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
+    private static void Fill(string id, string value)
+    {
+        Trace($"Enter {id} = {(id.Contains("Password") || id.Contains("Confirm") ? "[redacted]" : value)}");
+        ((ValuePattern)Id(id).GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
+    }
     private static void Click(string name, string window = "Cooperative Ledger")
     {
+        Trace($"Click {name} in {window}", true);
         var button = Named(Window(window), name, ControlType.Button);
         var action = Task.Run(() => ((InvokePattern)button.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
-        if (!action.Wait(TimeSpan.FromSeconds(3))) return; // A modal may keep the provider invocation open.
-        action.GetAwaiter().GetResult();
+        if (action.Wait(TimeSpan.FromSeconds(3))) action.GetAwaiter().GetResult(); // A modal may keep the provider invocation open.
+        if (name == "OK" && window == "Choose a new filename")
+        {
+            Wait(() => !Windows().Any(w => w.Current.Name == window), "filename warning dismissed");
+            Thread.Sleep(150);
+        }
+        if (name == "Cancel" && window != "Cooperative Ledger")
+        {
+            Thread.Sleep(80);
+            if (Windows().Any(w => w.Current.Name == "Unsaved changes")) Click("Yes", "Unsaved changes");
+        }
     }
-    private static void Tab(string name) => ((SelectionItemPattern)Named(Window(), name, ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+    private static void Tab(string name)
+    {
+        Trace("Navigate to " + name);
+        ((SelectionItemPattern)Named(Window(), name, ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+    }
     private static void Status(string text) => Wait(() => Id("StatusText").Current.Name.Contains(text, StringComparison.Ordinal), "status " + text);
     private static void SelectRow(string grid, string text)
     {
+        Trace($"Select {text} in {grid}");
         var row = Id(grid).FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.DataItem))
             .Cast<AutomationElement>().FirstOrDefault(r => r.Current.Name.Contains(text, StringComparison.Ordinal)
                 || r.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, text)) != null);
@@ -337,6 +385,7 @@ internal static class Program
         edit.SetFocus();
         System.Windows.Forms.SendKeys.SendWait("^a");
         System.Windows.Forms.SendKeys.SendWait(Path.Combine(folder, filename));
+        Wait(() => ((ValuePattern)edit.GetCurrentPattern(ValuePattern.Pattern)).Current.Value == Path.Combine(folder, filename), "file name entry");
         System.Windows.Forms.SendKeys.SendWait("{TAB}");
         Capture("file-dialog");
         if (action == "Open") { edit.SetFocus(); System.Windows.Forms.SendKeys.SendWait("{ENTER}"); }
@@ -381,7 +430,20 @@ internal static class Program
         }
         throw new TimeoutException("Timed out waiting for " + label);
     }
-    private static void Pass(string message) { passed++; Console.WriteLine("PASS: " + message); }
+    private static void Pass(string message) { passed++; Console.WriteLine("PASS: " + message); Trace("Observed: " + message, true); }
+    private static void Trace(string action, bool snapshot = false)
+    {
+        if (!Review) return;
+        var label = (++step).ToString("D4");
+        File.AppendAllText(Path.Combine(folder, "actions.txt"), $"{label} {DateTime.Now:HH:mm:ss.fff} {action}\n");
+        if (!snapshot) return;
+        try
+        {
+            Dump(); File.Copy(Path.Combine(folder, "tree.txt"), Path.Combine(folder, label + ".txt"));
+            Capture(label);
+        }
+        catch (Exception error) { File.AppendAllText(Path.Combine(folder, "actions.txt"), "Capture unavailable: " + error.Message + "\n"); }
+    }
     private static void Check(bool value, string message) { if (!value) throw new InvalidOperationException(message); Pass(message); }
     private static void Dump()
     {
@@ -392,7 +454,9 @@ internal static class Program
             foreach (AutomationElement element in window.FindAll(TreeScope.Descendants, Condition.TrueCondition))
             {
                 var c = element.Current;
-                output.WriteLine($"{c.ControlType.ProgrammaticName} id={c.AutomationId} name={(c.IsPassword ? "[password]" : c.Name)} offscreen={c.IsOffscreen}");
+                var value = !c.IsPassword && element.TryGetCurrentPattern(ValuePattern.Pattern, out var vp) ? ((ValuePattern)vp).Current.Value : "";
+                var selected = element.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var sp) && ((SelectionItemPattern)sp).Current.IsSelected;
+                output.WriteLine($"{c.ControlType.ProgrammaticName} id={c.AutomationId} name={(c.IsPassword ? "[password]" : c.Name)} value={value} enabled={c.IsEnabled} selected={selected} focus={c.HasKeyboardFocus} offscreen={c.IsOffscreen}");
             }
         }
     }
@@ -403,8 +467,9 @@ internal static class Program
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
     private static void Capture(string name)
     {
-        var handle = new IntPtr(Windows().Last().Current.NativeWindowHandle);
+        var handle = new IntPtr(Windows().Last(w => w.Current.ControlType == ControlType.Window && w.TryGetCurrentPattern(WindowPattern.Pattern, out _)).Current.NativeWindowHandle);
         SetForegroundWindow(handle); Thread.Sleep(200); GetWindowRect(handle, out var r);
+        SetCursorPos(r.Left + 20, r.Top + 20); Thread.Sleep(200);
         using var bitmap = new Bitmap(r.Right - r.Left, r.Bottom - r.Top);
         using var graphics = Graphics.FromImage(bitmap);
         graphics.CopyFromScreen(r.Left, r.Top, 0, 0, bitmap.Size);

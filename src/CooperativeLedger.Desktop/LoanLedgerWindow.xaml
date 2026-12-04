@@ -21,6 +21,6 @@
     <DataGrid.Columns><DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=dd MMM yyyy}" Width="115"/><DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="100"/><DataGridTextColumn Header="Amount INR" Binding="{Binding Amount, StringFormat=N2}" Width="110"/><DataGridTextColumn Header="Interest INR" Binding="{Binding Interest, StringFormat=N2}" Width="110"/><DataGridTextColumn Header="Principal INR" Binding="{Binding Principal, StringFormat=N2}" Width="115"/><DataGridTextColumn Header="Extra principal INR" Binding="{Binding ExtraPrincipal, StringFormat=N2}" Width="145"/><DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="*"/></DataGrid.Columns>
    </DataGrid></TabItem>
   </TabControl>
-  <StackPanel Grid.Row="4" Margin="0,12,0,0"><TextBlock x:Name="LoanLedgerStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,12"/><Button Content="Close" IsCancel="True" HorizontalAlignment="Left"/></StackPanel>
+  <StackPanel Grid.Row="4" Margin="0,12,0,0"><TextBlock x:Name="PostingNotice" TextWrapping="Wrap" Margin="0,0,0,8"/><TextBlock x:Name="LoanLedgerStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,12"/><Button Content="Close" IsCancel="True" HorizontalAlignment="Left"/></StackPanel>
  </Grid>
 </Window>

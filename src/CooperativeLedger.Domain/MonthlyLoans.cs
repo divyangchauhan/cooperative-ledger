@@ -58,7 +58,7 @@ public sealed class MonthlyLoans
         if (request == Guid.Empty || amount <= 0 || reference.Length > 200) throw new LedgerException("Enter a positive loan payment and a reference of at most 200 characters.");
         if (entries.Any(e => e.Id == request)) throw new LedgerException("This payment request already exists.");
         if (date < loan.DisbursedOn || entries.Any(e => e.Date > date || e.Kind == LoanEntryKind.Interest && e.Date == date))
-            throw new LedgerException("Enter receipts in date order, before closing their month. Backdated corrections are not supported yet.");
+            throw new LedgerException("Receipt date: enter receipts in date order, before closing their month. Backdated corrections are not supported yet.");
         var before = entries.Count; Advance(date, closeDay: false);
         var remaining = amount; var allocated = new List<LoanAllocation>();
         foreach (var installment in Balances(date).Installments.OrderBy(i => i.DueDate))
@@ -69,7 +69,9 @@ public sealed class MonthlyLoans
         }
         var paidInterest = allocated.Sum(a => a.InterestPaise);
         var paidPrincipal = amount - paidInterest;
-        if (paidPrincipal > PrincipalAt(date)) throw new LedgerException("The payment exceeds the principal and due interest. Unposted interest must be posted before final settlement.");
+        if (paidPrincipal > PrincipalAt(date)) throw new LedgerException(loan.AnnualRatePercent == 0
+            ? "The payment exceeds the remaining principal. This loan has a zero interest rate; reduce the payment amount."
+            : "The payment exceeds the principal and due interest. Unposted interest must be posted before final settlement.");
         entries.Add(new(request, loan.Id, entries.Count + 1, LoanEntryKind.Payment, date, amount, paidInterest, paidPrincipal, allocated, reference));
         return entries.Skip(before).ToArray();
     }

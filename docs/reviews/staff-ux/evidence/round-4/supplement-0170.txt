@@ -1,0 +1,207 @@
+WINDOW Cooperative Ledger
+ControlType.Window id= name=Record disbursed loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.TitleBar id=TitleBar name=Record disbursed loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=True selected=False focus=True offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loan STAFF-2 for 0100. Principal INR 1000; annual rate 0%.
+Approved 01 Jan 2026; disbursed 01 Jan 2026. Monthly repayment; Monthly interest posting.
+First installment invalid date, agreed INR 100. Saved terms cannot be edited. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=FormError name=That loan reference is already in use. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Save loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Save loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member 0100 · Meera P. Patel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Pane id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Copy the approved terms. Saved terms cannot be edited. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loan reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loan reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Loan reference value=STAFF-2 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Original principal INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Original principal INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Original principal INR value=1000 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approved annual rate % value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approved annual rate % value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Approved annual rate % value=0 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approval date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approval date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Approval date value=01/01/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Approval date value=01/01/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Disbursement date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Disbursement date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Disbursement date value=01/01/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Disbursement date value=01/01/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Repayment frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Repayment frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.ComboBox id= name=Repayment frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Interest posting frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Interest posting frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.ComboBox id= name=Interest posting frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Enter both installment fields if the agreement supplies them; otherwise leave both empty. Yearly terms can be recorded here. Calculations require monthly repayment and posting, with the first due date on the first of the next month. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=First installment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=First installment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=First installment date value=01/02/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=First installment date value=31 February 2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Select a date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Agreed installment INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Agreed installment INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Agreed installment INR value=100 enabled=True selected=False focus=True offscreen=False
+ControlType.Text id= name=Notes value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Notes value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Notes value= enabled=True selected=False focus=False offscreen=False
+ControlType.ScrollBar id=VerticalScrollBar name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_LineUpButton name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=PageUp name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=PageDown name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Thumb id= name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=PART_LineDownButton name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.TitleBar id=TitleBar name=Cooperative Ledger value= enabled=False selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=False selected=False focus=False offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=Minimize name=Minimize value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=Maximize name=Maximize value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=False selected=False focus=False offscreen=False
+ControlType.Text id=IdentityText name=operator · Staff value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=SignOutButton name=Sign out value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Sign out value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=COOPERATIVE LEDGER value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=SocietyHeading name=Workflow Demo Society value= enabled=True selected=False focus=False offscreen=False
+ControlType.Tab id=Workspace name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Members value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Members value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Backup and export value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Backup and export value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Accounts value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Accounts value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Membership dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Membership dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Loans value= enabled=True selected=True focus=False offscreen=False
+ControlType.Text id= name=Loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Record approved disbursements. Open a loan ledger for interest, installments and payments. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Record disbursed loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Record disbursed loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member for new loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member for new loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.ComboBox id=LoanMemberChoice name=Member for new loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Search loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Search loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=LoanSearch name=Search loans by reference, Member ID or name value= enabled=True selected=False focus=False offscreen=False
+ControlType.DataGrid id=LoansGrid name=Loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Member name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member name value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Original principal INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Original principal INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Annual rate % value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Annual rate % value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Disbursed value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Disbursed value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Repayment value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Repayment value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.DataItem id= name=SETTLE-1, 0100, Meera P. Patel, original principal INR 1,000.00 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=SETTLE-1 value=SETTLE-1 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=SETTLE-1 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=0100 value=0100 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=0100 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Meera P. Patel value=Meera P. Patel enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Meera P. Patel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=1,000.00 value=1,000.00 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=1,000.00 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=0 value=0 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=0 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=01 Jan 2026 value=01 Jan 2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=01 Jan 2026 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Monthly value=Monthly enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Monthly value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Open loan ledger value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Open loan ledger value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=View loan details value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=View loan details value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=LoanStatus name=1 loan records. Original principal is not the current balance. Select a loan and press Enter to open its ledger. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=StatusText name= value= enabled=True selected=False focus=False offscreen=False
+WINDOW Record disbursed loan
+ControlType.TitleBar id=TitleBar name=Record disbursed loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=True selected=False focus=True offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loan STAFF-2 for 0100. Principal INR 1000; annual rate 0%.
+Approved 01 Jan 2026; disbursed 01 Jan 2026. Monthly repayment; Monthly interest posting.
+First installment invalid date, agreed INR 100. Saved terms cannot be edited. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=FormError name=That loan reference is already in use. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Save loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Save loan value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member 0100 · Meera P. Patel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Pane id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Copy the approved terms. Saved terms cannot be edited. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loan reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loan reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Loan reference value=STAFF-2 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Original principal INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Original principal INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Original principal INR value=1000 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approved annual rate % value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approved annual rate % value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Approved annual rate % value=0 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approval date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Approval date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Approval date value=01/01/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Approval date value=01/01/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Disbursement date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Disbursement date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Disbursement date value=01/01/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Disbursement date value=01/01/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Repayment frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Repayment frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.ComboBox id= name=Repayment frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Interest posting frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Interest posting frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.ComboBox id= name=Interest posting frequency value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Enter both installment fields if the agreement supplies them; otherwise leave both empty. Yearly terms can be recorded here. Calculations require monthly repayment and posting, with the first due date on the first of the next month. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=First installment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=First installment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=First installment date value=01/02/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=First installment date value=31 February 2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Select a date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Agreed installment INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Agreed installment INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Agreed installment INR value=100 enabled=True selected=False focus=True offscreen=False
+ControlType.Text id= name=Notes value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Notes value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Notes value= enabled=True selected=False focus=False offscreen=False
+ControlType.ScrollBar id=VerticalScrollBar name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_LineUpButton name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=PageUp name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=PageDown name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Thumb id= name= value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=PART_LineDownButton name= value= enabled=False selected=False focus=False offscreen=False

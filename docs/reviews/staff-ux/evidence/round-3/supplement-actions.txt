@@ -1,0 +1,241 @@
+0001 19:44:47.197 A: empty first run
+0002 19:44:47.793 Enter SocietyInput = Workflow Demo Society
+0003 19:44:47.831 Enter UsernameInput = admin
+0004 19:44:47.875 Enter PasswordInput = [redacted]
+0005 19:44:47.919 Enter ConfirmPasswordInput = [redacted]
+0006 19:44:47.958 Click Create administrator in Cooperative Ledger
+0007 19:44:48.892 Navigate to Membership dues
+0008 19:44:48.962 C: no members or fee policy
+0009 19:44:49.728 Navigate to Loans
+0010 19:44:49.819 F: no members or loans
+0011 19:44:50.452 Navigate to Members
+0012 19:44:50.498 Enter MemberIdInput = 0100
+0013 19:44:50.577 Enter MemberNameInput = Meera Patel
+0014 19:44:50.636 Enter JoiningDateInput = 1 January 2024
+0015 19:44:50.694 Click Save member in Cooperative Ledger
+0016 19:44:51.535 Select 0100 in MembersGrid
+0017 19:44:51.585 Click View details in Cooperative Ledger
+0018 19:44:52.260 B/D: member with no posted history
+0019 19:44:53.656 Click Close in Member details
+0020 19:44:55.118 Navigate to Membership dues
+0021 19:44:55.242 Enter PeriodDate = 1 January 2026
+0022 19:44:55.328 Click Add fee policy in Cooperative Ledger
+0023 19:44:56.144 Enter Effective from = 1 January 2025 in Fee policy
+0024 19:44:56.308 Enter Monthly fee in INR = 100 in Fee policy
+0025 19:44:56.402 Enter Yearly fee in INR = 1200 in Fee policy
+0026 19:44:56.490 Click Save fee policy in Fee policy
+0027 19:44:57.535 Click Calculate charge in Cooperative Ledger
+0028 19:44:58.301 Click Post charge in Cooperative Ledger
+0029 19:44:59.103 Enter BalanceDate = 31 January 2026
+0030 19:44:59.186 Click Refresh balances in Cooperative Ledger
+0031 19:44:59.944 Select 0100 in DuesGrid
+0032 19:45:00.024 Navigate to Backup and export
+0033 19:45:00.086 Navigate to Membership dues
+0034 19:45:00.141 Resume dues: selected charge after leaving and returning
+0035 19:45:00.871 Observed: Dues selection survives leaving and returning
+0036 19:45:01.557 Click Record payment in Cooperative Ledger
+0037 19:45:02.322 Enter Payment in INR = 40 in Dues payment
+0038 19:45:02.437 Enter Payment date = 1 February 2026 in Dues payment
+0039 19:45:02.507 Enter Receipt or reference = partial-40 in Dues payment
+0040 19:45:02.579 Click Save payment in Dues payment
+0041 19:45:03.489 E: saved receipt after viewed balance date; inspect visible remaining balance
+0042 19:45:04.269 Observed: Receipt completion shows the updated dated dues balance
+0043 19:45:04.935 Enter BalanceDate = 2 February 2026
+0044 19:45:05.005 Click Refresh balances in Cooperative Ledger
+0045 19:45:05.767 Select 0100 in DuesGrid
+0046 19:45:05.847 Click Record payment in Cooperative Ledger
+0047 19:45:06.597 Enter Payment in INR = 60.01 in Dues payment
+0048 19:45:06.718 Enter Payment date = 2 February 2026 in Dues payment
+0049 19:45:06.800 Enter Receipt or reference = finish-60 in Dues payment
+0050 19:45:06.875 Click Save payment in Dues payment
+0051 19:45:07.670 E: overpayment with entered date and reference retained
+0052 19:45:08.392 Enter Payment in INR = 60 in Dues payment
+0053 19:45:08.449 Click Save payment in Dues payment
+0054 19:45:09.337 Observed: Corrected amount in same form settles the charge
+0055 19:45:10.031 Click Year and past dues in Cooperative Ledger
+0056 19:45:10.755 D: historical missing fees and unposted estimates
+0057 19:45:12.311 Click Close in Year and past dues
+0058 19:45:14.142 Navigate to Members
+0059 19:45:14.206 Enter SearchInput = Meera
+0060 19:45:14.263 Click Search in Cooperative Ledger
+0061 19:45:14.987 Select 0100 in MembersGrid
+0062 19:45:15.061 Click Edit selected in Cooperative Ledger
+0063 19:45:15.792 Enter MemberNameInput = Meera P. Patel
+0064 19:45:15.856 Click Save member in Cooperative Ledger
+0065 19:45:16.668 B: search and selection after editing
+0066 19:45:17.396 Observed: Member edit preserves search and selected member
+0067 19:45:18.031 Navigate to Loans
+0068 19:45:18.097 Click Record disbursed loan in Cooperative Ledger
+0069 19:45:18.777 Enter Loan reference = SETTLE-1 in Record disbursed loan
+0070 19:45:18.964 Enter Original principal INR = 1000 in Record disbursed loan
+0071 19:45:19.069 Enter Approved annual rate % = 0 in Record disbursed loan
+0072 19:45:19.182 Enter Approval date = 1 January 2026 in Record disbursed loan
+0073 19:45:19.285 Enter Disbursement date = 1 January 2026 in Record disbursed loan
+0074 19:45:19.380 Enter First installment date = 1 February 2026 in Record disbursed loan
+0075 19:45:19.462 Enter Agreed installment INR = 100 in Record disbursed loan
+0076 19:45:19.541 Click Save loan in Record disbursed loan
+0077 19:45:20.510 Select SETTLE-1 in LoansGrid
+0078 19:45:20.563 Click Open loan ledger in Cooperative Ledger
+0079 19:45:21.270 Click Enable approved monthly policy in Loan ledger
+0080 19:45:22.205 Enter Loan balances as of = 1 January 2026 in Loan ledger
+0081 19:45:22.294 Click Refresh loan balances in Loan ledger
+0082 19:45:23.202 Click Record loan payment in Loan ledger
+0083 19:45:24.178 G: payment identity and date-order guidance
+0084 19:45:25.231 Observed: Payment dialog names the loan and member
+0085 19:45:26.178 Enter Receipt date = 1 February 2026 in Loan payment
+0086 19:45:26.249 Enter Payment INR = 1001 in Loan payment
+0087 19:45:26.317 Enter Receipt reference = settlement in Loan payment
+0088 19:45:26.391 Click Save loan payment in Loan payment
+0089 19:45:27.309 G: invalid total retains form
+0090 19:45:28.205 Enter Payment INR = 1000 in Loan payment
+0091 19:45:28.282 Click Save loan payment in Loan payment
+0092 19:45:29.344 G: settlement saved after viewed balance date
+0093 19:45:30.211 Observed: Saved settlement immediately shows zero principal
+0094 19:45:31.006 Enter Loan balances as of = 2 February 2026 in Loan ledger
+0095 19:45:31.078 Click Refresh loan balances in Loan ledger
+0096 19:45:31.946 H: settled loan
+0097 19:45:32.806 Click Close in Loan ledger
+0098 19:45:33.733 F: selected loan after returning
+0099 19:45:34.520 Navigate to Accounts
+0100 19:45:34.587 Enter StaffUsernameInput = operator
+0101 19:45:34.638 Enter StaffPasswordInput = [redacted]
+0102 19:45:34.691 Enter StaffConfirmInput = [redacted]
+0103 19:45:34.744 Click Create staff account in Cooperative Ledger
+0104 19:45:35.523 Click Sign out in Cooperative Ledger
+0105 19:45:36.195 A: sign-in and password recovery guidance
+0106 19:45:36.774 Enter UsernameInput = operator
+0107 19:45:36.812 Enter PasswordInput = [redacted]
+0108 19:45:36.853 Click Sign in in Cooperative Ledger
+0109 19:45:37.639 Navigate to Membership dues
+0110 19:45:37.731 Enter PeriodDate = 1 January 2024
+0111 19:45:37.797 C: staff missing historical policy
+0112 19:45:38.492 Navigate to Backup and export
+0113 19:45:38.544 I: staff restore restriction
+0114 19:45:39.137 Navigate to Accounts
+0115 19:45:39.181 Click Change my password in Cooperative Ledger
+0116 19:45:39.954 Click Change password in Change my password
+0117 19:45:40.699 Observed: Wrong current password keeps the change form open
+0118 19:45:41.272 A: correct the current password without re-entering the new password
+0119 19:45:41.891 Click Change password in Change my password
+0120 19:45:42.731 Keyboard sign-in: focus username, type operator, Tab to password, type redacted password, Enter
+0121 19:45:44.006 Observed: Keyboard sign-in completes with Enter
+0122 19:45:44.652 Navigate to Members
+0123 19:45:45.300 Keyboard Down selected a member = True
+0124 19:45:45.995 Observed: Keyboard Down selects the first search result without a pointer
+0125 19:45:46.889 Observed: Enter opens the selected member after keyboard search
+0126 19:45:48.131 Observed: Escape returns from member details
+0127 19:45:48.769 Navigate to Loans
+0128 19:45:48.862 Click Record disbursed loan in Cooperative Ledger
+0129 19:45:49.592 Enter Loan reference = keep-this-draft in Record disbursed loan
+0130 19:45:49.779 F: Escape on an edited form, then No to retain the draft
+0131 19:45:50.777 Click No in Unsaved changes
+0132 19:45:51.746 Observed: Declining discard keeps the loan form open
+0133 19:45:52.544 Click Cancel in Record disbursed loan
+0134 19:45:53.596 Click Yes in Unsaved changes
+0135 19:45:54.533 Navigate to Membership dues
+0136 19:45:54.638 Enter PeriodDate = 1 March 2026
+0137 19:45:54.708 Click Post charge in Cooperative Ledger
+0138 19:45:55.563 Select 0100 in DuesGrid
+0139 19:45:55.689 Click Record payment in Cooperative Ledger
+0140 19:45:56.462 Enter Payment in INR = 10 in Dues payment
+0141 19:45:56.576 Enter Receipt or reference = invalid-date-probe in Dues payment
+0142 19:45:57.568 Typed impossible date and left date field
+0143 19:45:58.331 Click Save payment in Dues payment
+0144 19:45:59.273 Invalid date result: form remains open = True; persisted probe receipts = 0
+0145 19:46:00.045 Observed: Impossible typed receipt date cannot save under the previous date
+0146 19:46:00.838 Observed: Invalid date gives an inline correction instruction
+0147 19:46:01.595 Enter Payment date = 2 March 2026 in Dues payment
+0148 19:46:01.657 Click Save payment in Dues payment
+0149 19:46:02.598 Observed: Correcting only the date saves the retained amount and reference on the chosen date
+0150 19:46:03.312 Navigate to Membership dues
+0151 19:46:03.372 Click Membership dates in Cooperative Ledger
+0152 19:46:04.139 Enter Membership start = 1 January 2023 in Membership dates
+0153 19:46:04.261 Click Save membership in Membership dates
+0154 19:46:05.154 Membership dates reject a start before joining without losing the form
+0155 19:46:06.078 Click Cancel in Membership dates
+0156 19:46:07.086 Click Yes in Unsaved changes
+0157 19:46:07.997 Navigate to Loans
+0158 19:46:08.113 Click Record disbursed loan in Cooperative Ledger
+0159 19:46:08.830 Enter Loan reference = SETTLE-1 in Record disbursed loan
+0160 19:46:08.970 Enter Original principal INR = 1000 in Record disbursed loan
+0161 19:46:09.055 Enter Approved annual rate % = 0 in Record disbursed loan
+0162 19:46:09.137 Enter Approval date = 1 January 2026 in Record disbursed loan
+0163 19:46:09.212 Enter Disbursement date = 1 January 2026 in Record disbursed loan
+0164 19:46:09.294 Enter First installment date = 1 February 2026 in Record disbursed loan
+0165 19:46:09.370 Enter Agreed installment INR = 100 in Record disbursed loan
+0166 19:46:09.447 Click Save loan in Record disbursed loan
+0167 19:46:10.391 Observed: Duplicate reference leaves approved terms in the form
+0168 19:46:11.182 Enter Loan reference = STAFF-2 in Record disbursed loan
+0169 19:46:12.175 Click Save loan in Record disbursed loan
+0170 19:46:13.131 Observed: Invalid optional installment date blocks saving approved terms
+0171 19:46:14.741 Click Save loan in Record disbursed loan
+0172 19:46:15.715 Click Open loan ledger in Cooperative Ledger
+0173 19:46:16.640 Observed: Staff sees why an eligible but unconfigured loan cannot accept payments
+0174 19:46:17.453 Click Close in Loan ledger
+0175 19:46:18.418 Click Sign out in Cooperative Ledger
+0176 19:46:19.268 Enter UsernameInput = admin
+0177 19:46:19.321 Enter PasswordInput = [redacted]
+0178 19:46:19.373 Click Sign in in Cooperative Ledger
+0179 19:46:20.166 Navigate to Membership dues
+0180 19:46:20.286 Click Add fee policy in Cooperative Ledger
+0181 19:46:21.130 Enter Monthly fee in INR = 999 in Fee policy
+0182 19:46:21.286 Click Cancel in Fee policy
+0183 19:46:22.296 Click Yes in Unsaved changes
+0184 19:46:23.148 Observed: Cancelling an edited fee policy leaves its history unchanged
+0185 19:46:23.934 Navigate to Loans
+0186 19:46:24.039 Select STAFF-2 in LoansGrid
+0187 19:46:24.113 Click Open loan ledger in Cooperative Ledger
+0188 19:46:24.888 Click Enable approved monthly policy in Loan ledger
+0189 19:46:25.821 Click Record loan payment in Loan ledger
+0190 19:46:26.686 Enter Receipt date = 10 February 2026 in Loan payment
+0191 19:46:26.818 Enter Payment INR = 100 in Loan payment
+0192 19:46:26.897 Enter Receipt reference = first-100 in Loan payment
+0193 19:46:26.980 Click Save loan payment in Loan payment
+0194 19:46:27.884 Click Post monthly interest in Loan ledger
+0195 19:46:28.854 Enter Close through month end = 28 February 2026 in Post loan interest
+0196 19:46:29.007 Click Post interest in Post loan interest
+0197 19:46:30.218 Click Post monthly interest in Loan ledger
+0198 19:46:31.219 Enter Close through month end = 28 February 2026 in Post loan interest
+0199 19:46:31.343 Click Post interest in Post loan interest
+0200 19:46:32.380 Month close row counts: first 8, repeated 8
+0201 19:46:33.225 Observed: Repeating explicit month close preserves posted history
+0202 19:46:34.051 Click Record loan payment in Loan ledger
+0203 19:46:34.939 Enter Receipt date = 20 February 2026 in Loan payment
+0204 19:46:35.078 Enter Payment INR = 50 in Loan payment
+0205 19:46:35.165 Enter Receipt reference = date-corrected in Loan payment
+0206 19:46:35.251 Click Save loan payment in Loan payment
+0207 19:46:36.243 Closed-month receipt rejected with amount and reference retained
+0208 19:46:37.179 Enter Receipt date = 2 March 2026 in Loan payment
+0209 19:46:37.263 Click Save loan payment in Loan payment
+0210 19:46:38.440 Observed: Correcting the closed-month date in place saves exactly one receipt
+0211 19:46:39.342 Click Close in Loan ledger
+0212 19:46:40.359 Navigate to Members
+0213 19:46:40.440 Click New member in Cooperative Ledger
+0214 19:46:41.182 Enter MemberIdInput = 0200
+0215 19:46:41.240 Enter MemberNameInput = Ravi Kumar
+0216 19:46:41.293 Click Save member in Cooperative Ledger
+0217 19:46:42.086 Enter SearchInput = Meera
+0218 19:46:42.137 Click Search in Cooperative Ledger
+0219 19:46:42.867 Select 0100 in MembersGrid
+0220 19:46:42.931 Click View details in Cooperative Ledger
+0221 19:46:43.607 Enter Member balances as of = 2 March 2026 in Member details
+0222 19:46:43.870 Click Refresh member details in Member details
+0223 19:46:45.135 Click Close in Member details
+Capture unavailable: The target element corresponds to UI that is no longer available (for example, the parent window has closed).
+0224 19:46:45.908 Navigate to Backup and export
+0225 19:46:45.983 Navigate to Members
+0226 19:46:46.114 Observed: Multi-member register retains search and selection after navigating elsewhere
+0227 19:46:46.770 Click View details in Cooperative Ledger
+0228 19:46:47.815 Observed: Reopened member details preserve the chosen balance date
+0229 19:46:49.040 Click Close in Member details
+0230 19:46:50.342 Navigate to Loans
+0231 19:46:50.427 Enter LoanSearch = STAFF-2
+0232 19:46:50.495 Click Search loans in Cooperative Ledger
+0233 19:46:51.219 Select STAFF-2 in LoansGrid
+0234 19:46:51.293 Click Open loan ledger in Cooperative Ledger
+0235 19:46:52.021 Enter Loan balances as of = 15 March 2026 in Loan ledger
+0236 19:46:52.188 Click Refresh loan balances in Loan ledger
+0237 19:46:53.192 Click Close in Loan ledger
+0238 19:46:54.166 Navigate to Members
+0239 19:46:54.239 Navigate to Loans
+0240 19:46:54.414 Observed: Loan search and selection survive leaving and returning

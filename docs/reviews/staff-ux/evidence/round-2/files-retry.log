@@ -1,0 +1,7 @@
+Evidence: C:\Users\divya\devel\project\cooperative-ledger\artifacts\windows-ui-20261204-193445
+System.TimeoutException: Timed out waiting for file name entry
+   at CooperativeLedger.WindowsUi.Program.Wait(Func`1 condition, String label) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 422
+   at CooperativeLedger.WindowsUi.Program.FileDialog(String title, String filename, String action) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 379
+   at CooperativeLedger.WindowsUi.Program.SaveDialog(String title, String filename) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 367
+   at CooperativeLedger.WindowsUi.Program.FileRecovery() in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\FileRecovery.cs:line 14
+   at CooperativeLedger.WindowsUi.Program.Main(String[] args) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 42

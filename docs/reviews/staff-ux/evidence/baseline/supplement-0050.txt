@@ -1,0 +1,151 @@
+WINDOW Cooperative Ledger
+ControlType.Window id= name=Dues payment offscreen=False
+ControlType.TitleBar id=TitleBar name=Dues payment offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=FormError name=The payment exceeds this charge's remaining balance. offscreen=False
+ControlType.Button id= name=Save payment offscreen=False
+ControlType.Text id= name=Save payment offscreen=False
+ControlType.Button id= name=Cancel offscreen=False
+ControlType.Text id= name=Cancel offscreen=False
+ControlType.Pane id= name= offscreen=False
+ControlType.Text id= name=0100 · Meera Patel
+01 Jan 2026 to 31 Jan 2026
+Outstanding at the displayed balance date: INR 60.00. offscreen=False
+ControlType.Text id= name=Payment in INR offscreen=False
+ControlType.Text id= name=Payment in INR offscreen=False
+ControlType.Edit id= name=Payment in INR offscreen=False
+ControlType.Text id= name=Payment date offscreen=False
+ControlType.Text id= name=Payment date offscreen=False
+ControlType.Custom id= name=Payment date offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Payment date offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Text id= name=Receipt or reference offscreen=False
+ControlType.Text id= name=Receipt or reference offscreen=False
+ControlType.Edit id= name=Receipt or reference offscreen=False
+ControlType.TitleBar id=TitleBar name=Cooperative Ledger offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Minimize name=Minimize offscreen=False
+ControlType.Button id=Maximize name=Maximize offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=IdentityText name=admin · Administrator offscreen=False
+ControlType.Button id=SignOutButton name=Sign out offscreen=False
+ControlType.Text id= name=Sign out offscreen=False
+ControlType.Text id= name=COOPERATIVE LEDGER offscreen=False
+ControlType.Text id=SocietyHeading name=Workflow Demo Society offscreen=False
+ControlType.Tab id=Workspace name= offscreen=False
+ControlType.TabItem id= name=Members offscreen=False
+ControlType.Text id= name=Members offscreen=False
+ControlType.TabItem id= name=Backup and export offscreen=False
+ControlType.Text id= name=Backup and export offscreen=False
+ControlType.TabItem id= name=Accounts offscreen=False
+ControlType.Text id= name=Accounts offscreen=False
+ControlType.TabItem id= name=Membership dues offscreen=False
+ControlType.Text id= name=Membership dues offscreen=False
+ControlType.Custom id= name= offscreen=False
+ControlType.Text id= name=Member offscreen=False
+ControlType.Text id= name=Member offscreen=False
+ControlType.ComboBox id=MemberChoice name=Dues member offscreen=False
+ControlType.Text id= name=Date in billing period offscreen=False
+ControlType.Text id= name=Date in billing period offscreen=False
+ControlType.Custom id=PeriodDate name=Date in billing period offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Date in billing period offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Button id= name=Membership dates offscreen=False
+ControlType.Text id= name=Membership dates offscreen=False
+ControlType.Text id=TermsText name=01 Jan 2024 to no end date. Monthly, Calendar. Due on the configured calendar day. offscreen=False
+ControlType.Button id=CalculateButton name=Calculate charge offscreen=False
+ControlType.Text id= name=Calculate charge offscreen=False
+ControlType.Button id=PostButton name=Post charge offscreen=False
+ControlType.Text id= name=Post charge offscreen=False
+ControlType.Button id= name=Year and past dues offscreen=False
+ControlType.Text id= name=Year and past dues offscreen=False
+ControlType.Button id=FeeButton name=Add fee policy offscreen=False
+ControlType.Text id= name=Add fee policy offscreen=False
+ControlType.DataGrid id=DuesGrid name=Dues balances offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= offscreen=False
+ControlType.HeaderItem id= name=Member ID offscreen=False
+ControlType.Text id= name=Member ID offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Period offscreen=False
+ControlType.Text id= name=Period offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Due offscreen=False
+ControlType.Text id= name=Due offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Assessed offscreen=False
+ControlType.Text id= name=Assessed offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Paid offscreen=False
+ControlType.Text id= name=Paid offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Outstanding offscreen=False
+ControlType.Text id= name=Outstanding offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.HeaderItem id= name=Overdue offscreen=False
+ControlType.Text id= name=Overdue offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= offscreen=False
+ControlType.DataItem id= name=DuesBalance { Assessment = DuesAssessment { Id = 3ff0090c-a06b-4e2b-816e-17b3f8f00560, MemberId = 8c97e503-c32f-4455-9413-c752853efd11, PolicyId = 143a4b6a-5747-4981-bf5a-b5118f09a40b, PeriodStart = 01-01-2026, PeriodEnd = 31-01-2026, DueDate = 01-01-2026, AmountPaise = 10000, Calculation = {"Version":"calendar-days-v1","ActiveDays":31,"PeriodDays":31,"JoiningMode":0,"Rounding":"nearest paisa, halves up","Membership":{"StartDate":"2024-01-01","EndDate":null,"Frequency":0,"Basis":0}}, PostedAt = 04-12-2026 01:35:32 PM +00:00, Amount = 100 }, MemberId = 0100, FullName = Meera Patel, PaidPaise = 4000, OutstandingPaise = 6000, OverduePaise = 6000, Assessed = 100, Paid = 40, Outstanding = 60, Overdue = 60, Period = 01 Jan 2026 to 31 Jan 2026, DueDate = 01-01-2026 } offscreen=False
+ControlType.Custom id= name=0100 offscreen=False
+ControlType.Text id= name=0100 offscreen=False
+ControlType.Custom id= name=01 Jan 2026 to 31 Jan 2026 offscreen=False
+ControlType.Text id= name=01 Jan 2026 to 31 Jan 2026 offscreen=False
+ControlType.Custom id= name=01 Jan 2026 offscreen=False
+ControlType.Text id= name=01 Jan 2026 offscreen=False
+ControlType.Custom id= name=100.00 offscreen=False
+ControlType.Text id= name=100.00 offscreen=False
+ControlType.Custom id= name=40.00 offscreen=False
+ControlType.Text id= name=40.00 offscreen=False
+ControlType.Custom id= name=60.00 offscreen=False
+ControlType.Text id= name=60.00 offscreen=False
+ControlType.Custom id= name=60.00 offscreen=False
+ControlType.Text id= name=60.00 offscreen=False
+ControlType.Button id= name=Record payment offscreen=False
+ControlType.Text id= name=Record payment offscreen=False
+ControlType.Button id= name=Refresh balances offscreen=False
+ControlType.Text id= name=Refresh balances offscreen=False
+ControlType.Custom id=BalanceDate name=Balances as of offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Balances as of offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Text id= name=INR balances as of offscreen=False
+ControlType.Text id=DuesStatus name=Balances refreshed. offscreen=False
+ControlType.TabItem id= name=Loans offscreen=False
+ControlType.Text id= name=Loans offscreen=False
+ControlType.Text id=StatusText name=Member saved. offscreen=False
+WINDOW Dues payment
+ControlType.TitleBar id=TitleBar name=Dues payment offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar offscreen=False
+ControlType.MenuItem id=Item 1 name=System offscreen=False
+ControlType.Button id=Close name=Close offscreen=False
+ControlType.Text id=FormError name=The payment exceeds this charge's remaining balance. offscreen=False
+ControlType.Button id= name=Save payment offscreen=False
+ControlType.Text id= name=Save payment offscreen=False
+ControlType.Button id= name=Cancel offscreen=False
+ControlType.Text id= name=Cancel offscreen=False
+ControlType.Pane id= name= offscreen=False
+ControlType.Text id= name=0100 · Meera Patel
+01 Jan 2026 to 31 Jan 2026
+Outstanding at the displayed balance date: INR 60.00. offscreen=False
+ControlType.Text id= name=Payment in INR offscreen=False
+ControlType.Text id= name=Payment in INR offscreen=False
+ControlType.Edit id= name=Payment in INR offscreen=False
+ControlType.Text id= name=Payment date offscreen=False
+ControlType.Text id= name=Payment date offscreen=False
+ControlType.Custom id= name=Payment date offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar offscreen=False
+ControlType.Edit id=PART_TextBox name=Payment date offscreen=False
+ControlType.Text id= name=<Enter text here> offscreen=False
+ControlType.Text id= name=Receipt or reference offscreen=False
+ControlType.Text id= name=Receipt or reference offscreen=False
+ControlType.Edit id= name=Receipt or reference offscreen=False

@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0001-0006 and C0187-0192: society setup leads to Members and directs daily staff setup under Accounts.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0187-0192, C0209-0229: create staff, select staff, reset password, sign in, then change own password follows the account tasks.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 8,
+    "evidence": "C0210-0214: reset uses a selected row and shared creation/reset fields.",
+    "obstacle": "The reset action does not name the selected username in its button or confirmation.",
+    "improvement": "Show Reset password for operator beside the password fields."
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 6,
+    "evidence": "S0101 and C0219: sign-in says only to use a local account; incorrect credentials produce a generic error.",
+    "obstacle": "A locked-out operator cannot see who can reset a password.",
+    "improvement": "Explain administrator staff-password recovery before sign-in and the absence of email recovery."
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: A manages local credentials and does not display financial balances.",
+    "obstacle": "N/A: no financial amounts in this workflow.",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "C0192: New staff username remains alongside shared password inputs for both create and reset.",
+    "obstacle": "The username label implies creation even when resetting a selected account.",
+    "improvement": "Separate reset mode and show its selected account."
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0210-0214: selecting staff and entering two password fields completes reset without leaving Accounts.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0215-0222: the old password fails and the new password signs in; C0226 hides staff administration.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0192, C0214, C0229: account creation/reset report completion and own-password change signs out.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": 7,
+    "evidence": "S0101 has no password-recovery direction; C0262-0265 verifies restored credentials.",
+    "obstacle": "Staff with forgotten credentials must discover recovery elsewhere.",
+    "improvement": "Put administrator reset guidance on sign-in and retain restored-account guidance after restore."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0192 and C0219: Staff, Administrator, username and password terms are consistent.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": 6,
+    "evidence": "S0101 and C0219 show the entry and failure screens without recovery advice.",
+    "obstacle": "The exceptional path stops at incorrect username or password.",
+    "improvement": "Explain the next action for staff and administrators on the sign-in screen."
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0018-0024 and C0171-0185: Search, Edit selected, View details, double-click and Enter provide visible and shortcut paths.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0007-0024: create, reject duplicate, cancel, search and edit are direct member-register operations.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 6,
+    "evidence": "S0058-0064: search Meera, select, edit and save; S0064 screenshot shows the search empty and no retained row highlight.",
+    "obstacle": "Saving loses the lookup context needed to continue that member's work.",
+    "improvement": "Preserve the search and select the saved member when it remains in the results."
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "S0018: no-history details show member identity, membership dates, zero posted balances and 36 fee-needed periods.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "S0018 explicitly excludes unposted estimates; C0174-0177 separates posted dues and calculated versus register-only loans.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0007-0015: Member ID 0012 survives save and duplicate entry is rejected; labels explain leading zeros.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": 7,
+    "evidence": "S0058-0064 clears search after editing; C0183-0185 demonstrates Enter opening details.",
+    "obstacle": "Repeated work needs another search and selection after each edit. Full keyboard-only operation remains untested.",
+    "improvement": "Retain the saved row and search so Enter can continue into details."
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0012-0015 rejects a duplicate ID; C0016-0017 asks before discarding unsaved member changes.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "S0064 reports Member saved but resets the editor to New member and loses selection.",
+    "obstacle": "The operator sees success but must locate the saved record again.",
+    "improvement": "Keep the saved member selected and identify it in completion text."
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0016-0017 confirms discarding the duplicate draft; C0186 closes details back to the register.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0010, C0021, C0023 and S0018 use Member ID, Full name, Joining date and Membership dates with distinct meanings.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "S0018 explains 36 unposted periods needing fees and no loans, but only generic select-period guidance.",
+    "obstacle": "A member with no posted history has no explicit first billing step.",
+    "improvement": "Explain to open a period and have an administrator configure its fee policy."
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0025-0028: missing fee notice points directly to Add fee policy before calculation.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0028-0037 and C0066-0087: dated fee setup, membership changes and charge calculation follow the billing work.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0070 shows 0012 and Asha S. Shah inside Membership dates; C0071 refreshes the selected member terms.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 8,
+    "evidence": "C0033 explains policy applicability and prorating; C0070 shows Calendar or Anniversary without explaining the period anchor in that form.",
+    "obstacle": "The operator must already know how the billing basis changes period boundaries.",
+    "improvement": "Add a short example tied to the entered membership start date."
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0037 shows 16 of 31 active days and INR 160; C0087 confirms historical assessments survive changed fees and terms.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "C0033 uses FullPeriod as a visible choice; C0070 exposes inclusive dates and optional end.",
+    "obstacle": "FullPeriod is a code-like term in an otherwise plain entry form.",
+    "improvement": "Display Full fee for an active part of the period while preserving the existing rule."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0028-0034 enters one policy with both monthly and yearly fees, then immediately calculates a period.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0026-0027 blocks calculation without a policy; S0107 gives the precise historical effective-date requirement to staff.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0034, C0071, C0086-0087 show saved policy/terms and resulting charges without altering history.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": 8,
+    "evidence": "C0033 says posted charges stay unchanged but does not say the saved policy itself cannot be edited.",
+    "obstacle": "An administrator may expect to correct the policy after Save.",
+    "improvement": "State before saving that policies are preserved and later rates require a new effective date."
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "C0033 displays FullPeriod while surrounding copy says full fee; C0070 uses familiar frequency labels.",
+    "obstacle": "The partial-period option looks like an implementation identifier.",
+    "improvement": "Use Full fee and Prorated with the existing calculation explanation."
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 7,
+    "evidence": "S0008 shows an empty member choice with Select a member and billing period; S0107 gives clear missing-policy guidance.",
+    "obstacle": "On a blank ledger there is no member to select and no direction to create one.",
+    "improvement": "Tell staff to create a member under Members before billing."
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0055 and C0174-0177 expose history through Year and past dues and member details.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0055-0064: choose date and year, inspect balances, then open the posted period directly for payment.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0091 identifies earlier unpaid years; C0178-0182 opens the chosen loan or dues for the same member.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0058-0059, C0091 and S0055 show posted totals, unposted estimates, missing fees and earlier arrears separately.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0091 keeps INR 410 earlier arrears visible; C0177 distinguishes principal, posted interest, overdue and uncalculated loans.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0056-0061 and C0089-0091 provide an as-of date, period-start year and Pending only control with INR columns.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 8,
+    "evidence": "S0055 starts a long All years view at 2024 fee-needed periods while the newly settled 2026 charge is below the visible rows.",
+    "obstacle": "The operator must scroll or change year to verify recent work.",
+    "improvement": "Preserve and reveal the period opened from dues, while retaining All years and earlier-arrears totals."
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0058-0059 and S0055 label unposted estimates and Fee needed rather than counting them as debt or zero assessments.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0057-0059 and C0091 update totals and older-year notice after the date/year choices.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0062-0065 and C0178-0182 allow opening ledgers and cancelling back without posting merely by viewing.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "S0018 uses Unpaid INR in member details while S0055 uses Outstanding in history; C0177 labels loan overdue without installments in its summary.",
+    "obstacle": "Different labels make cross-checking two views slower.",
+    "improvement": "Use Outstanding for dues and Overdue installments for loan summaries consistently."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "S0018 and S0055 identify Fee needed without an explicit next step in those history windows.",
+    "obstacle": "The operator sees missing historical setup but must infer how to fix it.",
+    "improvement": "Explain that opening a fee-needed period leads to dated fee setup by an administrator."
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0036-0047: Calculate charge, Post charge and Record payment are distinct visible actions.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0035-0048 previews, posts and receives a partial payment; S0046-0053 corrects overpayment in the same form.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 6,
+    "evidence": "S0029-0041 keeps 31 January selected after saving a 1 February receipt, leaving the old outstanding amount visible.",
+    "obstacle": "The visible balance no longer answers whether the just-entered receipt reduced the debt.",
+    "improvement": "After saving, show the receipt-date balance or explicitly explain the historical view and offer its current balance."
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 7,
+    "evidence": "C0037 explains preview-only; S0041 says Payment recorded while still showing paid 0 and outstanding 100.",
+    "obstacle": "Completion omits the received amount/date and why the displayed debt is unchanged.",
+    "improvement": "Show the saved amount/date, remaining balance and the effect of the balance-date filter."
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 5,
+    "evidence": "S0037-0041 saves INR 40 dated 1 February but shows INR 100 outstanding at 31 January without explaining the exclusion.",
+    "obstacle": "Staff can read the old balance as the remaining amount to collect.",
+    "improvement": "Show the new INR 60 balance with its date, or visibly distinguish it from the retained historical balance."
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "S0046-0053 rejects 60.01, retains date/reference, and accepts 60 after changing only the amount.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 7,
+    "evidence": "S0041-0044 requires entering a later balance date, refreshing and selecting the charge again after payment.",
+    "obstacle": "Routine receipts need avoidable steps to check the remaining balance.",
+    "improvement": "Refresh to a date including the saved receipt and retain the charge selection."
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 7,
+    "evidence": "C0039-0040 prevents duplicate charges and S0049-0053 rejects overpayment, but S0041 presents an unexplained old outstanding balance.",
+    "obstacle": "A misleading remaining amount can prompt duplicate receipt attempts or wrong collection advice.",
+    "improvement": "Make the saved receipt's new balance explicit without changing assessment or allocation rules."
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 5,
+    "evidence": "S0041 shows Payment recorded next to paid 0/outstanding 100; S0053 settles correctly after a later refresh.",
+    "obstacle": "Success does not visibly reconcile with the balance after a historical-date receipt.",
+    "improvement": "Report the receipt and current remaining amount together, with the applicable date."
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 8,
+    "evidence": "C0037 explains posting versus preview; C0054 cancels an invalid receipt. The payment form does not explain lack of reversal.",
+    "obstacle": "An operator may assume a saved payment can be edited later.",
+    "improvement": "Add a concise review-before-saving note that corrections are unavailable."
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "S0041 retains a global Member saved message below Payment recorded.",
+    "obstacle": "Two unrelated completion messages remain on one screen.",
+    "improvement": "Clear the old member message when entering dues or use one relevant completion region."
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 7,
+    "evidence": "S0050 gives a valid overpayment error but S0041 has no explanation for a receipt beyond the viewed balance date.",
+    "obstacle": "The exceptional balance-date case looks like a failed update.",
+    "improvement": "Explain that the receipt lies after the displayed date and provide a direct way to include it."
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0093-0094, C0111-0115 and C0135-0137 provide record, search, details and ledger actions.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 8,
+    "evidence": "C0126-0138 saves a monthly loan, selects it, opens its ledger and separately enables the policy.",
+    "obstacle": "The saved loan requires another selection before its next necessary action.",
+    "improvement": "Keep the new loan selected and offer Open loan ledger in the success message."
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 8,
+    "evidence": "C0104 screenshot shows the lower half of the long loan form at Save, with member identity above the scroll position.",
+    "obstacle": "The final action is separated from the member and principal being committed.",
+    "improvement": "Keep member ID, name and loan reference visible above the scrolling fields."
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 7,
+    "evidence": "C0104 says leave both installment fields empty for register-only, yet the same yearly record saves its approved installment fields.",
+    "obstacle": "The instruction can make staff omit real agreed terms on a yearly loan.",
+    "improvement": "Say the terms are optional for record keeping and list monthly-policy eligibility separately."
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0105-0107 and C0115 retain original principal and full rate precision, with calculations marked pending.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "C0104 requires scrolling through terms while Save remains at the bottom; duplicate reference error C0122 stays in the form.",
+    "obstacle": "The final review cannot see member, principal and installment terms together.",
+    "improvement": "Add a persistent identity summary and compact review of the immutable terms."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 8,
+    "evidence": "C0126-0138 requires manual reselection of the just-saved loan before opening it.",
+    "obstacle": "Extra selection slows repeated disbursement entry and verification.",
+    "improvement": "Select the saved loan and preserve its search context."
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 8,
+    "evidence": "C0122 rejects duplicate reference; C0104 Save view omits the member identity above the scroll position.",
+    "obstacle": "Duplicate protection is good, but final identity verification needs scrolling.",
+    "improvement": "Keep loan/member identity visible at Save."
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "C0134-0138 reports loan recorded and explains administrator policy enabling, but does not open or select it for the next task.",
+    "obstacle": "Completion leaves the next action partly manual.",
+    "improvement": "Select the recorded loan and retain a direct ledger action."
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 8,
+    "evidence": "C0123-0124 confirms cancellation leaves the register unchanged; immutable terms are an important constraint in the approved spec.",
+    "obstacle": "The lower Save view does not reiterate that saved terms cannot be edited.",
+    "improvement": "Show a review-before-save note and a concise terms summary beside Save."
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 7,
+    "evidence": "C0104 says otherwise leave both empty for register-only while the yearly loan legitimately contains agreed terms.",
+    "obstacle": "The language conflates calculation eligibility with recording terms.",
+    "improvement": "Separate optional approved installment terms from eligibility guidance."
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 7,
+    "evidence": "S0010 shows 0 loans with an empty member choice and no direction to Members; C0137 explains policy eligibility.",
+    "obstacle": "The empty register does not explain that a member must be created first.",
+    "improvement": "Point to New member under Members when none exist. Staff policy restriction was not exercised in the supplied journeys."
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0139 and S0080 open Record loan payment directly from the identified ledger.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0139-0157 records the approved late, partial and arrears-plus-extra receipts with three fields each.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 4,
+    "evidence": "C0143 and S0081 screenshots show only allocation explanation and receipt fields, with no loan reference or member identity.",
+    "obstacle": "At the irreversible Save action the operator cannot verify which of a member's loans receives the money.",
+    "improvement": "Show loan reference, Member ID and member name in the payment dialog."
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 6,
+    "evidence": "S0081 omits loan identity and closed-through/latest-receipt dates; C0168 explains date ordering only after rejection.",
+    "obstacle": "The operator must remember context and date restrictions from the ledger behind the dialog.",
+    "improvement": "Repeat identity and the earliest acceptable receipt-date guidance inside the form."
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 5,
+    "evidence": "S0089 shows INR 1,000 principal after the INR 1,000 settlement succeeds because the view remains 1 January.",
+    "obstacle": "The success allocation and displayed principal tell different practical stories without explaining the date.",
+    "improvement": "Show the receipt-date principal and posted interest or label the retained historical balance explicitly."
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "S0083-0088 keeps the form open after 1,001 is rejected and accepts 1,000; S0081 defaults date to today.",
+    "obstacle": "Date-order limits are absent from the form even though they can make a default or historical date unusable.",
+    "improvement": "Display latest receipt and closed month next to Receipt date."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 7,
+    "evidence": "S0089-0092 requires changing the as-of date and refreshing after settlement to see zero debt.",
+    "obstacle": "The operator has to repair the view after every receipt beyond its historical date.",
+    "improvement": "Move the visible balance to include the receipt or provide a one-click include-receipt action."
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 4,
+    "evidence": "C0143/S0081 omit identity; C0168 rejects a closed-month receipt; S0089 leaves stale principal visible.",
+    "obstacle": "Missing identity permits saving to the wrong selected loan, and stale debt can provoke repeat entry.",
+    "improvement": "Repeat identity inside Save and explicitly reconcile success with the balance date."
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 5,
+    "evidence": "C0160 contains actual allocation feedback; S0089 reports principal payment 1,000 while principal remains 1,000 above.",
+    "obstacle": "Completion confirms allocation but fails to make the resulting debt clear.",
+    "improvement": "Show the resulting principal and interest with the receipt date after save."
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 7,
+    "evidence": "C0168 preserves an invalid receipt and explains unsupported backdated corrections; S0086-0088 corrects the amount in place.",
+    "obstacle": "The form warns about irreversible ordering only after a rejected entry.",
+    "improvement": "Explain the date-order restriction and unavailable correction before Save."
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "S0081 uses Payment INR while dues uses Payment in INR; S0089 and S0092 show numeric dates differently from the dues date field.",
+    "obstacle": "Inconsistent amount/date presentation slows checking across receipt types.",
+    "improvement": "Use one INR label and one explicit date format across receipts and ledgers."
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 7,
+    "evidence": "S0086 gives an unposted-interest settlement warning for a zero-rate loan; S0092 shows zero totals but still a prominent payment action.",
+    "obstacle": "The generic exception wording and lack of settled status obscure the completed loan.",
+    "improvement": "Give the actual payable maximum in the error and mark the zero-debt loan settled."
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0158-0160 exposes Post monthly interest as a distinct action beside payment entry.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0154-0163 records March receipts before explicitly closing March and then inspecting April balances.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 5,
+    "evidence": "C0160 screenshot shows a month-end field and Post interest but no loan reference or member identity.",
+    "obstacle": "The irreversible close cannot be checked against a member or loan inside the active dialog.",
+    "improvement": "Repeat member and loan identity plus the last closed month in the dialog."
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 7,
+    "evidence": "C0160 warns to enter receipts first and closes earlier months, but omits latest close and the absence of correction.",
+    "obstacle": "The operator must remember exactly what months will close and whether it can be undone.",
+    "improvement": "Show the range being closed and state that receipts in those months cannot be added afterwards."
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "C0163 shows principal 81,914.86, posted interest 899.78 and overdue installments 5,000 separately, excluding unposted accrual.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "C0160 asks for Close through month end as a full date field.",
+    "obstacle": "A month action requires an exact day without showing the existing close beside it.",
+    "improvement": "Show the chosen month and its last day together, alongside the latest close."
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "C0143-0149 posts earlier completed months during receipts; C0158-0163 closes March with one explicit month choice.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 6,
+    "evidence": "C0160 warns receipts first but omits identity and exact affected range; C0168 demonstrates the consequences of closing March.",
+    "obstacle": "The operator can close the wrong selected loan or overlook which earlier months become locked.",
+    "improvement": "Keep loan identity visible and state the first and last months affected before posting."
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "C0161-0163 needs a separate April balance-date refresh to see the new posted amounts after closing March.",
+    "obstacle": "A successful close can leave a historical view excluding its new figures.",
+    "improvement": "Report the posted interest and installment and provide a balance date that includes the close."
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 6,
+    "evidence": "C0160 says posting closes months; C0168 later says correction is unavailable.",
+    "obstacle": "The most consequential limitation appears after closing when a receipt is rejected.",
+    "improvement": "State before Post interest that closed-month receipts and corrections are unavailable."
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0160 and C0163 consistently distinguish monthly interest, installments and closed-through date.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 7,
+    "evidence": "S0092 shows settled zero-rate balances with Post monthly interest still offered and no settled guidance.",
+    "obstacle": "The operator cannot tell whether any further close is needed on a zero-debt loan.",
+    "improvement": "Explain the settled status and whether a further close would change anything. Actually closing a settled loan was not tested."
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "C0193-0199 exposes Back up now and Export all to Excel under Backup and export.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "C0194-0199 uses native destination dialogs; C0248-0256 selects a backup, confirms replacement and reports restoration.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "C0196 and C0202 preserve last-backup date/path; C0249 confirmation names the chosen restore file.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "C0249 explains replacement, safety copy and restored credentials; C0199 distinguishes Excel from a complete backup.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: I manages backup files and readable exports, with no assessed/paid or loan balance screen to judge.",
+    "obstacle": "N/A: export workbook financial readability was not inspected in this UX review.",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "C0195, C0198 and C0207 use native Save/Cancel dialogs; C0202 instructs a new filename.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": 8,
+    "evidence": "C0200-0202 closes the save dialog on an existing filename and requires reopening Back up now.",
+    "obstacle": "Correcting a filename takes another dialog launch.",
+    "improvement": "Keep the dialog open or reopen it with the entered folder/name available for correction."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "C0202/C0205 protect existing files, C0250 rejects a corrupt backup and C0253 cancels replacement without changes.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "C0196/C0199 confirm created files; C0256-0265 reports restore and successfully signs in with restored credentials.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "C0249 warns about replacement; C0253 cancels; C0261 retains the previous database; C0279 retains the damaged file.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "C0249 and C0250 consistently distinguish complete backup, Excel export, current ledger and restored accounts.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": 7,
+    "evidence": "C0250 reports damaged or unsupported database without an explicit next step; S0109 hides restore with no role explanation.",
+    "obstacle": "A failed restore or staff recovery attempt does not say how to proceed.",
+    "improvement": "Tell administrators to choose another valid backup and staff to ask an administrator to restore."
+  }
+]

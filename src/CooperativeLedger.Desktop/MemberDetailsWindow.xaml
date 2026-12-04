@@ -26,7 +26,7 @@
        <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=dd MMM yyyy}" Width="115"/>
        <DataGridTextColumn Header="Charge INR" Binding="{Binding Charge, StringFormat=N2}" Width="*"/>
        <DataGridTextColumn Header="Paid INR" Binding="{Binding Paid, StringFormat=N2}" Width="*"/>
-       <DataGridTextColumn Header="Unpaid INR" Binding="{Binding Outstanding, StringFormat=N2}" Width="*"/>
+       <DataGridTextColumn Header="Outstanding INR" Binding="{Binding Outstanding, StringFormat=N2}" Width="*"/>
        <DataGridTextColumn Header="Overdue INR" Binding="{Binding Overdue, StringFormat=N2}" Width="*"/>
       </DataGrid.Columns>
      </DataGrid>

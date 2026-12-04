@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0001.png and actions 0002-0006: setup presents labelled society and administrator fields; Accounts is visible after setup.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0001-0006,0190-0195; artifacts/windows-ui-20261204-192521/0115-0121: setup, staff creation and own-password correction stay within their tasks.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0105.png names the society before sign-in; 0111.png identifies operator and Staff role after sign-in.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0001.png states the password length and staff-account next step; 0105.png explains recovery before entry.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. A creates and authenticates accounts. No assessed, paid or loan balances are part of this workflow.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0117.png and actions 0116-0121: incorrect current password retains both new-password fields and focuses the current password; corrected sign-in succeeds.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt 0120-0121: injected Tab and Enter complete sign-in. This supports that observed shortcut, not a complete physical-keyboard or screen-reader assessment.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0117.png: incorrect current password cannot change credentials; current/new/confirmation fields are distinct.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0195.png shows the operator row and Staff account created; artifacts/windows-ui-20261204-192521/0121.txt confirms signed-in identity after the corrected password.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": null,
+    "evidence": "Not tested. artifacts/windows-ui-20261204-192640/actions.txt ends during backup filename recovery before administrator staff-password reset and restored-credential journeys. artifacts/windows-ui-20261204-192521/0105.png provides recovery guidance, but no completed reset/restore sequence establishes actual recovery.",
+    "obstacle": "Administrator reset and restored-credential recovery remain unobserved.",
+    "improvement": "Run staff reset and sign-in with the reset password, then restore a backup and sign in with its credentials."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0001.png,0105.png,0117.png use administrator, staff, sign in and current/new password consistently.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0001.png and 0105.png explain first setup and forgotten-password limits before the operator needs them.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0066.png presents Members, New member, Edit selected and View details, with Enter/double-click guidance.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0007-0024: create, search and edit complete in the register; artifacts/windows-ui-20261204-192521/0058-0066 retains the search after saving.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0066.png and 0066.txt retain Meera search and selected ID 0100 after edit; artifacts/windows-ui-20261204-192640/0174-0188 returns to the same member.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0066.png keeps ID, full name and joined date together and explains leading zeros next to the ID field.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. B is member identity entry and lookup. Financial balance interpretation in the member overview is scored under D.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640/0015.png: duplicate ID retains all fields but puts its error in the far bottom status bar, away from the ID input.",
+    "obstacle": "The duplicate-ID message is separated from the field by the register height and does not mark the field.",
+    "improvement": "Place the duplicate error beside Member ID and move focus to that field, retaining the name and joining date."
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt 0122-0126 and 0123.txt: injected search, Down, Enter and Escape select and open a member and return without pointer selection.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0011.png,0015.png and actions 0012-0015: leading-zero ID survives and duplicate creation is rejected.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0066.png: saved name appears in the selected row and Member saved is visible.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0016-0017 prompts before abandoning duplicate draft; artifacts/windows-ui-20261204-192521/0126 returns with Escape from read-only details.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0066.png and artifacts/windows-ui-20261204-192640/0015.png use Member ID, Full name and Joining date consistently, with explicit leading-zero guidance.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0018.png shows no posted dues or loans separately from 36 unposted periods needing fees, and offers Open membership dues.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0026-0028 and artifacts/windows-ui-20261204-192521/0111.png: missing fees name Add fee policy and the required administrator role before calculation.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0028-0037,0067-0088: dated policy, membership basis and frequency changes lead back to charge calculation while posted amounts remain visible.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0071.png identifies 0012 and Asha S. Shah above membership fields; artifacts/windows-ui-20261204-192521/0111.png retains the selected member and period.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0071.png explains inclusive dates, optional end date and unchanged posted charges; artifacts/windows-ui-20261204-192521/0111.png gives the required policy date.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0037.png states INR 160, 16 active days out of 31, full period and due date; actions 0086-0088 retain historical assessments.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521/0154.png and .txt: membership start before joining is rejected, but the message omits the joining date and focus stays on Save membership.",
+    "obstacle": "Correcting the date requires recalling the member's joining date and moving back from Save.",
+    "improvement": "Show the earliest permitted date in the error and focus Membership start while retaining the other fields."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0076-0088: one dated policy covers subsequent calculations; membership settings persist for yearly anniversary posting.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0111.png disables unsupported calculations and posting; 0154.png blocks membership start before joining without losing inputs.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0034.png reports Fee policy saved and offers the next billing-period steps; 0072 and 0087 record completed membership and yearly-charge transitions.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt 0155-0156 confirms before discarding membership edits; artifacts/windows-ui-20261204-192640/0071.png explains posted charges remain unchanged. Expanded supplement artifacts/windows-ui-20261204-193101/actions.txt 0180-0184 confirms cancelling an edited fee policy leaves history unchanged.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0071.png separates frequency from billing basis and uses inclusive-date wording; 0037.png uses INR and named months for posted terms.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0008.png gives the create-member next step; 0111.png explains missing historical fees and how an administrator can resolve them.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0056.png has Year and past dues with Open selected period; artifacts/windows-ui-20261204-192640/0180.png has separate loan and dues tabs plus direct opening actions.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0056-0065 and 0176-0185: history leads directly into the selected payment period or loan ledger.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0092.png keeps member identity, year filter and as-of date together and explicitly reports arrears before 2025.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0056.png separates posted totals, estimates and missing fees; artifacts/windows-ui-20261204-192640/0180.png separates two loans and their calculation status.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0092.png,0180.png: assessed, paid, outstanding and overdue are distinct; register-only loan balances stay blank with explanatory text.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0056.png and artifacts/windows-ui-20261204-192640/0092.png provide labelled year, pending and as-of controls; action 0057 changes the date and the displayed periods update.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0061-0065,0181-0185: filtering and direct opening avoid re-entering the selected member and period.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0056.png labels unknown fees and estimates; artifacts/windows-ui-20261204-192640/0092.png warns of earlier arrears outside the filter, avoiding a false zero-debt reading.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0092.png gives filtered totals and the earlier-period count; 0180.png shows explicit interest-through and Not calculated states.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0092.png states reading history changes no records and offers Close; actions 0093 and 0183 return from read-only views.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640/0180.png exposes Calculation rules: monthly-principal-v1 and says 1 loans not calculated.",
+    "obstacle": "An internal policy identifier and incorrect singular wording interrupt an otherwise plain member overview.",
+    "improvement": "Use Approved monthly policy for the identifier and singular loan wording when the count is one."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0018.png and 0056.png explain empty posted history, fee-needed periods and the required policy next step.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0037.png separates Calculate charge, Post charge and Record payment with explicit preview guidance.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0035-0048: preview, post, select and receipt follow the billing sequence; artifacts/windows-ui-20261204-192521/0036-0054 completes partial then full payment.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0034-0035 retain selected charge after tab navigation; 0051.png identifies member, exact period and remaining amount inside payment.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0051.png shows remaining INR 60 and irreversible-save guidance before entry; artifacts/windows-ui-20261204-192640/0037.png distinguishes the preview from a posted charge.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0042.png separates assessed 100, paid 40, remaining 60 and dated balance; 0054 records settlement after corrected receipt.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521/0051.png and .txt preserve 60.01, date and reference after rejection, but keyboard focus stays on Save payment.",
+    "obstacle": "An amount error leaves focus at Save rather than the invalid amount, unlike the date-error behavior.",
+    "improvement": "Focus and select Payment in INR after overpayment rejection; keep the date and reference unchanged."
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt 0050-0054 changes only the amount to complete the receipt; 0143-0149 changes only an invalid date without retyping the rest.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0038-0040 rejects duplicate charge creation; artifacts/windows-ui-20261204-192521/0144.png blocks an impossible typed date instead of saving the previous date.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0042.png shows saved amount, date, member, period and remaining debt; the balance date moves forward after a later receipt.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0051.png states corrections/reversals are unavailable before saving; artifacts/windows-ui-20261204-192640/actions.txt 0054-0055 confirms discarding the failed draft.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0051.png and 0144.png use Dues payment, Payment date and Receipt or reference consistently; errors name the problem directly.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0144.png gives a real-date example and preserves work; artifacts/windows-ui-20261204-192640/0034.png explains the first charge when no rows exist.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0010.png and artifacts/windows-ui-20261204-192640/actions.txt 0094-0095 expose Loans and Record disbursed loan; ledger and details actions are separate.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0095-0108 and 0128-0140: entering approved terms creates a register row, then opening the ledger exposes policy activation.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0105.png pins the member identity; 0116.png retains loan reference and member; artifacts/windows-ui-20261204-192521/0098 records the selected loan after closing its ledger.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0105.png explains paired optional installment terms and monthly calculation eligibility, with a persistent save summary.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0116.png explicitly says Original principal and lists approved rate, repayment and interest-posting frequencies independently.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-193101/0167.png: duplicate reference error retains approved terms but leaves Save loan focused while Loan reference is above the visible scroll area. artifacts/windows-ui-20261204-193101/0170.png instead focuses an invalid installment date.",
+    "obstacle": "After duplicate rejection the field requiring correction is offscreen and focus remains on Save loan.",
+    "improvement": "Scroll Loan reference into view, focus and select it after duplicate rejection, retaining every other term."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0109-0117 finds a loan by member name; artifacts/windows-ui-20261204-192521/0098 retains the selected loan after closing its ledger.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0123.png rejects duplicate references; 0105.png pins member identity and warns saved terms cannot be edited before Save.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0078.txt reports Loan recorded and selected and directs the operator to the ledger; artifacts/windows-ui-20261204-192640/0106-0108 records the entered approved terms.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt 0130-0134 and 0132.txt: Escape prompts about unsaved changes, No retains the draft and reference focus, and confirmed Cancel closes it.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-193101/0010.png wraps Member ID as Membe/r ID and Repayment as Repaymen/t; artifacts/windows-ui-20261204-192521/0130.png also says in this increment.",
+    "obstacle": "Loan column headings split within words, and the form uses implementation-stage wording.",
+    "improvement": "Give these columns a readable minimum width or wrap at word boundaries. Replace in this increment with a direct editing restriction."
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0010.png explains the need for a member; artifacts/windows-ui-20261204-192640/0105.png explains that yearly terms are recordable and which terms permit calculations. artifacts/windows-ui-20261204-193101/0173.png identifies the required administrator and disables payment/posting on an unconfigured eligible loan.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0140.png places Record loan payment first in the ledger action row, beside clearly named Post monthly interest.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0141-0159 records late, partial and extra-principal receipts sequentially without leaving the loan ledger.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0083.png names SETTLE-1, member ID and member name inside payment; artifacts/windows-ui-20261204-192640/0170.png repeats the same identity for a rejected receipt.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0083.png explains ordering and allocation before entry; artifacts/windows-ui-20261204-192640/0170.png states interest is closed through 31 Mar 2026 before the fields.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0164.png and 0165.txt distinguish principal, posted unpaid interest and overdue installments and explicitly exclude unposted interest.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521/0089.txt leaves Save loan payment focused after an excessive amount; artifacts/windows-ui-20261204-192640/0170.png leaves Save focused after closed-month rejection.",
+    "obstacle": "Correctable amount and date errors keep the command focused instead of the offending field.",
+    "improvement": "Focus Payment INR for an amount error and Receipt date for a closed-month error; preserve the reference and the other value."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0141-0159 repeats payments in one ledger; artifacts/windows-ui-20261204-192521/0088-0093 corrects only the amount and immediately displays settlement.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0170.png blocks a receipt in the closed month; artifacts/windows-ui-20261204-192521/0089.txt rejects payment above principal and due interest without clearing fields.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101/0092.png shows INR 1,000 saved on 01 Feb, interest 0, principal 1,000 including extra principal 900, with the balance moved to the receipt date.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0083.png warns corrections/reversals are unavailable before Save; artifacts/windows-ui-20261204-192640/0171-0172 confirms before discarding the rejected receipt draft.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/0083.png and artifacts/windows-ui-20261204-192640/0170.png consistently label receipt date, payment INR and receipt reference and explain oldest-due allocation in plain terms.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101/0096.png explicitly says settled, zero interest rate and no remaining debt; artifacts/windows-ui-20261204-192640/0170.png explains closed-month restrictions without accepting the receipt.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0140.png has a distinct Post monthly interest action next to Record loan payment.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0155-0165 completes the receipt first, opens month close, enters 31 March, posts, then inspects the dated ledger.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0162.png pins the loan and member identity and displays the already-closed date above the target month-end.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0162.png explains entering all receipts first, closing earlier months, irreversibility and idempotent repeats before Post interest.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0164.png and 0165.txt show principal, posted interest, installment rows and balance dates separately after the March close.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0162.png has one labelled Close through month end field with visible focus, a Post interest action and Cancel.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0145-0151 plus 0162.png: later receipts post earlier months automatically; explicit close accepts one through-date instead of repeated monthly entry.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0162.png warns that closed months reject receipts; 0170.png demonstrates the restriction after closing March. The repeated-close attempt in artifacts/windows-ui-20261204-193101 ended at an inconclusive driver assertion, so this score covers closed-receipt prevention only.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0164.png says Interest posted through 31 Mar 2026, that balances include the posting, and when the next installment appears.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0162.png explicitly explains reopening/reversal are unavailable and offers Cancel before posting.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0162.png and 0164.png consistently use posted interest, closed through, receipt and installment with named-month completion dates.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101/0096.png identifies the settled zero-rate loan; artifacts/windows-ui-20261204-193101/0173.png disables posting and names the required administrator for unconfigured loans. Repeated-close interaction remains inconclusive after the exception-driver assertion.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0199.png presents Back up now, Export all to Excel and Restore a backup under the visible Backup and export tab.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt 0197-0202 completes initial backup/export; artifacts/windows-ui-20261204-193445/actions.txt 0009-0011 and files-retry.log stop while recovering from an existing filename.",
+    "obstacle": "The existing-name branch interrupts the otherwise direct save sequence and does not reach a confirmed replacement filename.",
+    "improvement": "Keep the operator in the native filename field after one rejection and verify a corrected name can save."
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193445/0011.png retains the destination folder and first.sqlite filename in the native save dialog; artifacts/windows-ui-20261204-192640/0199.png displays the completed backup path.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0199.png explains what backup includes, that Excel exports cannot restore the app, and that restore replaces records and signs users out.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. I handles file destinations and copies rather than assessed, paid, principal or interest balances. Exported workbook contents were not assessed.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": 6,
+    "evidence": "artifacts/windows-ui-20261204-193445/failure.png still shows first.sqlite selected after the existing-name warning; file-dialog-fields.txt identifies File name, while files-retry.log records a timeout waiting for renamed entry.",
+    "obstacle": "The observed retry could not replace the existing filename and complete saving. Driver versus application focus ownership is unresolved.",
+    "improvement": "Make the warning return focus once to an editable filename field, then verify corrected-name entry and save through an observed Windows interaction."
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-193445/actions.txt 0009-0011 plus files-retry.log require another backup attempt and warning handling without reaching successful corrected-name completion.",
+    "obstacle": "Repeated backup encounters a warning/re-entry loop in the observed run.",
+    "improvement": "Retain the chosen folder, select the base filename after rejection, and demonstrate one correction followed by successful Save."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193445/tree.txt contains Choose a new filename and the old filename; artifacts/windows-ui-20261204-192521/0113.png explains that restore requires an administrator while staff can back up and export.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0199.png reports the last backup time and destination; 0202.png confirms the Excel export path. Corrected-name completion is not claimed.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": 6,
+    "evidence": "artifacts/windows-ui-20261204-193445/actions.txt 0009-0011, failure.png and files-retry.log: recovery from an existing filename did not complete. Cancellation and restore recovery were not reached.",
+    "obstacle": "The observed filename recovery leaves the operator in the save dialog with the original name.",
+    "improvement": "Verify both a corrected filename and Cancel after rejection. Keep restore recovery unaccepted until its separate scenarios run."
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/0199.png consistently distinguishes a complete backup, an Excel export and restore; artifacts/windows-ui-20261204-193445/0011.png uses the native Ledger backup file type.",
+    "obstacle": "",
+    "improvement": ""
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": 6,
+    "evidence": "artifacts/windows-ui-20261204-192521/0113.png explains no backup yet and the staff restriction; artifacts/windows-ui-20261204-193445/actions.txt 0009-0011 and artifacts/ux-round-2/files-retry.log stop before corrupt/cancelled/valid restore or startup recovery.",
+    "obstacle": "Existing-filename recovery is unsuccessful in the observed run; the remaining restore exceptions have no completed evidence.",
+    "improvement": "Resolve the filename interaction, then execute corrupt restore, cancellation, valid restore with prior copy, restored sign-in and damaged-database startup recovery."
+  }
+]

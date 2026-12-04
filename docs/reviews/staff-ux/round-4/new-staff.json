@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0001.png and matching action presents one society setup form with Create administrator; artifacts/windows-ui-20261204-195701/0198.png and matching action shows Accounts with named staff creation and reset actions.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0001-0006 creates the society and enters the register; artifacts/windows-ui-20261204-195701/actions.txt steps 0193-0198 creates staff; artifacts/windows-ui-20261204-195701/actions.txt steps 0220-0233 resets and then signs in with the replacement password.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0224.png and matching action names operator in the reset dialog; artifacts/windows-ui-20261204-195701/0237.png and matching action shows operator and Staff in the application header; artifacts/windows-ui-20261204-195701/0240.png and matching action retains operator at sign-in after changing password.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0105.png and matching action gives staff and administrator recovery limits before sign-in; artifacts/windows-ui-20261204-195701/0224.png and matching action explains password length, sign-out and giving the replacement to the operator.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. Account setup and credential changes do not display or enter financial values. Their restore-related credential behavior is assessed under recovery and completion.",
+    "obstacle": "N/A. No financial amount interpretation or financial data entry in this workflow.",
+    "improvement": "N/A."
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0001.png and matching action labels society, username, password and confirmation in order; artifacts/windows-ui-20261204-195405/0117.png and matching action retains both new-password fields when the current password is wrong.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0120-0121 records injected Tab and Enter sign-in; artifacts/windows-ui-20261204-195405/actions.txt steps 0117-0119 corrects only the current password rather than re-entering the intended new password.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0230.png and matching action rejects the old staff password after reset; artifacts/windows-ui-20261204-195701/0237.png and matching action hides staff administration from the operator; artifacts/windows-ui-20261204-195701/0224.png and matching action identifies the reset target.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0198.png and matching action reports Staff account created; artifacts/windows-ui-20261204-195701/0240.png and matching action reports Password changed and says to sign in with the new password; artifacts/windows-ui-20261204-195701/actions.txt steps 0273-0276 records restored staff sign-in.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0117-0119 retains the change form on error; artifacts/windows-ui-20261204-195405/0105.png and matching action explains the available recovery route and artifacts/windows-ui-20261204-195701/0224.png and matching action offers Cancel before a reset.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0001.png and matching action, artifacts/windows-ui-20261204-195405/0105.png and matching action and artifacts/windows-ui-20261204-195701/0237.png and matching action consistently distinguish staff from administrator, sign-in from reset, and own-password change.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0105.png and matching action identifies whom to contact for forgotten credentials and the absence of email recovery; artifacts/windows-ui-20261204-195701/0237.png and matching action directs staff to the administrator for reset and restore.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0015.png and matching action shows Members, the New member form and View details together, with explicit double-click and Enter instructions.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0007-0024 creates 0012, rejects a duplicate, searches Asha and edits the selected record without leaving Members.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0220-0231 returns through Backup and export to the Meera search result and reopens details at 2 March 2026.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0015.png and matching action keeps ID 0012, name and joining date visible beside the register; artifacts/windows-ui-20261204-195405/0018.png and matching action separates no posted history from 36 periods needing fees.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0018.png and matching action shows assessed, paid, outstanding and overdue as zero and explicitly excludes unposted estimates from balances.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0015.png and matching action explains leading zeros beside Member ID and focuses the duplicated ID while preserving the entered name.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0120-0126 records injected-key search, Down selection, Enter opening and Escape closing; artifacts/windows-ui-20261204-195405/0229.png and matching action shows retained search and selection.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0012-0017 rejects duplicate 0012 and asks before discarding the failed form.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0024.png and matching action and artifacts/windows-ui-20261204-195405/actions.txt steps 0065-0066 show the edited member name in the retained search result.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0016-0017 records Cancel followed by the Unsaved member confirmation; artifacts/windows-ui-20261204-195405/0126.png and matching action returns from details with Escape.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0015.png and matching action and artifacts/windows-ui-20261204-195405/0229.png and matching action use Member ID, Full name and Joining date consistently, with named months in register rows.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0018.png and matching action says no loans are recorded as of the chosen date and identifies unposted periods needing fees.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0026-0034 places Add fee policy beside disabled calculation commands; artifacts/windows-ui-20261204-195405/0155.png and matching action exposes Membership dates for the selected member.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0028-0037 adds the dated policy then calculates the chosen period; artifacts/windows-ui-20261204-195701/actions.txt steps 0067-0088 changes membership and later policy without replacing old assessments.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0155.png and matching action names 0100 Meera P. Patel throughout the date form; artifacts/windows-ui-20261204-195701/actions.txt steps 0072-0088 retains the selected member through billing changes.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0033.png and matching action explains effective dates, immutable saved policies, calendar due days and inclusive prorating before Save.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0037.png and matching action shows INR 160 for 16 active days out of 31; artifacts/windows-ui-20261204-195701/actions.txt steps 0087-0088 retains historical charges after a new yearly fee.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0033.png and matching action labels monthly and yearly fees in INR and explains partial-period choices; artifacts/windows-ui-20261204-195405/0155.png and matching action rejects a start before joining with the joining date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0182-0186 cancels one edited policy without recreating history; artifacts/windows-ui-20261204-195701/actions.txt steps 0076-0086 adds the later policy from the same dues context.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0111.png and matching action disables calculation and posting for the uncovered 2024 period and specifies the required policy date and administrator role.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0034.png and matching action and artifacts/windows-ui-20261204-195701/0072.png and matching action show saved policy and membership outcomes; artifacts/windows-ui-20261204-195701/0088.png and matching action shows old assessments preserved.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0182-0186 confirms discard of the edited policy; artifacts/windows-ui-20261204-195405/actions.txt steps 0155-0157 preserves an invalid membership form until explicit cancel.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0033.png and matching action and artifacts/windows-ui-20261204-195405/0155.png and matching action use Calendar, Anniversary, Monthly and Yearly with concrete explanations of each period basis.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0008.png and matching action tells staff to create a member first; artifacts/windows-ui-20261204-195405/0111.png and matching action names the administrator action and effective date needed for historical fees.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0056-0065 opens Year and past dues and then the posted period for payment; artifacts/windows-ui-20261204-195701/actions.txt steps 0179-0188 reaches both dues and loans from Member details.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0056-0065 reviews history before entering a receipt; artifacts/windows-ui-20261204-195701/actions.txt steps 0183-0185 opens the selected loan from the member overview.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0224-0231 preserves the member balance date on reopening; artifacts/windows-ui-20261204-195701/0092.png and matching action identifies Asha and the 2025 filter while retaining earlier arrears in a separate notice.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0059.png and matching action shows one part-paid period and five unposted periods; artifacts/windows-ui-20261204-195405/0056.png and matching action counts historical policies still needed and gives the next action.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-195701/0183.png and matching action lists principal INR 81,914.86, posted interest INR 899.78 and overdue INR 5,000.00 together. Unlike artifacts/windows-ui-20261204-195701/0157.png and matching action, this overview does not explain that overdue installments are part of the debt.",
+    "obstacle": "The member overview puts overdue INR 5,000 beside principal and posted interest without explaining that overdue installments are included in the debt. A new operator must open the ledger to resolve whether it is an additional amount.",
+    "improvement": "Add the ledger's explanation beside the member loan totals: overdue installments are part of the debt, not an extra charge. Label the overview value Overdue installments."
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0059.png and matching action and artifacts/windows-ui-20261204-195701/0092.png and matching action show labeled year, pending-only and As of controls; changing the year retains a dated financial summary.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0063-0065 opens a historical period directly for payment; artifacts/windows-ui-20261204-195701/actions.txt steps 0184-0188 provides direct loan and dues actions for the selected member.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0092.png and matching action keeps INR 410 of earlier posted arrears visible despite filtering to 2025; artifacts/windows-ui-20261204-195405/0056.png and matching action leaves missing-policy charges blank rather than zero.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0059.png and matching action and artifacts/windows-ui-20261204-195701/0092.png and matching action visibly refresh summaries and row statuses for the selected balance date and year.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0059.png and matching action states that reading history changes no records and provides Close; artifacts/windows-ui-20261204-195405/0231.png and matching action preserves the earlier balance date after reopening.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0059.png and matching action uses Part paid and Not posted; artifacts/windows-ui-20261204-195405/0056.png and matching action uses Fee needed and gives the matching policy instruction.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0018.png and matching action explains no recorded loans and unposted periods; artifacts/windows-ui-20261204-195405/0056.png and matching action distinguishes missing policies from known estimates; artifacts/windows-ui-20261204-195701/0183.png and matching action identifies the register-only loan.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0037.png and matching action places Calculate charge and Post charge above the ledger and names Record payment as the next action after posting in artifacts/windows-ui-20261204-195701/0040.png and matching action.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0035-0048 follows period selection, calculation, explicit posting and a receipt; artifacts/windows-ui-20261204-195701/0040.png and matching action retains the posted row for payment.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0031-0036 retains the selected dues row after another tab; artifacts/windows-ui-20261204-195405/0051.png and matching action names member 0100 and the January period in the payment form.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0037.png and matching action labels the calculation Preview only; artifacts/windows-ui-20261204-195405/0051.png and matching action shows the remaining INR 60 and warns that saved receipts cannot be reversed.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0041.png and matching action shows INR 100 assessed, 40 paid and 60 remaining as of the saved receipt date, with a partly unpaid explanation.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0051.png and matching action retains payment date and reference after 60.01 is rejected; artifacts/windows-ui-20261204-195405/0146.png and matching action highlights the impossible date and gives a real-date example.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0051-0054 corrects only the overpaid amount in the same form; artifacts/windows-ui-20261204-195405/actions.txt steps 0148-0150 corrects only the date, retaining amount and reference.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0038-0040 repeats posting without a second charge; artifacts/windows-ui-20261204-195405/actions.txt steps 0142-0150 rejects the impossible date and then saves the corrected date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0041.png and matching action reports the receipt amount, date, member, period and remaining balance; artifacts/windows-ui-20261204-195405/0054.png and matching action shows the final charge settled.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0051.png and matching action warns before Save that corrections and reversals are unavailable; artifacts/windows-ui-20261204-195701/actions.txt steps 0054-0055 confirms discard of the unsaved payment.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0037.png and matching action, artifacts/windows-ui-20261204-195701/0040.png and matching action and artifacts/windows-ui-20261204-195405/0041.png and matching action consistently distinguish Calculate, Post and Record payment and label values in INR.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0008.png and matching action explains the missing-member prerequisite; artifacts/windows-ui-20261204-195701/0037.png and matching action explains the empty posted ledger; artifacts/windows-ui-20261204-195405/0146.png and matching action tells staff how to correct an invalid date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0243.png and matching action exposes Record disbursed loan, Open loan ledger and View loan details with an explanation of their purpose.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0095-0108 records approved yearly terms, then artifacts/windows-ui-20261204-195701/actions.txt steps 0115-0119 reviews details and the unsupported calculation state; artifacts/windows-ui-20261204-195701/actions.txt steps 0131-0143 records and enables monthly terms.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0234-0243 retains loan search STAFF-2 and selection after another tab; artifacts/windows-ui-20261204-195405/0132.png and matching action keeps the member identity above the form.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0172.png and matching action keeps the loan review summary and Save/Cancel visible while scrolling to the invalid installment date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0116.png and matching action labels original principal, annual rate, repayment and interest posting separately; artifacts/windows-ui-20261204-195701/0119.png and matching action says original principal is not a calculated current balance.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0167-0173 retains all approved terms after duplicate reference rejection and marks the impossible optional date as invalid in the review summary.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0168-0173 corrects the reference and optional date in the existing form; artifacts/windows-ui-20261204-195405/0243.png and matching action retains the search and selected record for returning work.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0119.png and matching action disables unsupported yearly calculations and warns against changing approved terms to enable them; artifacts/windows-ui-20261204-195405/0172.png and matching action blocks the impossible installment date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0106-0108 shows saved approved values; artifacts/windows-ui-20261204-195405/0098.png and matching action and artifacts/windows-ui-20261204-195405/0243.png and matching action show the selected loan on return to the register.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0130-0134 shows Escape, No to discard and the retained draft, then Cancel and Yes; the form warns that saved terms cannot be edited.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-195405/0243.png and matching action visibly wraps Member ID as 'Membe' / 'r ID' and Repayment as 'Repaymen' / 't' in the loan register.",
+    "obstacle": "The loan register splits Member and Repayment inside the words at the captured width. This slows recognition of the two headings.",
+    "improvement": "Give Member ID and Repayment sufficient minimum width, or wrap only at word boundaries."
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0010.png and matching action covers the empty loan register; artifacts/windows-ui-20261204-195405/0175.png and matching action explains that an administrator must enable eligible monthly calculations; artifacts/windows-ui-20261204-195701/0119.png and matching action explains register-only yearly terms.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0143-0144 opens Record loan payment directly from the selected monthly loan ledger.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0144-0162 records late, partial and arrears-clearing payments from the same ledger; artifacts/windows-ui-20261204-195405/actions.txt steps 0209-0213 corrects a rejected date in place.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0083.png and matching action and artifacts/windows-ui-20261204-195405/0209.png and matching action show loan reference, member ID and member name above the receipt fields.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0083.png and matching action explains oldest installments, interest before principal, extra principal and automatic earlier-month posting before Save.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0157.png and matching action separates principal, posted unpaid interest and overdue installments; artifacts/windows-ui-20261204-195405/0092.png and matching action reports the settled receipt split and extra principal.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0209.png and matching action retains amount 50 and reference date-corrected while focusing the rejected receipt date; artifacts/windows-ui-20261204-195405/actions.txt steps 0089-0092 corrects an excessive total in place.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0149-0153 starts the next receipt without selecting the member or loan again; artifacts/windows-ui-20261204-195405/actions.txt steps 0211-0213 changes only the rejected date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0088-0091 rejects INR 1001 against a INR 1000 loan; artifacts/windows-ui-20261204-195701/0173.png and matching action rejects a closed-month receipt; artifacts/windows-ui-20261204-195405/0209.png and matching action names the date-order constraint.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0092.png and matching action advances the displayed balance date to the saved receipt and reports zero principal; artifacts/windows-ui-20261204-195701/actions.txt steps 0154-0157 shows the part-paid installment still outstanding.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-195405/0209.png and matching action says backdated corrections are unsupported and retains the receipt. It does not tell staff what to do if the actual receipt date belongs to the closed month.",
+    "obstacle": "After a closed-month rejection, the form explains the prohibition but gives no safe next step when the entered date is the actual receipt date. The operator sees a focused editable date with no instruction distinguishing a typo from a genuinely late record.",
+    "improvement": "Add guidance to correct the date only if mistyped. Otherwise cancel, retain the original receipt and ask the administrator to review the closed period. State that changing the actual receipt date is not a correction."
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0083.png and matching action and artifacts/windows-ui-20261204-195701/0157.png and matching action consistently label receipt date, payment INR, posted unpaid interest and overdue installments.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0175.png and matching action explains unavailable payments before policy enablement; artifacts/windows-ui-20261204-195405/0096.png and matching action explicitly identifies the settled zero-rate loan after refreshing.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0163-0165 opens Post monthly interest beside Record loan payment and submits a named month end.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0144-0165 enters historical receipts first, then closes March; artifacts/windows-ui-20261204-195405/0198.png and matching action explicitly tells staff to enter all receipts before closing.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0198.png and matching action names STAFF-2, member 0100 and the current closed-through date above the month-end field.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0198.png and matching action explains closure of the selected and earlier months, no reopening, and repeat-post protection before submission.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0168.png and matching action shows dated principal INR 81,914.86, posted unpaid interest INR 899.78 and overdue INR 5,000 with a warning against adding overdue debt again.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0198.png and matching action labels the sole input Close through month end and presents Post interest and Cancel below the entered date.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/actions.txt steps 0196-0203 repeats the explicit February close with eight history rows before and after; no duplicate cleanup is needed.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0198.png and matching action warns that closed months reject receipts; artifacts/windows-ui-20261204-195701/0173.png and matching action and artifacts/windows-ui-20261204-195405/0209.png and matching action demonstrate that rejection after closing.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0168.png and matching action shows the April installment and closed-through March notice; artifacts/windows-ui-20261204-195405/actions.txt steps 0202-0203 records unchanged rows after repeat close.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0198.png and matching action explains that reopening or reversing is unavailable and offers Cancel before posting.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0198.png and matching action and artifacts/windows-ui-20261204-195701/0168.png and matching action consistently use month end, posted interest, closed through and dated INR balances.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0119.png and matching action explains why yearly loans cannot post interest; artifacts/windows-ui-20261204-195405/0096.png and matching action identifies a settled zero-rate loan with no remaining debt.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0202.png and matching action shows the Backup and export tab, Back up now and Export all to Excel, followed by Restore a backup.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0199-0205 saves a complete backup and exports a workbook using native dialogs; artifacts/windows-ui-20261204-195701/actions.txt steps 0262-0267 chooses a backup, confirms replacement and reports completion.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0201.png and matching action shows filename and folder in the native dialog; artifacts/windows-ui-20261204-195701/0260.png and matching action includes the exact chosen backup path in the replacement confirmation.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0202.png and matching action explains backup contents, exporting for reading and sharing, and signing in with restored credentials before restore.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A. This workflow copies and restores records rather than asking staff to interpret assessed, paid, principal or interest amounts. Preservation and replacement are assessed under error prevention and recovery.",
+    "obstacle": "N/A. No financial amount interpretation or financial data entry in this workflow.",
+    "improvement": "N/A."
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0201.png and matching action provides native filename, file type, Save and Cancel controls; artifacts/windows-ui-20261204-195701/0208.png and matching action explains how to recover from an existing filename.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0206-0210 lets staff rename the backup in the still-open native dialog after a filename collision; artifacts/windows-ui-20261204-195701/actions.txt steps 0216-0218 cancels without extra work.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0208.png and matching action rejects overwriting existing files; artifacts/windows-ui-20261204-195701/0260.png and matching action requires confirmation; artifacts/windows-ui-20261204-195701/0261.png and matching action rejects the corrupt backup and directs staff to another valid backup.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0202.png and matching action shows last backup time and path; artifacts/windows-ui-20261204-195701/0267.png and matching action reports restore completion and the saved prior database path; artifacts/windows-ui-20261204-195701/0289.png and matching action returns to the restored member register.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/actions.txt steps 0263-0264 cancels restore; artifacts/windows-ui-20261204-195701/0267.png and matching action gives the previous database location; artifacts/windows-ui-20261204-195701/0283.png and matching action offers recovery while explaining that the damaged file will be retained.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195701/0202.png and matching action distinguishes complete backup from Excel export and uses the same restore terminology as artifacts/windows-ui-20261204-195701/0260.png and matching action and artifacts/windows-ui-20261204-195701/0267.png and matching action.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-195405/0113.png and matching action explains the staff restore restriction; artifacts/windows-ui-20261204-195701/0261.png and matching action gives a next step after corrupt restore; artifacts/windows-ui-20261204-195701/0283.png and matching action offers recovery when the current ledger cannot open.",
+    "obstacle": "None observed in the cited sequence.",
+    "improvement": "None required by the observed sequence."
+  }
+]

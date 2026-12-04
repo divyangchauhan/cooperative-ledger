@@ -41,6 +41,7 @@ public partial class DuesView : UserControl
     }
     private void Refresh()
     {
+        var chargeId = (DuesGrid.SelectedItem as DuesBalance)?.Assessment.Id;
         var selected = (MemberChoice.SelectedItem as MemberOption)?.Member.Id;
         var options = ledger.SearchMembers(session).Select(m => new MemberOption(m)).ToArray();
         MemberChoice.ItemsSource = options; MemberChoice.SelectedItem = options.FirstOrDefault(o => o.Member.Id == selected) ?? options.FirstOrDefault();
@@ -48,6 +49,7 @@ public partial class DuesView : UserControl
         FeeSummary.Text = fees.Count == 0 ? "No fee policy yet. An administrator must set the monthly and yearly amounts before posting charges."
             : $"{fees.Count} fee {(fees.Count == 1 ? "policy" : "policies")}. Latest from {fees[^1].EffectiveFrom:dd MMM yyyy}: monthly INR {fees[^1].MonthlyAmount:N2}, yearly INR {fees[^1].YearlyAmount:N2}.\nCalculation uses the policy effective at the selected period start.";
         RefreshBalances();
+        DuesGrid.SelectedItem = DuesGrid.Items.Cast<DuesBalance>().FirstOrDefault(b => b.Assessment.Id == chargeId);
         UpdateChargeAvailability();
     }
     private void UpdateChargeAvailability()
@@ -80,7 +82,13 @@ public partial class DuesView : UserControl
     private void RefreshBalances()
     {
         var id = (MemberChoice.SelectedItem as MemberOption)?.Member.Id;
-        DuesGrid.ItemsSource = ledger.GetDues(session, LedgerForm.Required(BalanceDate)).Where(b => b.Assessment.MemberId == id).ToArray();
+        var selected = (DuesGrid.SelectedItem as DuesBalance)?.Assessment.Id;
+        var rows = ledger.GetDues(session, LedgerForm.Required(BalanceDate)).Where(b => b.Assessment.MemberId == id).ToArray();
+        DuesGrid.ItemsSource = rows;
+        DuesGrid.SelectedItem = rows.FirstOrDefault(b => b.Assessment.Id == selected);
+        EmptyDues.Text = id is null ? "Create a member in Members first, then choose their billing period here."
+            : rows.Length == 0 ? "No charges posted for this member. Choose a billing period, calculate its charge, then Post charge. Year and past dues shows unposted periods."
+            : $"Posted charges in INR as of {LedgerForm.Required(BalanceDate):dd MMM yyyy}. Select a row to record a payment. Year and past dues also shows unposted periods.";
     }
     private void Choice_Changed(object sender, SelectionChangedEventArgs e)
     {
@@ -89,11 +97,13 @@ public partial class DuesView : UserControl
         QuoteText.Visibility = Visibility.Collapsed;
         if (MemberChoice.SelectedItem is MemberOption option)
         {
+            DuesStatus.Text = $"Selected {option.Member.MemberId} · {option.Member.FullName}. Choose a period or a posted charge.";
             var terms = option.Member.Terms;
             TermsText.Text = $"{terms.StartDate:dd MMM yyyy} to {(terms.EndDate is {} end ? end.ToString("dd MMM yyyy") : "no end date")}. {terms.Frequency}, {terms.Basis}. "
                 + (terms.Basis == BillingBasis.Anniversary ? "Due on the period start date." : "Due on the configured calendar day.");
             if (BalanceDate.SelectedDate is not null) Execute(RefreshBalances);
         }
+        else { TermsText.Text = "Choose a member to see membership dates."; }
         UpdateChargeAvailability();
     }
     private void Period_Changed(object sender, SelectionChangedEventArgs e)
@@ -113,8 +123,10 @@ public partial class DuesView : UserControl
     private void Post_Click(object sender, RoutedEventArgs e) => Execute(() =>
     {
         var charge = ledger.GenerateDues(session, Selected().Id, LedgerForm.Required(PeriodDate)); RefreshBalances();
+        DuesGrid.SelectedItem = DuesGrid.Items.Cast<DuesBalance>().FirstOrDefault(b => b.Assessment.Id == charge.Id);
+        if (DuesGrid.SelectedItem is {} selected) DuesGrid.ScrollIntoView(selected);
         QuoteText.Visibility = Visibility.Collapsed;
-        DuesStatus.Text = $"Charge recorded: INR {charge.Amount:N2}, due {charge.DueDate:dd MMM yyyy}. Repeating this action keeps the existing charge.";
+        DuesStatus.Text = $"Charge recorded: INR {charge.Amount:N2}, due {charge.DueDate:dd MMM yyyy}. Choose Record payment for the selected charge. Repeating Post charge keeps the existing charge.";
     });
     private void Refresh_Click(object sender, RoutedEventArgs e) => Execute(() => { Refresh(); DuesStatus.Text = "Balances refreshed."; });
     private void History_Click(object sender, RoutedEventArgs e) => Execute(() =>
@@ -122,6 +134,7 @@ public partial class DuesView : UserControl
         var member = Selected();
         var window = new DuesHistoryWindow(ledger, session, member, LedgerForm.Required(BalanceDate)) { Owner = Window.GetWindow(this) };
         if (window.ShowDialog() != true || window.SelectedPeriod is not {} row) return;
+        BalanceDate.SelectedDate = window.BalanceDate.ToDateTime(TimeOnly.MinValue);
         var date = row.Posted is null && row.BillingPeriod.Start < member.Terms.StartDate ? member.Terms.StartDate : row.BillingPeriod.Start;
         PeriodDate.SelectedDate = date.ToDateTime(TimeOnly.MinValue);
         RefreshBalances();
@@ -141,6 +154,7 @@ public partial class DuesView : UserControl
             new(LedgerForm.Required(start), end.SelectedDate is {} last ? DateOnly.FromDateTime(last) : null,
                 (MembershipFrequency)frequency.SelectedItem, (BillingBasis)basis.SelectedItem), member.Revision));
         form.Hint(member.MemberId + " · " + member.FullName + "\nBoth dates are inclusive. Leave the end date empty for ongoing membership. Posted charges stay unchanged.");
+        form.Hint("Calendar billing follows calendar months or years. Anniversary billing starts on the membership start date and repeats monthly or yearly. Short months use their last day.");
         start = form.Date("Membership start", terms.StartDate); end = form.Date("Membership end", terms.EndDate);
         frequency = form.Choice("Billing frequency", terms.Frequency); basis = form.Choice("Billing basis", terms.Basis);
         if (form.ShowDialog() == true) { Refresh(); DuesStatus.Text = "Membership dates saved."; }
@@ -153,7 +167,7 @@ public partial class DuesView : UserControl
             if (!int.TryParse(day.Text, out var dueDay)) throw new LedgerException("Enter a calendar due day from 1 to 31.");
             ledger.AddFeePolicy(session, LedgerForm.Required(date), LedgerForm.Amount(monthly), LedgerForm.Amount(yearly), dueDay, (JoiningChargeMode)mode.SelectedItem);
         });
-        form.Hint("Fees apply to periods starting on or after this date. Posted charges stay unchanged. Anniversary charges are always due at the period start. A calendar due day beyond the month's length uses its last day.");
+        form.Hint("Fees apply to periods starting on or after this date. Saved fee policies cannot be edited; a later policy changes future periods. Posted charges stay unchanged. Anniversary charges are due at the period start. Calendar due days beyond the month's length use its last day.");
         var effectiveFrom = new DateOnly(DateTime.Today.Year, DateTime.Today.Month, 1);
         if (MemberChoice.SelectedItem is MemberOption selected && PeriodDate.SelectedDate is { Year: >= 1900 and <= 9998 } selectedDate
             && (selected.Member.Terms.Basis == BillingBasis.Calendar || DateOnly.FromDateTime(selectedDate) >= selected.Member.Terms.StartDate))
@@ -161,18 +175,29 @@ public partial class DuesView : UserControl
         date = form.Date("Effective from", effectiveFrom);
         monthly = form.Text("Monthly fee in INR"); yearly = form.Text("Yearly fee in INR"); day = form.Text("Calendar due day", "1");
         mode = form.Choice("Partial-period fee", JoiningChargeMode.FullPeriod);
-        form.Hint("FullPeriod charges the full fee. Prorated uses active calendar days, including the first and last active days, rounded to the nearest paisa.");
+        form.Hint("Full period charges the full fee. Prorated uses active calendar days, including the first and last active days, rounded to the nearest paisa.");
         if (form.ShowDialog() == true) { Refresh(); DuesStatus.Text = "Fee policy saved."; }
     });
     private void Payment_Click(object sender, RoutedEventArgs e) => Execute(() =>
     {
         if (DuesGrid.SelectedItem is not DuesBalance selected) throw new LedgerException("Select a posted charge to record its payment.");
+        var current = ledger.GetDues(session, DateOnly.MaxValue).Single(b => b.Assessment.Id == selected.Assessment.Id);
+        if (current.Outstanding <= 0) throw new LedgerException("This charge is fully paid. Choose another unpaid period in Year and past dues.");
         var request = Guid.NewGuid(); TextBox amount = null!, reference = null!; DatePicker date = null!;
         var form = new LedgerForm(Window.GetWindow(this), "Dues payment", "Save payment", () =>
             ledger.RecordDuesPayment(session, request, selected.Assessment.Id, LedgerForm.Required(date), LedgerForm.Amount(amount), reference.Text));
-        form.Hint($"{selected.MemberId} · {selected.FullName}\n{selected.Period}\nOutstanding at the displayed balance date: INR {selected.Outstanding:N2}.");
-        amount = form.Text("Payment in INR", selected.Outstanding.ToString("0.00", CultureInfo.GetCultureInfo("en-IN")));
+        form.Hint($"{selected.MemberId} · {selected.FullName}\n{selected.Period}\nRemaining after all recorded payments: INR {current.Outstanding:N2}.\nSave records a receipt. Corrections and reversals are not available; check the member, period, date and amount.");
+        amount = form.Text("Payment in INR", current.Outstanding.ToString("0.00", CultureInfo.GetCultureInfo("en-IN")));
         date = form.Date("Payment date", DateOnly.FromDateTime(DateTime.Today)); reference = form.Text("Receipt or reference");
-        if (form.ShowDialog() == true) { RefreshBalances(); DuesStatus.Text = "Payment recorded. Any remaining balance stays open."; }
+        if (form.ShowDialog() == true)
+        {
+            var receiptDate = LedgerForm.Required(date);
+            if (BalanceDate.SelectedDate < receiptDate.ToDateTime(TimeOnly.MinValue)) BalanceDate.SelectedDate = receiptDate.ToDateTime(TimeOnly.MinValue);
+            RefreshBalances();
+            var updated = DuesGrid.Items.Cast<DuesBalance>().Single(b => b.Assessment.Id == selected.Assessment.Id);
+            DuesGrid.SelectedItem = updated; DuesGrid.ScrollIntoView(updated);
+            DuesStatus.Text = $"Payment recorded: INR {LedgerForm.Amount(amount):N2} on {receiptDate:dd MMM yyyy} for {selected.MemberId}, {selected.Period}. Remaining INR {updated.Outstanding:N2} as of {LedgerForm.Required(BalanceDate):dd MMM yyyy}. "
+                + (updated.Outstanding == 0 ? "This period is paid. Choose another period or member to continue." : "This period remains partly unpaid.");
+        }
     });
 }

@@ -1,0 +1,154 @@
+WINDOW Cooperative Ledger
+ControlType.Window id= name=Dues payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.TitleBar id=TitleBar name=Dues payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=True selected=False focus=True offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=FormError name=The payment exceeds this charge's remaining balance. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Save payment value= enabled=True selected=False focus=True offscreen=False
+ControlType.Text id= name=Save payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Pane id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=0100 · Meera Patel
+01 Jan 2026 to 31 Jan 2026
+Remaining after all recorded payments: INR 60.00.
+Save records a receipt. Corrections and reversals are not available; check the member, period, date and amount. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment in INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment in INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Payment in INR value=60.01 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Payment date value=02/02/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Payment date value=02/02/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Receipt or reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Receipt or reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Receipt or reference value=finish-60 enabled=True selected=False focus=False offscreen=False
+ControlType.TitleBar id=TitleBar name=Cooperative Ledger value= enabled=False selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=False selected=False focus=False offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=Minimize name=Minimize value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=Maximize name=Maximize value= enabled=False selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=False selected=False focus=False offscreen=False
+ControlType.Text id=IdentityText name=admin · Administrator value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=SignOutButton name=Sign out value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Sign out value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=COOPERATIVE LEDGER value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=SocietyHeading name=Workflow Demo Society value= enabled=True selected=False focus=False offscreen=False
+ControlType.Tab id=Workspace name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Members value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Members value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Backup and export value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Backup and export value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Accounts value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Accounts value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Membership dues value= enabled=True selected=True focus=False offscreen=False
+ControlType.Text id= name=Membership dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member value= enabled=True selected=False focus=False offscreen=False
+ControlType.ComboBox id=MemberChoice name=Dues member value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Date in billing period value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Date in billing period value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id=PeriodDate name=Date in billing period value=01/01/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Date in billing period value=01/01/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Membership dates value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Membership dates value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=TermsText name=01 Jan 2024 to no end date. Monthly, Calendar. Due on the configured calendar day. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=CalculateButton name=Calculate charge value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Calculate charge value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PostButton name=Post charge value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Post charge value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Year and past dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Year and past dues value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=FeeButton name=Add fee policy value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Add fee policy value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=EmptyDues name=Posted charges in INR as of 02 Feb 2026. Select a row to record a payment. Year and past dues also shows unposted periods. value= enabled=True selected=False focus=False offscreen=False
+ControlType.DataGrid id=DuesGrid name=Dues balances value= enabled=True selected=False focus=False offscreen=False
+ControlType.Header id=PART_ColumnHeadersPresenter name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Member ID value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Period value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Period value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Due value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Due value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Assessed value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Assessed value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Paid value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Paid value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Outstanding value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Outstanding value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.HeaderItem id= name=Overdue value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Overdue value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_LeftHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Thumb id=PART_RightHeaderGripper name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.DataItem id= name=DuesBalance { Assessment = DuesAssessment { Id = 5dfa08f4-ddf2-4ccb-8018-efa6bc0f3bc3, MemberId = a82ac7f7-e180-4ec1-97c8-20f1538cdb36, PolicyId = fcfce529-f99e-4d51-9e04-ba0b4a138b46, PeriodStart = 01-01-2026, PeriodEnd = 31-01-2026, DueDate = 01-01-2026, AmountPaise = 10000, Calculation = {"Version":"calendar-days-v1","ActiveDays":31,"PeriodDays":31,"JoiningMode":0,"Rounding":"nearest paisa, halves up","Membership":{"StartDate":"2024-01-01","EndDate":null,"Frequency":0,"Basis":0}}, PostedAt = 04-12-2026 01:49:46 PM +00:00, Amount = 100 }, MemberId = 0100, FullName = Meera Patel, PaidPaise = 4000, OutstandingPaise = 6000, OverduePaise = 6000, Assessed = 100, Paid = 40, Outstanding = 60, Overdue = 60, Period = 01 Jan 2026 to 31 Jan 2026, DueDate = 01-01-2026 } value= enabled=True selected=True focus=False offscreen=False
+ControlType.Custom id= name=0100 value=0100 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=0100 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=01 Jan 2026 to 31 Jan 2026 value=01 Jan 2026 to 31 Jan 2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=01 Jan 2026 to 31 Jan 2026 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=01 Jan 2026 value=01 Jan 2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=01 Jan 2026 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=100.00 value=100.00 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=100.00 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=40.00 value=40.00 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=40.00 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=60.00 value=60.00 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=60.00 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=60.00 value=60.00 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=60.00 value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Record payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Record payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Refresh balances value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Refresh balances value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id=BalanceDate name=Balances as of value=02/02/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Balances as of value=02/02/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=INR balances as of value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=DuesStatus name=Balances refreshed. value= enabled=True selected=False focus=False offscreen=False
+ControlType.TabItem id= name=Loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Loans value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=StatusText name=Member saved. value= enabled=True selected=False focus=False offscreen=False
+WINDOW Dues payment
+ControlType.TitleBar id=TitleBar name=Dues payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.MenuBar id=SystemMenuBar name=System Menu Bar value= enabled=True selected=False focus=True offscreen=False
+ControlType.MenuItem id=Item 1 name=System value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=Close name=Close value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id=FormError name=The payment exceeds this charge's remaining balance. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Save payment value= enabled=True selected=False focus=True offscreen=False
+ControlType.Text id= name=Save payment value= enabled=True selected=False focus=False offscreen=False
+ControlType.Button id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Cancel value= enabled=True selected=False focus=False offscreen=False
+ControlType.Pane id= name= value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=0100 · Meera Patel
+01 Jan 2026 to 31 Jan 2026
+Remaining after all recorded payments: INR 60.00.
+Save records a receipt. Corrections and reversals are not available; check the member, period, date and amount. value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment in INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment in INR value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Payment in INR value=60.01 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Payment date value= enabled=True selected=False focus=False offscreen=False
+ControlType.Custom id= name=Payment date value=02/02/2026 12:00:00 am enabled=True selected=False focus=False offscreen=False
+ControlType.Button id=PART_Button name=Show Calendar value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id=PART_TextBox name=Payment date value=02/02/2026 enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=<Enter text here> value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Receipt or reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Text id= name=Receipt or reference value= enabled=True selected=False focus=False offscreen=False
+ControlType.Edit id= name=Receipt or reference value=finish-60 enabled=True selected=False focus=False offscreen=False

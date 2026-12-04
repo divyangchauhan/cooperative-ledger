@@ -1,0 +1,15 @@
+Evidence: C:\Users\divya\devel\project\cooperative-ledger\artifacts\windows-ui-20261204-191617
+PASS: Dues selection survives leaving and returning
+PASS: Receipt completion shows the updated dated dues balance
+PASS: Corrected amount in same form settles the charge
+PASS: Member edit preserves search and selected member
+PASS: Payment dialog names the loan and member
+PASS: Saved settlement immediately shows zero principal
+PASS: Wrong current password keeps the change form open
+PASS: Keyboard sign-in completes with Enter
+System.TimeoutException: Timed out waiting for window Member details
+   at CooperativeLedger.WindowsUi.Program.Wait(Func`1 condition, String label) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 402
+   at CooperativeLedger.WindowsUi.Program.Window(String name) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 303
+   at CooperativeLedger.WindowsUi.Program.UpdatedEdges() in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Journeys.cs:line 88
+   at CooperativeLedger.WindowsUi.Program.Journeys() in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Journeys.cs:line 70
+   at CooperativeLedger.WindowsUi.Program.Main(String[] args) in C:\Users\divya\devel\project\cooperative-ledger\tests\CooperativeLedger.WindowsUi\Program.cs:line 40

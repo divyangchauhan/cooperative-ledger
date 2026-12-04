@@ -1,0 +1,866 @@
+[
+  {
+    "workflow": "A",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0001; artifacts/windows-ui-20261204-192521/actions.txt #0006-0008: first run requests society and administrator, then directs daily staff work to Accounts.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0099-0108, artifacts/windows-ui-20261204-192521/actions.txt #0115-0121: create staff, sign in, change own password, then sign in with the changed password.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0105, artifacts/windows-ui-20261204-192521/actions.txt #0121: society and current username/role remain explicit across authentication.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0001, artifacts/windows-ui-20261204-192521/actions.txt #0105: minimum password length and local recovery instructions appear before submission.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: account setup and authentication do not display or change financial balances.",
+    "obstacle": "N/A: account setup and authentication do not display or change financial balances.",
+    "improvement": "N/A."
+  },
+  {
+    "workflow": "A",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0116-0119: incorrect current password leaves the form and both new-password fields intact for correction.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0120-0121: username, Tab, password, Enter completes sign-in without pointer use.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0117: wrong current password cannot authorize a password change.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0006-0008, artifacts/windows-ui-20261204-192521/actions.txt #0121: setup leads into the workspace with an explicit next step; successful keyboard sign-in opens the register.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 10,
+    "score": null,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0117-0119: failed change can be corrected in place; artifacts/windows-ui-20261204-192521/actions.txt #0105 states the administrator recovery limit.",
+    "obstacle": "Not tested: administrator reset and signing in with restored credentials were not reached. Failed own-password correction is observed, but does not establish these recovery routes.",
+    "improvement": "Run administrator staff-password reset and valid restore followed by sign-in; inspect the user-facing completion and recovery instructions."
+  },
+  {
+    "workflow": "A",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0001, artifacts/windows-ui-20261204-192521/actions.txt #0105, artifacts/windows-ui-20261204-192521/actions.txt #0117: administrator, staff and current/new password labels are direct and consistent.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "A",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0105: forgotten staff password points to administrator Accounts; administrator credentials have separate recovery guidance.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0065: Members displays Search, View details, Edit selected and New member, with Enter/double-click instructions.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0007-0024: create 0012, reject duplicate, cancel, search Asha and edit the selected name in the register.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0058-0066: search Meera and selected 0100 survive editing; artifacts/windows-ui-20261204-192521/actions.txt #0123-0126: detail view returns to the selected search result.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0018: member identity, joining date, membership dates, missing fees and empty loan history are presented together.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0018: zero posted dues are accompanied by 36 unposted periods needing fees, avoiding a false paid-up interpretation.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0007-0015, artifacts/windows-ui-20261204-192521/actions.txt #0065: leading zeros remain; duplicate entry keeps its editable form and reports rejection.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0123-0126: Down selects a search result, Enter opens details and Escape returns.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0012-0017: duplicate member ID is rejected and cancelling the draft requires discard confirmation.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0064-0066: Member saved appears with updated name and retained selected row.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0016-0017, artifacts/windows-ui-20261204-192521/actions.txt #0126: duplicate draft can be discarded; Escape returns from read-only details.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0065, artifacts/windows-ui-20261204-192521/actions.txt #0018: member ID, full name, joined and membership dates are distinct labels.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "B",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0018: no-history member displays fee-needed periods and an Open membership dues action.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0008, artifacts/windows-ui-20261204-192640/actions.txt #0026-0034: Membership dues exposes Add fee policy and Membership dates, with missing setup guidance.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0028-0037: dated fee setup leads directly to calculation; artifacts/windows-ui-20261204-192640/actions.txt #0067-0087: membership terms and later policy precede later charge.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0111, artifacts/windows-ui-20261204-192521/actions.txt #0154: member ID/name and chosen historical billing date remain visible with the rule that blocked saving.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0033: effective-date, immutable-policy, anniversary due-date and prorating instructions accompany their fields.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0033, artifacts/windows-ui-20261204-192640/actions.txt #0037, artifacts/windows-ui-20261204-192640/actions.txt #0087: fees use INR, 16 inclusive days produce INR 160 and yearly anniversary charge uses INR 7,320.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0152-0154: start before joining is rejected without losing the date form.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0076-0088: one dated policy serves later periods; staff does not re-enter fees with each charge.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0111, artifacts/windows-ui-20261204-192521/actions.txt #0154: missing historical fee disables calculate/post; start before joining cannot be saved.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0072, artifacts/windows-ui-20261204-192640/actions.txt #0087-0088: saved anniversary terms appear on dues and historical charges remain visible.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0155-0156: changed membership dates ask before discarding; artifacts/windows-ui-20261204-193101/actions.txt #0180-0184: cancelling an edited fee policy leaves history unchanged; artifacts/windows-ui-20261204-192640/actions.txt #0033 explains saved policy immutability.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0033, artifacts/windows-ui-20261204-192521/actions.txt #0154: inclusive dates, monthly/yearly, calendar/anniversary and prorated active days use concrete labels.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "C",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0008, artifacts/windows-ui-20261204-192521/actions.txt #0111: no member gives a Members next step; missing historical fees name the administrator and required effective date.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0056, artifacts/windows-ui-20261204-192640/actions.txt #0176-0180: Year and past dues and member details provide explicit history entry points.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0056-0065, artifacts/windows-ui-20261204-192640/actions.txt #0181-0185: select history period or loan and open the corresponding entry screen.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0092: selected year and balance date remain visible, with earlier unpaid INR 410 beside the 2025 filter.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0056, artifacts/windows-ui-20261204-192640/actions.txt #0180: fee-needed periods, unposted estimates, calculated loans and register-only loans are identified separately.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0092, artifacts/windows-ui-20261204-192640/actions.txt #0180: assessed/paid/outstanding/overdue totals and principal/posted-interest/overdue components remain distinct.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0057-0062, artifacts/windows-ui-20261204-192640/actions.txt #0090-0092: date and period-start-year filters have explicit labels and return the requested periods.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0063-0065, artifacts/windows-ui-20261204-192640/actions.txt #0181-0185: selected history records open existing dues or loan actions without reselecting the member.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0056, artifacts/windows-ui-20261204-192640/actions.txt #0092: missing policies have blank amounts and Fee needed; earlier arrears remain visible with a year filter.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0092: history updates totals and explains that reading changes no records.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0093, artifacts/windows-ui-20261204-192521/actions.txt #0057: Close leaves read-only history; artifacts/windows-ui-20261204-192640/actions.txt #0092 says reading changes no records.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0056, artifacts/windows-ui-20261204-192640/actions.txt #0092, artifacts/windows-ui-20261204-192640/actions.txt #0180: status terms distinguish unposted, unpaid, fee needed and not calculated.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "D",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0018, artifacts/windows-ui-20261204-192521/actions.txt #0056: empty history explains unposted counts and missing fees; footer names the administrator action.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0037, artifacts/windows-ui-20261204-192521/actions.txt #0041: Calculate charge, Post charge and Record payment are separate visible commands.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0035-0048: preview, explicit post, selected charge and receipt follow the booking sequence.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0031-0035, artifacts/windows-ui-20261204-192521/actions.txt #0051: selected dues charge survives leaving/returning; receipt names member and period.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0037, artifacts/windows-ui-20261204-192521/actions.txt #0051: preview shows period, due date and active days; receipt shows remaining balance and irreversibility warning.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0041: receipt after the viewed date advances balances to 01 Feb and shows assessed 100, paid 40, remaining 60.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0047-0054, artifacts/windows-ui-20261204-192521/actions.txt #0142-0149: overpayment and impossible date retain amount/reference and accept correction in the same form.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0034-0036, artifacts/windows-ui-20261204-192521/actions.txt #0052-0054: returning keeps charge selection; correcting only amount settles without re-entering the date/reference.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0038-0040, artifacts/windows-ui-20261204-192521/actions.txt #0144: repeat posting leaves one charge; impossible date remains highlighted and cannot silently reuse an old date.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0041, artifacts/windows-ui-20261204-192521/actions.txt #0054: completion reports receipt amount/date, member/period and remaining or settled balance.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0051, artifacts/windows-ui-20261204-192640/actions.txt #0054-0055: receipt warns corrections/reversals are unavailable; cancelling an edited form asks before discard.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0037, artifacts/windows-ui-20261204-192521/actions.txt #0051: preview, posting and receipt wording distinguish their different effects; dates and INR are explicit.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "E",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0144, artifacts/windows-ui-20261204-192521/actions.txt #0051: errors name invalid date or excess payment and preserve the fields needed to correct it.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0094-0095, artifacts/windows-ui-20261204-192640/actions.txt #0115: Loans provides Record disbursed loan, details and ledger commands.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0096-0108, artifacts/windows-ui-20261204-192640/actions.txt #0129-0140: operator copies approved terms, saves the register record, then administrator enables eligible calculation policy.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0123, artifacts/windows-ui-20261204-192640/actions.txt #0139: loan form names member; ledger heading names loan reference, member ID and name.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0123: saved-term warning and entered principal/rate/disbursement/frequency summary sit above Save.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0116: original principal is explicitly original, with separate repayment and interest-posting frequency and unconfigured rules.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101/actions.txt #0159-0171: duplicate reference and impossible optional installment date retain approved terms; reference/date corrections work in the same form.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0109-0115: member-name search returns the loan and keeps selection for opening details.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0122-0126: duplicate reference is rejected; artifacts/windows-ui-20261204-193101/actions.txt #0170-0173: impossible installment date blocks save and staff cannot enable loan calculations.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0106-0108, artifacts/windows-ui-20261204-192521/actions.txt #0098: saved terms appear in the register and returning retains the loan selection.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0129-0134: Escape offers discard; No retains the draft and later Cancel/Yes discards it.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "F",
+    "criterion": 11,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0123: the warning says saved terms cannot be edited 'in this increment'.",
+    "obstacle": "The loan entry warning says saved terms cannot be edited 'in this increment'. Staff cannot tell what an increment means or whether editing is expected later.",
+    "improvement": "Say 'Saved loan terms cannot be edited. Check the approved agreement before saving.'"
+  },
+  {
+    "workflow": "F",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0010: empty loans explains creating a member; artifacts/windows-ui-20261204-193101/actions.txt #0173: staff sees why the eligible loan cannot accept payments and that an administrator must enable policy.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0141, artifacts/windows-ui-20261204-192521/actions.txt #0082-0083: Record loan payment opens a named receipt form from the ledger.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0142-0159: late, partial and arrears-plus-extra receipts use the same receipt workflow.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0083, artifacts/windows-ui-20261204-192640/actions.txt #0170: receipt heading repeats loan/member, with the last closed month immediately below.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0083: before saving, the form explains oldest installment, interest first, excess principal and automatic earlier-month posting.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0154.txt, artifacts/windows-ui-20261204-192640/actions.txt #0165.txt: actual ledger text separates principal, posted interest and overdue installments and states overdue is part of debt.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0088-0091: excessive total leaves date/reference intact and permits amount-only correction.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0146-0159: repeated receipts stay in the selected ledger; only the receipt fields are entered again.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0167-0170, artifacts/windows-ui-20261204-192521/actions.txt #0088-0091: closed-month and excessive-total receipts are rejected without losing entered fields.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101/actions.txt #0093: full-window capture shows zero principal/interest/overdue after settlement and payment completion names date, amount and principal allocation.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0170-0172, artifacts/windows-ui-20261204-192521/actions.txt #0083: backdated rejection preserves form; warning explains lack of corrections/reversals before saving.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0083, artifacts/windows-ui-20261204-192640/actions.txt #0170: receipt date, payment INR, receipt reference and closed-month wording match loan operations.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "G",
+    "criterion": 12,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0089: zero-rate overpayment reports excess principal and due interest, then instructs posting unposted interest before final settlement.",
+    "obstacle": "SETTLE-1 is a zero-rate loan. Its excess-payment error tells staff to post unposted interest before final settlement even though interest cannot explain the INR 1 excess.",
+    "improvement": "When no interest remains, state the maximum payable amount and ask staff to reduce the receipt. Show the unposted-interest instruction only when it applies."
+  },
+  {
+    "workflow": "H",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0160-0162: Post monthly interest is a named ledger command with a dedicated close-through date.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 2,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0145-0162: earlier months are posted by receipts, then March is closed explicitly.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0162: close dialog names monthly-1 and 0012 Asha, and states interest already closed through February.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0162: instructions require all receipts first and explain that selected and earlier months close.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 5,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0165.txt: April balance text shows principal 81,914.86, posted interest 899.78 and overdue installments 5,000 separately.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 6,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0161-0162: Close through month end has a single date field and explicit Post interest action.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 7,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0160-0165: one close-through date posts the month and refreshes ledger without reselecting loan.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0162, artifacts/windows-ui-20261204-192640/actions.txt #0170: irreversible close warning precedes posting, and later closed-month receipt is rejected.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 9,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0165.txt: completion states closed through 31 March, balances include posting and next installment appears from its due date.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 10,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0162: Cancel is available before posting and reopening/reversal limits are explained.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0162, artifacts/windows-ui-20261204-192640/actions.txt #0165.txt: close month, posted interest, next installment and balance date have distinct meanings.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "H",
+    "criterion": 12,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-193101/actions.txt #0096: settled zero-rate loan says no remaining debt; artifacts/windows-ui-20261204-193101/actions.txt #0173: staff sees the reason payments and interest posting are unavailable on an unconfigured loan.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 1,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0113, artifacts/windows-ui-20261204-192640/actions.txt #0199: Backup and export tab names Back up now, Export all to Excel and Restore a backup.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 2,
+    "score": 6,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0196-0202: initial backup/export complete through native dialogs. artifacts/windows-ui-20261204-192640/actions.txt #0203-0206 and artifacts/windows-ui-20261204-193445/actions.txt #0009-0011: existing-name warning interrupts retry and renamed backup never completes.",
+    "obstacle": "The initial backup completes, but the existing-name recovery sequence does not reach a successful save after the warning.",
+    "improvement": "Return directly to an editable filename after rejection, preserve the folder and verify saving under a new name in the same dialog."
+  },
+  {
+    "workflow": "I",
+    "criterion": 3,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0199: society remains visible and last backup includes timestamp and exact file destination.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 4,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0199: backup includes accounts/settings; Excel is for reading/sharing; restore replaces ledger and uses restored accounts.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 5,
+    "score": null,
+    "evidence": "N/A: backup/export screen distinguishes file purposes but does not present financial balances.",
+    "obstacle": "N/A: backup/export screen distinguishes file purposes but does not present financial balances.",
+    "improvement": "N/A."
+  },
+  {
+    "workflow": "I",
+    "criterion": 6,
+    "score": 6,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0198/0201 PNGs: native fields and formats are familiar. artifacts/windows-ui-20261204-193445/actions.txt #0011 and failure.png: after existing-name rejection, the old path remains selected; files-retry.log times out before filename entry completes.",
+    "obstacle": "After the duplicate-path warning, the retry retains the old path and cannot complete filename entry in the observed run.",
+    "improvement": "Give the filename edit reliable focus after rejection and verify keyboard replacement and mouse entry both save a new file."
+  },
+  {
+    "workflow": "I",
+    "criterion": 7,
+    "score": 7,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0199-0202: initial backup/export are direct. artifacts/windows-ui-20261204-192640/actions.txt #0203-0206 and artifacts/windows-ui-20261204-193445/actions.txt #0009-0011: repeating backup to the same destination adds warning/OK cycles without completed renamed save.",
+    "obstacle": "A repeated backup enters warning/OK cycles and still does not complete a renamed save.",
+    "improvement": "Keep duplicate-filename correction within one editable save dialog and suggest a unique backup name."
+  },
+  {
+    "workflow": "I",
+    "criterion": 8,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0203-0206: attempted existing filename produces Choose a new filename before any replacement.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 9,
+    "score": 8,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0199/0202: successful initial backup/export show exact paths. artifacts/windows-ui-20261204-193445/actions.txt #0011 and files-retry.log: attempted recovery produces no new backup completion.",
+    "obstacle": "Initial backup/export completion is clear, but the failed filename retry gives no completed new-file result.",
+    "improvement": "After a renamed save, update last-backup time and path; after cancellation, state that no backup was created."
+  },
+  {
+    "workflow": "I",
+    "criterion": 10,
+    "score": 5,
+    "evidence": "artifacts/windows-ui-20261204-192640/actions.txt #0199: restore replacement/sign-out/safety-copy guidance is visible. artifacts/windows-ui-20261204-192640/actions.txt #0203-0206 and artifacts/windows-ui-20261204-193445/actions.txt #0009-0011: recovery from existing filename does not complete; restore and cancellation actions were not reached.",
+    "obstacle": "Existing-name recovery remains unsuccessful in both captured attempts. Backup cancellation, restore cancellation, valid restore and corrupt restore were not reached.",
+    "improvement": "Fix and replay rename recovery, then verify cancel leaves the current ledger unchanged and restore confirms the retained safety copy."
+  },
+  {
+    "workflow": "I",
+    "criterion": 11,
+    "score": 9,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0113, artifacts/windows-ui-20261204-192640/actions.txt #0199: complete backup, Excel export and restore are named according to their purpose.",
+    "obstacle": "No material obstacle in the observed actions for this criterion.",
+    "improvement": "None required by the observed evidence."
+  },
+  {
+    "workflow": "I",
+    "criterion": 12,
+    "score": 6,
+    "evidence": "artifacts/windows-ui-20261204-192521/actions.txt #0113: staff restore restriction gives next step. artifacts/windows-ui-20261204-192640/actions.txt #0206: existing filename gives rename guidance; artifacts/windows-ui-20261204-193445/actions.txt #0011 and files-retry.log: the guided correction remains unsuccessful. Corrupt and startup-damage recovery not tested.",
+    "obstacle": "The filename exception gives sensible text but its correction does not complete. Corrupt restore and damaged-database startup recovery remain untested.",
+    "improvement": "Complete the stated rename path and record separate corrupt-restore and startup-recovery journeys with their next-step guidance."
+  }
+]
