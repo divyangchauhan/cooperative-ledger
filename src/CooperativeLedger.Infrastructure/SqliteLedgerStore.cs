@@ -7,7 +7,7 @@ namespace CooperativeLedger.Infrastructure;
 
 public sealed partial class SqliteLedgerStore : ILedgerStore
 {
-    public const int SchemaVersion = 2;
+    public const int SchemaVersion = 4;
     private const int ApplicationId = 0x434C4447;
     private readonly string databasePath;
 
@@ -22,16 +22,17 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
         if (!existed) CreateDatabase();
         using var db = Open();
         Validate(db, requireSetup: false, allowLegacy: true);
-        if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) == 1)
+        var version = Convert.ToInt64(Scalar(db, "PRAGMA user_version"));
+        if (version < SchemaVersion)
         {
             if (existed)
             {
                 var folder = Path.Combine(Path.GetDirectoryName(this.databasePath)!, "BeforeUpgrade");
                 Directory.CreateDirectory(folder);
-                using var copy = OpenFile(Path.Combine(folder, $"schema-1-{Guid.NewGuid():N}.sqlite"), SqliteOpenMode.ReadWriteCreate);
+                using var copy = OpenFile(Path.Combine(folder, $"schema-{version}-{Guid.NewGuid():N}.sqlite"), SqliteOpenMode.ReadWriteCreate);
                 db.BackupDatabase(copy);
             }
-            Upgrade(db);
+            UpgradeToCurrent(db);
         }
         Validate(db, requireSetup: false);
     }
@@ -229,7 +230,7 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
                 Validate(candidate, requireSetup: true, allowLegacy: true);
                 using var target = OpenFile(staged, SqliteOpenMode.ReadWriteCreate);
                 candidate.BackupDatabase(target);
-                if (Convert.ToInt64(Scalar(target, "PRAGMA user_version")) == 1) Upgrade(target);
+                UpgradeToCurrent(target);
                 Validate(target, requireSetup: true);
             }
             var safetyFolder = Path.Combine(Path.GetDirectoryName(databasePath)!, "BeforeRestore");
@@ -256,8 +257,10 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
         using (var reader = command.ExecuteReader())
             while (reader.Read()) history.Add(new(Guid.Parse(reader.GetString(0)), ParseTime(reader.GetString(1)), reader.GetString(2), reader.GetString(3), reader.GetString(4)));
         var fees = ReadFees(db, transaction); var assessments = ReadAssessments(db, transaction); var payments = ReadPayments(db, transaction);
+        var loans = ReadLoans(db, transaction);
+        var loanEntries = ReadLoanEntries(db, transaction);
         transaction.Commit();
-        return new(name, now, members, staff, history, fees, assessments, payments);
+        return new(name, now, members, staff, history, fees, assessments, payments, loans, loanEntries);
     }
 
     private static void Validate(SqliteConnection db, bool requireSetup, bool allowLegacy = false)
@@ -267,7 +270,7 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
             if (Convert.ToInt64(Scalar(db, "PRAGMA application_id")) != ApplicationId)
                 throw new LedgerException("This is not a Cooperative Ledger database.");
             var version = Convert.ToInt64(Scalar(db, "PRAGMA user_version"));
-            if (version != SchemaVersion && !(allowLegacy && version == 1))
+            if (version != SchemaVersion && !(allowLegacy && version is 1 or 2 or 3))
                 throw new LedgerException("This database uses an unsupported version. Use the matching application version.");
             if (Scalar(db, "PRAGMA integrity_check") as string != "ok") throw new LedgerException("The database failed its integrity check.");
             using (var command = Command(db, "PRAGMA foreign_key_check"))
@@ -284,7 +287,9 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
             if (staff.Any(s => string.IsNullOrWhiteSpace(s.Username) || !Enum.IsDefined(s.Role))) throw new LedgerException("This database contains an invalid staff account.");
             var members = ReadMembers(db);
             if (members.Any(m => string.IsNullOrWhiteSpace(m.MemberId) || string.IsNullOrWhiteSpace(m.FullName) || m.Revision < 1)) throw new LedgerException("This database contains an invalid member record.");
-            if (version == SchemaVersion) ValidateDues(db);
+            if (version >= 2) ValidateDues(db);
+            if (version >= 3) ValidateLoans(db);
+            if (version >= 4) ValidateLoanEntries(db);
             using (var history = Command(db, "SELECT id,recorded_at,actor,action,details FROM history"))
             using (var reader = history.ExecuteReader())
                 while (reader.Read())
@@ -296,7 +301,7 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
             using var shape = Command(db, "SELECT s.password_hash,s.username_key,m.member_key,h.id,h.recorded_at,h.actor,h.action,h.details FROM staff s LEFT JOIN members m ON 0 LEFT JOIN history h ON 0 LIMIT 1");
             using var ignored = shape.ExecuteReader();
         }
-        catch (Exception e) when (e is SqliteException or FormatException or ArgumentException or InvalidCastException)
+        catch (Exception e) when (e is SqliteException or FormatException or ArgumentException or InvalidCastException or OverflowException)
         {
             throw new LedgerException("This database is damaged or does not match the supported ledger format.");
         }

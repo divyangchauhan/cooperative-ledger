@@ -27,6 +27,11 @@ public interface ILedgerStore
     IReadOnlyList<DuesPayment> GetPayments();
     DuesAssessment PostAssessment(DuesAssessment assessment, AuditEntry audit);
     DuesPayment PostPayment(DuesPayment payment, AuditEntry audit);
+    IReadOnlyList<LoanRecord> GetLoans();
+    LoanRecord AddLoan(LoanRecord loan, AuditEntry audit);
+    void EnableLoanCalculations(Guid loanId, AuditEntry audit);
+    IReadOnlyList<LoanEntry> GetLoanEntries(Guid loanId);
+    void AppendLoanEntries(Guid loanId, int expectedCount, IReadOnlyList<LoanEntry> entries, AuditEntry audit);
 }
 
 public interface ILedgerExporter

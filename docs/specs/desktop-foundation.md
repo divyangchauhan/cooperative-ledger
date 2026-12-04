@@ -18,7 +18,7 @@ Membership billing is implemented in the [membership increment](membership-dues.
 
 Loans record approved disbursements with fixed approved annual rates, daily closing principal interest, monthly default interest posting independent of monthly/yearly repayments, and versioned calculation rules. Keep partial installments open, distinguish principal outstanding from overdue installments, and record late fees separately. Disable fortnightly repayment. Extra-payment allocations and term shortening require approved policy. No pre-save principal/interest preview is required.
 
-Obtain an approved worked loan example covering day count, rounding, late payments, unpaid interest, partial payments and extra principal. Use independently specified expected results for calculation tests.
+The owner approved the [monthly loan policy and worked example](loan-calculation-proposal.md) on 4 December 2026. It resolves monthly day count, rounding, late/partial payments, unpaid interest and extra principal. Calculation tests use independent literal expected amounts. Yearly interest due dates, fees, reversals and custom first-due-date arrangements remain unresolved.
 
 Excel migration is a controlled script, not an in-app upload. Obtain an anonymized workbook to confirm fields and stable source IDs. Import all available history with previews, exact-match skips, conflicts and repeat-run idempotency. Reconcile member dues and loan balances.
 

@@ -100,7 +100,7 @@ public sealed class MembershipPersistenceTests : IDisposable
         using (var db = new SqliteConnection($"Data Source={Database};Pooling=False"))
         {
             db.Open(); using var cmd = db.CreateCommand(); cmd.CommandText = """
-                DROP TABLE dues_payments; DROP TABLE dues_assessments; DROP TABLE fee_policies;
+                DROP TABLE loan_entries; DROP TABLE loans; DROP TABLE dues_payments; DROP TABLE dues_assessments; DROP TABLE fee_policies;
                 ALTER TABLE members DROP COLUMN membership_start; ALTER TABLE members DROP COLUMN membership_end;
                 ALTER TABLE members DROP COLUMN frequency; ALTER TABLE members DROP COLUMN billing_basis;
                 PRAGMA user_version=1;

@@ -1,0 +1,79 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using CooperativeLedger.Application;
+using CooperativeLedger.Domain;
+
+namespace CooperativeLedger.Desktop;
+
+public partial class MemberDetailsWindow : Window
+{
+    private readonly LedgerApplication ledger;
+    private readonly Guid session;
+    private readonly Guid memberId;
+    public bool OpenDuesRequested { get; private set; }
+    public DuesHistoryRow? SelectedDuesPeriod { get; private set; }
+    public DateOnly BalanceDate => LedgerForm.Required(DetailsDate);
+    public MemberDetailsWindow(LedgerApplication ledger, Guid session, Guid memberId)
+    {
+        this.ledger = ledger; this.session = session; this.memberId = memberId; InitializeComponent();
+        DetailsDate.SelectedDate = DateTime.Today; Refresh();
+    }
+    private void Refresh()
+    {
+        try
+        {
+            var details = ledger.GetMemberDetails(session, memberId, BalanceDate); var member = details.Member;
+            DetailsHeading.Text = $"{member.MemberId} · {member.FullName}";
+            DetailsMembership.Text = $"Joined {member.JoiningDate:dd MMM yyyy}. Membership {member.Terms.StartDate:dd MMM yyyy} to {(member.Terms.EndDate is {} end ? end.ToString("dd MMM yyyy") : "no end date")}. {member.Terms.Frequency}, {member.Terms.Basis} billing.";
+            var totals = details.DuesSummary;
+            DetailsDuesSummary.Text = $"Membership dues: assessed INR {totals.Assessed:N2} · paid INR {totals.Paid:N2} · outstanding INR {totals.Outstanding:N2} · overdue INR {totals.Overdue:N2}\n{totals.PendingCount} unpaid posted periods, {totals.OverdueCount} overdue.";
+            DetailsUnposted.Text = $"{totals.UnpostedCount} unposted periods; {totals.MissingFeeCount} need a fee policy. Unposted charges are estimates and are excluded from balances.";
+            MemberDuesGrid.ItemsSource = details.Dues.Reverse().ToArray();
+            var selectedId = (MemberLoansGrid.SelectedItem as MemberLoanDetails)?.Item.Loan.Id;
+            MemberLoansGrid.ItemsSource = details.Loans;
+            MemberLoansGrid.SelectedItem = details.Loans.FirstOrDefault(l => l.Item.Loan.Id == selectedId) ?? details.Loans.FirstOrDefault();
+            var calculated = details.Loans.Where(l => l.Balances is not null).ToArray();
+            DetailsLoanSummary.Text = details.Loans.Count == 0 ? "No loans recorded for this member as of this date."
+                : calculated.Length == 0 ? $"{details.Loans.Count} loans. Balances are not calculated until their calculation policy is enabled."
+                : $"{details.Loans.Count} loans. Calculated balances: principal INR {calculated.Sum(l => l.Principal):N2} · posted interest INR {calculated.Sum(l => l.PostedInterest):N2} · overdue INR {calculated.Sum(l => l.Overdue):N2}. {details.Loans.Count - calculated.Length} loans not calculated.";
+            MemberLoansHint.Text = details.Loans.Count == 0 ? "No loans recorded for this member as of this date." : "Balances use posted records. Unposted interest is excluded. Blank balances mean calculations are not enabled.";
+            DetailsStatus.Text = "Select a period or loan to open its ledger.";
+        }
+        catch (Exception e)
+        {
+            MemberDuesGrid.ItemsSource = MemberLoansGrid.ItemsSource = null;
+            DetailsDuesSummary.Text = DetailsLoanSummary.Text = DetailsUnposted.Text = ""; DetailsStatus.Text = e.Message;
+        }
+    }
+    private void Refresh_Click(object sender, RoutedEventArgs e) => Refresh();
+    private void Dues_Click(object sender, RoutedEventArgs e)
+    {
+        SelectedDuesPeriod = MemberDuesGrid.SelectedItem as DuesHistoryRow;
+        if (SelectedDuesPeriod?.Issue == UnpostedDuesIssue.OverlappingCharge) { DetailsStatus.Text = "Review the overlapping membership dates before opening this period."; return; }
+        try { _ = BalanceDate; OpenDuesRequested = true; DialogResult = true; }
+        catch (LedgerException error) { DetailsStatus.Text = error.Message; }
+    }
+    private void Loan_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (MemberLoanTerms is null) return;
+        OpenMemberLoan.IsEnabled = MemberLoansGrid.SelectedItem is MemberLoanDetails;
+        if (MemberLoansGrid.SelectedItem is not MemberLoanDetails selected) { MemberLoanTerms.Text = ""; return; }
+        var loan = selected.Item.Loan;
+        MemberLoanTerms.Text = $"Approved {loan.ApprovedOn:dd MMM yyyy} · Disbursed {loan.DisbursedOn:dd MMM yyyy} · Repayment {loan.RepaymentFrequency} · Interest posting {loan.InterestPostingFrequency}\n"
+            + (loan.FirstInstallmentOn is {} first ? $"First installment {first:dd MMM yyyy}, agreed INR {loan.AgreedInstallment:N2}. " : "Agreed installment not recorded. ")
+            + $"Calculation rules: {loan.CalculationStatus}.\n{loan.Notes}";
+    }
+    private void Loan_Click(object sender, RoutedEventArgs e) => OpenLoan();
+    private void Loan_DoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject source && ItemsControl.ContainerFromElement(MemberLoansGrid, source) is DataGridRow { Item: MemberLoanDetails })
+        { e.Handled = true; OpenLoan(); }
+    }
+    private void OpenLoan()
+    {
+        if (MemberLoansGrid.SelectedItem is not MemberLoanDetails selected) return;
+        try { new LoanLedgerWindow(ledger, session, selected.Item, BalanceDate) { Owner = this }.ShowDialog(); Refresh(); }
+        catch (LedgerException error) { DetailsStatus.Text = error.Message; }
+    }
+}
