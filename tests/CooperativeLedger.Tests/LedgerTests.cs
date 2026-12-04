@@ -211,7 +211,7 @@ public sealed class LedgerTests : IDisposable
         var export = Path.Combine(folder, "all.xlsx"); app.ExportExcel(admin, export);
         using var zip = ZipFile.OpenRead(export);
         var sheets = zip.Entries.Where(e => e.FullName.StartsWith("xl/worksheets/sheet", StringComparison.Ordinal) && e.FullName.EndsWith(".xml", StringComparison.Ordinal)).ToArray();
-        Assert.Equal(4, sheets.Length);
+        Assert.Equal(7, sheets.Length);
         XNamespace ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
         var xml = string.Join("\n", zip.Entries.Where(e => e.FullName.EndsWith(".xml", StringComparison.Ordinal)).Select(e => { using var r = new StreamReader(e.Open()); return r.ReadToEnd(); }));
         Assert.Contains("000012", xml); Assert.Contains("2020-02-29", xml); Assert.Contains("Asha Shah", xml);

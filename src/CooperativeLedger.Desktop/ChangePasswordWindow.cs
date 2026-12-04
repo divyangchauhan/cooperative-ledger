@@ -19,6 +19,7 @@ public sealed class ChangePasswordWindow : Window
         foreach (var (label, field) in new[] { ("Current password", current), ("New password", next), ("Confirm new password", confirm) })
         {
             field.MaxLength = 256;
+            System.Windows.Automation.AutomationProperties.SetName(field, label);
             panel.Children.Add(new Label { Content = label, Target = field }); panel.Children.Add(field);
         }
         var error = new TextBlock { Margin = new Thickness(0,12,0,12), Text = "Use at least 8 characters. You will sign in again afterwards." };

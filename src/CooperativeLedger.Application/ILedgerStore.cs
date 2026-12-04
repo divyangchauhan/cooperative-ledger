@@ -21,6 +21,12 @@ public interface ILedgerStore
     BackupReceipt Backup(string destination, DateTimeOffset now);
     RestoreReceipt Restore(string source);
     ExportSnapshot ReadExport(DateTimeOffset now);
+    IReadOnlyList<FeePolicy> GetFeePolicies();
+    void AddFeePolicy(FeePolicy policy, AuditEntry audit);
+    IReadOnlyList<DuesAssessment> GetAssessments();
+    IReadOnlyList<DuesPayment> GetPayments();
+    DuesAssessment PostAssessment(DuesAssessment assessment, AuditEntry audit);
+    DuesPayment PostPayment(DuesPayment payment, AuditEntry audit);
 }
 
 public interface ILedgerExporter

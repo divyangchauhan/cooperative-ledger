@@ -1,0 +1,37 @@
+<UserControl x:Class="CooperativeLedger.Desktop.DuesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+  <StackPanel>
+   <StackPanel.Resources><Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}"><Setter Property="Padding" Value="0,0,0,4" /></Style></StackPanel.Resources>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="180" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,14,0"><Label Content="Member" /><ComboBox x:Name="MemberChoice" AutomationProperties.Name="Dues member" DisplayMemberPath="Label" Padding="6" MinHeight="34" SelectionChanged="Choice_Changed" /></StackPanel>
+    <StackPanel Grid.Column="1" Margin="0,0,14,0"><Label Content="Date in billing period" /><DatePicker x:Name="PeriodDate" AutomationProperties.Name="Date in billing period" SelectedDateChanged="Period_Changed" /></StackPanel>
+    <Button Grid.Column="2" Content="Membership dates" Click="Membership_Click" VerticalAlignment="Bottom" Margin="0" />
+   </Grid>
+   <TextBlock x:Name="TermsText" TextWrapping="Wrap" FontSize="13" Margin="0,6,0,8" Foreground="{StaticResource Muted}" />
+  </StackPanel>
+  <StackPanel Grid.Row="1" Margin="0,0,0,14">
+   <TextBlock x:Name="FeeNotice" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,8" />
+   <StackPanel Orientation="Horizontal"><Button x:Name="CalculateButton" Content="Calculate charge" Click="Calculate_Click" /><Button x:Name="PostButton" Content="Post charge" Style="{StaticResource Primary}" Click="Post_Click" /><Button Content="Year and past dues" Click="History_Click" /><Button x:Name="FeeButton" Content="Add fee policy" Click="Fees_Click"><Button.ToolTip><TextBlock x:Name="FeeSummary" MaxWidth="400" /></Button.ToolTip></Button></StackPanel>
+   <TextBlock x:Name="QuoteText" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,8,0,0" />
+  </StackPanel>
+   <DataGrid x:Name="DuesGrid" Grid.Row="2" AutomationProperties.Name="Dues balances" RowHeight="34" FontSize="13" ToolTip="All amounts are in INR.">
+    <DataGrid.Resources><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="NoWrap" /></Style></DataGrid.Resources>
+    <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"><Setter Property="Padding" Value="8" /></Style></DataGrid.ColumnHeaderStyle>
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Member ID" Binding="{Binding MemberId}" Width="90" />
+     <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="*" MinWidth="235" />
+     <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=dd MMM yyyy}" Width="110" />
+     <DataGridTextColumn Header="Assessed" Binding="{Binding Assessed, StringFormat=N2}" Width="85" />
+     <DataGridTextColumn Header="Paid" Binding="{Binding Paid, StringFormat=N2}" Width="85" />
+     <DataGridTextColumn Header="Outstanding" Binding="{Binding Outstanding, StringFormat=N2}" Width="105" />
+     <DataGridTextColumn Header="Overdue" Binding="{Binding Overdue, StringFormat=N2}" Width="85" />
+    </DataGrid.Columns>
+   </DataGrid>
+  <StackPanel Grid.Row="3" Margin="0,14,0,0">
+   <DockPanel><Button Content="Record payment" DockPanel.Dock="Left" Click="Payment_Click" /><Button Content="Refresh balances" DockPanel.Dock="Right" Click="Refresh_Click" Margin="12,0,0,0" /><DatePicker x:Name="BalanceDate" DockPanel.Dock="Right" Width="155" AutomationProperties.Name="Balances as of" /><TextBlock Text="INR balances as of" TextAlignment="Right" Margin="8,0,12,0" VerticalAlignment="Center" /></DockPanel>
+   <TextBlock x:Name="DuesStatus" Text="Select a member and billing period." AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,10,0,0" />
+  </StackPanel>
+ </Grid>
+</UserControl>

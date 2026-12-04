@@ -13,4 +13,4 @@ Use local administrator and staff accounts with salted password hashes. The admi
 
 Store data under the current Windows user's local application data directory, outside the installation. Application staff accounts share that Windows profile in this increment. Separate Windows profiles and remote clients require a later machine-wide storage decision.
 
-Target Windows 10 and 11. Record tested editions and builds; Microsoft runtime support and observed compatibility are different claims. Windows 7 is outside this release because .NET 10 does not support it. Ship the runtime with offline Windows distributions. Preserve existing design colors and Arial/Georgia typography as WPF resources.
+Target Windows 10 and 11 on x86 and x64 computers. Record tested editions and builds; Microsoft runtime support and observed compatibility are different claims. Windows 7 remains a desired compatibility target but requires a separate framework decision because .NET 10 cannot run there. Ship the runtime with offline Windows distributions. Preserve existing design colors and Arial/Georgia typography as WPF resources.

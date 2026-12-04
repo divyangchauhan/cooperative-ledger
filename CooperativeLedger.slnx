@@ -8,5 +8,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/CooperativeLedger.Desktop.Smoke/CooperativeLedger.Desktop.Smoke.csproj" />
     <Project Path="tests/CooperativeLedger.Tests/CooperativeLedger.Tests.csproj" />
+    <Project Path="tests/CooperativeLedger.WindowsUi/CooperativeLedger.WindowsUi.csproj" />
   </Folder>
 </Solution>

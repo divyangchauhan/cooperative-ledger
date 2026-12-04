@@ -5,9 +5,9 @@ using Microsoft.Data.Sqlite;
 
 namespace CooperativeLedger.Infrastructure;
 
-public sealed class SqliteLedgerStore : ILedgerStore
+public sealed partial class SqliteLedgerStore : ILedgerStore
 {
-    public const int SchemaVersion = 1;
+    public const int SchemaVersion = 2;
     private const int ApplicationId = 0x434C4447;
     private readonly string databasePath;
 
@@ -18,8 +18,21 @@ public sealed class SqliteLedgerStore : ILedgerStore
         this.databasePath = Path.GetFullPath(databasePath);
         Directory.CreateDirectory(Path.GetDirectoryName(this.databasePath)!);
         if (!initialize) return;
-        if (!File.Exists(this.databasePath)) CreateDatabase();
+        var existed = File.Exists(this.databasePath);
+        if (!existed) CreateDatabase();
         using var db = Open();
+        Validate(db, requireSetup: false, allowLegacy: true);
+        if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) == 1)
+        {
+            if (existed)
+            {
+                var folder = Path.Combine(Path.GetDirectoryName(this.databasePath)!, "BeforeUpgrade");
+                Directory.CreateDirectory(folder);
+                using var copy = OpenFile(Path.Combine(folder, $"schema-1-{Guid.NewGuid():N}.sqlite"), SqliteOpenMode.ReadWriteCreate);
+                db.BackupDatabase(copy);
+            }
+            Upgrade(db);
+        }
         Validate(db, requireSetup: false);
     }
 
@@ -47,7 +60,7 @@ public sealed class SqliteLedgerStore : ILedgerStore
         command.Transaction = transaction;
         command.CommandText = $"""
             PRAGMA application_id = {ApplicationId};
-            PRAGMA user_version = {SchemaVersion};
+            PRAGMA user_version = 1;
             CREATE TABLE society (
                 id INTEGER PRIMARY KEY CHECK (id=1), name TEXT NOT NULL,
                 last_backup_path TEXT, last_backup_at TEXT);
@@ -142,11 +155,18 @@ public sealed class SqliteLedgerStore : ILedgerStore
     public IReadOnlyList<Member> GetMembers() { using var db = Open(); return ReadMembers(db); }
     private static List<Member> ReadMembers(SqliteConnection db, SqliteTransaction? transaction = null)
     {
-        using var command = Command(db, "SELECT id,member_id,full_name,joining_date,revision FROM members ORDER BY member_key", transaction);
+        using var version = Command(db, "PRAGMA user_version", transaction);
+        var legacy = Convert.ToInt64(version.ExecuteScalar()) == 1;
+        using var command = Command(db, "SELECT id,member_id,full_name,joining_date,revision" + (legacy ? "" : ",membership_start,membership_end,frequency,billing_basis") + " FROM members ORDER BY member_key", transaction);
         using var reader = command.ExecuteReader();
         var result = new List<Member>();
-        while (reader.Read()) result.Add(new(Guid.Parse(reader.GetString(0)), reader.GetString(1), reader.GetString(2),
-            DateOnly.ParseExact(reader.GetString(3), "yyyy-MM-dd", CultureInfo.InvariantCulture), reader.GetInt32(4)));
+        while (reader.Read())
+        {
+            var joined = ReadDate(reader.GetString(3));
+            var terms = legacy ? new MembershipTerms(joined, null, MembershipFrequency.Monthly, BillingBasis.Calendar)
+                : new(ReadDate(reader.GetString(5)), reader.IsDBNull(6) ? null : ReadDate(reader.GetString(6)), Enum.Parse<MembershipFrequency>(reader.GetString(7)), Enum.Parse<BillingBasis>(reader.GetString(8)));
+            result.Add(new(Guid.Parse(reader.GetString(0)), reader.GetString(1), reader.GetString(2), joined, reader.GetInt32(4), terms));
+        }
         return result;
     }
     public Member SaveMember(Member member, AuditEntry audit)
@@ -154,10 +174,12 @@ public sealed class SqliteLedgerStore : ILedgerStore
         Write((db, transaction) =>
         {
             var sql = member.Revision == 0
-                ? "INSERT INTO members VALUES($id,$number,$key,$name,$date,1)"
-                : "UPDATE members SET member_id=$number,member_key=$key,full_name=$name,joining_date=$date,revision=revision+1 WHERE id=$id AND revision=$revision";
+                ? "INSERT INTO members VALUES($id,$number,$key,$name,$date,1,$start,$end,$frequency,$basis)"
+                : "UPDATE members SET member_id=$number,member_key=$key,full_name=$name,joining_date=$date,revision=revision+1,membership_start=$start,membership_end=$end,frequency=$frequency,billing_basis=$basis WHERE id=$id AND revision=$revision";
             using var command = Command(db, sql, transaction, ("$id", member.Id.ToString()), ("$number", member.MemberId),
-                ("$key", Key(member.MemberId)), ("$name", member.FullName), ("$date", member.JoiningDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)), ("$revision", member.Revision));
+                ("$key", Key(member.MemberId)), ("$name", member.FullName), ("$date", Date(member.JoiningDate)), ("$revision", member.Revision),
+                ("$start", Date(member.Terms.StartDate)), ("$end", member.Terms.EndDate is { } end ? Date(end) : DBNull.Value),
+                ("$frequency", member.Terms.Frequency.ToString()), ("$basis", member.Terms.Basis.ToString()));
             try
             {
                 if (command.ExecuteNonQuery() != 1) throw new LedgerException("This member changed since you opened it. Refresh before editing again.");
@@ -204,9 +226,10 @@ public sealed class SqliteLedgerStore : ILedgerStore
         {
             using (var candidate = OpenFile(source, SqliteOpenMode.ReadOnly))
             {
-                Validate(candidate, requireSetup: true);
+                Validate(candidate, requireSetup: true, allowLegacy: true);
                 using var target = OpenFile(staged, SqliteOpenMode.ReadWriteCreate);
                 candidate.BackupDatabase(target);
+                if (Convert.ToInt64(Scalar(target, "PRAGMA user_version")) == 1) Upgrade(target);
                 Validate(target, requireSetup: true);
             }
             var safetyFolder = Path.Combine(Path.GetDirectoryName(databasePath)!, "BeforeRestore");
@@ -232,17 +255,19 @@ public sealed class SqliteLedgerStore : ILedgerStore
         using (var command = Command(db, "SELECT id,recorded_at,actor,action,details FROM history ORDER BY recorded_at,id", transaction))
         using (var reader = command.ExecuteReader())
             while (reader.Read()) history.Add(new(Guid.Parse(reader.GetString(0)), ParseTime(reader.GetString(1)), reader.GetString(2), reader.GetString(3), reader.GetString(4)));
+        var fees = ReadFees(db, transaction); var assessments = ReadAssessments(db, transaction); var payments = ReadPayments(db, transaction);
         transaction.Commit();
-        return new(name, now, members, staff, history);
+        return new(name, now, members, staff, history, fees, assessments, payments);
     }
 
-    private static void Validate(SqliteConnection db, bool requireSetup)
+    private static void Validate(SqliteConnection db, bool requireSetup, bool allowLegacy = false)
     {
         try
         {
             if (Convert.ToInt64(Scalar(db, "PRAGMA application_id")) != ApplicationId)
                 throw new LedgerException("This is not a Cooperative Ledger database.");
-            if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) != SchemaVersion)
+            var version = Convert.ToInt64(Scalar(db, "PRAGMA user_version"));
+            if (version != SchemaVersion && !(allowLegacy && version == 1))
                 throw new LedgerException("This database uses an unsupported version. Use the matching application version.");
             if (Scalar(db, "PRAGMA integrity_check") as string != "ok") throw new LedgerException("The database failed its integrity check.");
             using (var command = Command(db, "PRAGMA foreign_key_check"))
@@ -259,6 +284,7 @@ public sealed class SqliteLedgerStore : ILedgerStore
             if (staff.Any(s => string.IsNullOrWhiteSpace(s.Username) || !Enum.IsDefined(s.Role))) throw new LedgerException("This database contains an invalid staff account.");
             var members = ReadMembers(db);
             if (members.Any(m => string.IsNullOrWhiteSpace(m.MemberId) || string.IsNullOrWhiteSpace(m.FullName) || m.Revision < 1)) throw new LedgerException("This database contains an invalid member record.");
+            if (version == SchemaVersion) ValidateDues(db);
             using (var history = Command(db, "SELECT id,recorded_at,actor,action,details FROM history"))
             using (var reader = history.ExecuteReader())
                 while (reader.Read())
