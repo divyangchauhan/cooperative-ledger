@@ -41,6 +41,7 @@ public partial class MainWindow : Window
         PasswordInput.Clear(); ConfirmPasswordInput.Clear();
         StaffPasswordInput.Clear(); StaffConfirmInput.Clear();
         MembersGrid.ItemsSource = null; StaffGrid.ItemsSource = null;
+        DuesHost.Content = null;
         editing = null; MemberIdInput.Clear(); MemberNameInput.Clear();
         UsernameInput.Focus();
     }
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
             session = await Task.Run(() => { if (setup) ledger.Setup(name, username, password); return ledger.SignIn(username, password); });
             PasswordInput.Clear(); ConfirmPasswordInput.Clear();
             var account = ledger.CurrentAccount(session);
+            DuesHost.Content = new DuesView(ledger, session);
             SocietyHeading.Text = ledger.SocietyName;
             IdentityText.Text = $"{account.Username} · {account.Role}";
             AccessPanel.Visibility = Visibility.Collapsed;

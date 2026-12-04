@@ -66,7 +66,7 @@
       <Button Content="Back up now" Style="{StaticResource Primary}" HorizontalAlignment="Left" Click="Backup_Click" />
       <TextBlock x:Name="BackupStatus" Margin="0,16,0,28" />
       <TextBlock Text="Export all to Excel" FontFamily="Georgia" FontSize="23" Margin="0,0,0,12" />
-      <TextBlock Text="Export the society details, member register, staff directory and change history. Member IDs stay as text. Excel does not need to be installed." Style="{StaticResource Hint}" />
+      <TextBlock Text="Export society details, members, fee policies, dues, payments, staff and change history. Member IDs stay as text. Excel does not need to be installed." Style="{StaticResource Hint}" />
       <Button Content="Export all to Excel" HorizontalAlignment="Left" Click="Export_Click" />
       <TextBlock Text="Use a complete backup to restore the application. Excel exports are for reading and sharing your records." Style="{StaticResource Hint}" Margin="0,12,0,28" />
       <StackPanel x:Name="RestorePanel"><TextBlock Text="Restore a backup" FontFamily="Georgia" FontSize="23" Margin="0,0,0,12" /><TextBlock Text="Restore replaces the current ledger and signs everyone out. The current database is kept as a safety copy. Sign in afterwards using an account from the restored backup." Style="{StaticResource Hint}" /><Button Content="Choose backup to restore" HorizontalAlignment="Left" Click="Restore_Click" /></StackPanel>
@@ -89,6 +89,7 @@
       </StackPanel>
      </StackPanel></ScrollViewer>
     </TabItem>
+    <TabItem Header="Membership dues"><ContentControl x:Name="DuesHost" /></TabItem>
    </TabControl>
   </Grid>
   <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,0"><TextBlock x:Name="StatusText" Text="Ready." AutomationProperties.LiveSetting="Polite" /></Border>

@@ -14,7 +14,7 @@ Approved in conversation on 3 December 2026. Start in the fresh repository and l
 
 ## Following increments and unresolved inputs
 
-Membership supports monthly/yearly assessments and effective-dated society-wide fees. Preserve historical assessments/payments, partial balances and uniqueness per member/period. Confirm billing dates and late-fee rules before implementation.
+Membership billing is implemented in the [membership increment](membership-dues.md). The owner confirmed configurable calendar due days, anniversary due dates at period start, per-member calendar/anniversary billing and inclusive-day prorating. Late fees and a third partial-period option still need confirmation.
 
 Loans record approved disbursements with fixed approved annual rates, daily closing principal interest, monthly default interest posting independent of monthly/yearly repayments, and versioned calculation rules. Keep partial installments open, distinguish principal outstanding from overdue installments, and record late fees separately. Disable fortnightly repayment. Extra-payment allocations and term shortening require approved policy. No pre-save principal/interest preview is required.
 

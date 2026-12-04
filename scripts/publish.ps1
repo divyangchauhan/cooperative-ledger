@@ -1,5 +1,6 @@
-param([string]$DotNet = 'dotnet', [ValidateSet('win-x64','win-arm64')][string]$Runtime = 'win-x64')
+param([string]$DotNet = 'dotnet', [ValidateSet('win-x86','win-x64')][string]$Runtime = 'win-x64')
 $ErrorActionPreference = 'Stop'
+if ($env:OS -ne 'Windows_NT') { throw 'Build Cooperative Ledger distributions on Windows.' }
 Push-Location (Split-Path $PSScriptRoot -Parent)
 try {
     $output = Join-Path (Get-Location) "artifacts/portable/$Runtime"

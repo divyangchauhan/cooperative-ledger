@@ -3,7 +3,7 @@ using CooperativeLedger.Domain;
 
 namespace CooperativeLedger.Application;
 
-public sealed class LedgerApplication(ILedgerStore store, ILedgerExporter exporter, TimeProvider? clock = null)
+public sealed partial class LedgerApplication(ILedgerStore store, ILedgerExporter exporter, TimeProvider? clock = null)
 {
     private readonly object gate = new();
     private readonly Dictionary<Guid, Guid> sessions = [];
@@ -54,16 +54,18 @@ public sealed class LedgerApplication(ILedgerStore store, ILedgerExporter export
         }
     }
 
-    public Member SaveMember(Guid session, Guid? id, string memberId, string fullName, DateOnly joiningDate, int revision = 0)
+    public Member SaveMember(Guid session, Guid? id, string memberId, string fullName, DateOnly joiningDate, int revision = 0, MembershipTerms? membership = null)
     {
         lock (gate)
         {
             var actor = Authorize(session);
             memberId = Required(memberId, "Member ID", 80);
             fullName = Required(fullName, "Full name", 200);
-            var proposed = new Member(id ?? Guid.NewGuid(), memberId, fullName, joiningDate, revision);
             var previous = id is null ? null : store.GetMembers().SingleOrDefault(m => m.Id == id);
             if (id is not null && previous is null) throw new LedgerException("This member no longer exists. Refresh the register.");
+            var proposed = new Member(id ?? Guid.NewGuid(), memberId, fullName, joiningDate, revision,
+                membership ?? previous?.Membership ?? new(joiningDate, null, MembershipFrequency.Monthly, BillingBasis.Calendar));
+            ValidateMembership(proposed.Terms, joiningDate);
             return store.SaveMember(proposed, Audit(actor.Username, id is null ? "Member created" : "Member edited",
                 JsonSerializer.Serialize(new { Before = previous, After = proposed with { Revision = revision + 1 } })));
         }

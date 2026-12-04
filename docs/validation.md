@@ -1,35 +1,51 @@
-# Foundation validation
+# Windows validation
 
-Recorded 3 December 2026. All data used here was synthetic. Work remains uncommitted on `feature/native-desktop-foundation` in the fresh Windows repository. The old Ubuntu checkout and its services were not changed.
+Updated on 4 December 2026 using synthetic records. The test computer runs Windows 11 Home Single Language x64, build 26300, with .NET SDK 10.0.404. Both the x64 executable and the x86 executable ran on this computer. This does not establish compatibility with a 32-bit Windows installation or with Windows 10.
 
 ## Verified
 
-- Release solution build succeeded with zero warnings and errors using SDK 10.0.404.
-- All 23 application/persistence/export tests passed on Windows 11 Home Single Language x64, build 26300.
-- The same 23 tests passed on Ubuntu 24.04 ARM64 using SDK 10.0.404 in a separate temporary validation directory. They do not require WPF.
-- Twelve in-process WPF checks passed on Windows. They cover initial setup, member creation, duplicate-ID feedback, leading-zero editing, case-insensitive search, staff creation, invalid-login feedback, staff sign-in, restricted account/restore controls, persistence across sign-out, and Save/Cancel visibility at the minimum 980 by 660 window size.
-- Inspected WPF-rendered captures for setup, member editing, backup/export and account management. Fixed explanatory text wrapping and ensured the member fields and stationary footer fit the minimum window. These captures come from the running WPF visual tree, not an external desktop screenshot.
-- The published self-contained Windows x64 executable reached input idle, remained running, created a database in an isolated folder and held an exclusive folder lease. Its loaded `coreclr.dll` came from the distribution directory. This confirms bundled-runtime startup on this Windows machine.
-- Backups round-trip records, staff credentials and history. Tests cover restoration onto a fresh database, retention of the previous database, session invalidation, rejected corrupt/foreign/future-version/uninitialized backups, invalid historical timestamps and recovery when the live database cannot open.
-- Excel tests inspect the generated XLSX XML as well as workbook contents. They verify leading zeros, dates, historical values, absence of credential hashes/passwords and formulas, and complete row splitting with repeated headings.
+- The Release solution build passed with zero warnings and errors.
+- All 50 domain, application, SQLite and Excel tests passed. Financial expected results are literal amounts derived independently from the confirmed membership day-count rule. They cover leap years, inclusive dates, rounding, month-end anniversaries, effective fees, duplicate and overlapping charges, payment retries, partial balances and overpayment rejection. History tests cover a complete monthly year, several annual periods, earlier arrears, unposted/missing-fee periods, membership end dates, payment/date cutoffs and unchanged posted records after term edits.
+- Twenty-two in-process WPF interaction/layout checks passed. These cover setup, member editing/search, account permissions, sign-in, persistence, missing-fee guidance and pending-only history. The member Save/Cancel buttons and dues payment controls fit the minimum 980 by 660 window. History remains usable at 980 by 620. Rendered captures are under `artifacts/ui`.
+- The external Windows UI Automation driver passed 46 checks against each published architecture. It launched the actual executable in an isolated data folder and operated real controls, modal forms, native Save/Open dialogs and confirmation dialogs. History checks verified a whole monthly year, unpaid counts/totals, unposted months, opening a posted period for payment, and earlier arrears beside the yearly view.
+- The driver exercised administrator setup, duplicate member feedback, discarded edits, member search/edit, staff creation, administrator password reset, rejection of old credentials, own-password change, role restrictions, restart persistence and second-instance rejection.
+- Dues UI checks covered fee setup, prorated preview, duplicate posting, calendar due day 1, partial payment, rejected overpayment, per-member dates, anniversary due dates, yearly rates and preservation of earlier charges. The UI also hid fee administration from staff.
+- Backup/export UI checks saved actual files, rejected existing filenames, cancelled dialogs, rejected corrupt backups, cancelled restore, restored records and credentials, retained the previous database and recovered a corrupted live database at startup. Financial payments survived the restore.
+- Database tests also cover foreign/future-version/uninitialized backup rejection, invalid history, replacement-computer restoration into a fresh database, schema 1 upgrades with a safety copy, and restoring a schema 1 backup without changing that backup.
+- Excel tests inspect workbook values and XML. They verify seven record sheets, leading zeros, dates, linked assessments/payments, historical values, absence of credential hashes and formulas, and row splitting with repeated headings.
+- Inspected desktop screenshots and WPF captures. An initial dues layout left too little table space; the corrected layout passed the added minimum-window test.
 
-## Artifact
+The bundled Computer Use helper could not start. Its error was `failed to launch codex app-server: The system cannot find the path specified. (os error 3)`. The owner explicitly authorized local Windows UI Automation as the alternative. The driver lives in `tests/CooperativeLedger.WindowsUi` and uses synthetic credentials only. It closes its application process after verification.
 
-`artifacts/CooperativeLedger-0.1.0-win-x64.zip` is the portable distribution. Extract all files and run `CooperativeLedger.Desktop.exe`. It is 69,262,154 bytes.
+## Repeatable commands and evidence
 
-SHA-256: `E85E31FD21C9DB082C4189AF17DE4E65080CA59015B22A937B8350681198880A`
+```powershell
+.\scripts\build.ps1
+.\scripts\test.ps1
+.\scripts\publish.ps1 -Runtime win-x64
+.\scripts\publish.ps1 -Runtime win-x86
+dotnet run --project tests/CooperativeLedger.WindowsUi -c Release -- artifacts/portable/win-x64/CooperativeLedger.Desktop.exe
+dotnet run --project tests/CooperativeLedger.WindowsUi -c Release -- artifacts/portable/win-x86/CooperativeLedger.Desktop.exe
+```
 
-The unpacked application is also under `artifacts/portable/win-x64`. Artifacts, synthetic databases and rendered captures are ignored by Git.
+Run UI verification sequentially on an unlocked interactive desktop. Each run prints its `artifacts/windows-ui-*` evidence folder. History verification logs are `artifacts/dues-history/ui-x64.log` and `artifacts/dues-history/ui-x86.log`. Screenshots, test databases, logs and distributions are ignored by Git.
 
-## Remaining checks
+The missing-dues report came from a staff session with no fee policies. The previous screen hid fee setup behind an administrator-only button tooltip and showed a generic error only after calculation. The fix displays role-specific instructions and the required effective date before calculation, disables unconfigured charges and restores calculation after a covering policy exists. A regression test first failed on the missing staff guidance, then passed for absent fees, a future-only policy and a covering policy. The user's fee amounts and records were not changed.
 
-- Windows 10 compatibility, supported editions/builds and the society's actual hardware. The current development host is Windows 11 despite a legacy registry product-name value saying Windows 10.
-- Physical keyboard/focus navigation, screen-reader behavior, different display scales, native save/open dialogs and USB removal/failure during a backup.
-- Independent desktop inspection. Computer Use failed twice with `failed to launch codex app-server: The system cannot find the path specified. (os error 3)`. WPF interaction tests and rendered captures succeeded; they do not replace these manual checks.
-- A complete offline installation and upgrade rehearsal on a clean Windows machine. A portable build exists; a Windows installer and updater do not.
-- Full recovery on actual replacement hardware, backup retention practice and a copy kept outside the main computer. No backup schedule runs while the app is closed.
-- Windows ARM64 distribution validation.
-- Membership billing, loans, approved financial examples, workbook migration and statements. There are no financial calculations in this increment and no claims about printed page breaks or statement PDF output.
-- Linear tracking. No Linear integration was available, so the approved scope is recorded locally and no tickets were created or updated.
+## Portable distributions
 
-Application tests and WPF checks are repeatable through `scripts/test.ps1`. The portable startup check used an isolated data directory and stopped its own test process afterwards. No real operator accounts were created.
+Extract the entire ZIP and run `CooperativeLedger.Desktop.exe`. The .NET runtime is included. These are portable builds, not installers.
+
+| Build | File | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| x64 | `artifacts/CooperativeLedger-0.1.0-win-x64.zip` | 69,311,298 | `7B2F22C0CAAC9CB112FE3DE0BCA18575600C6B513A77C248C227AB7AB852BEBB` |
+| x86 | `artifacts/CooperativeLedger-0.1.0-win-x86.zip` | 64,251,575 | `C19F51E9A8890D215A22265988DF3582043265732DBD471DD12C11C71BF32952` |
+
+## Remaining checks and scope
+
+- Windows 10, the society's actual hardware, a clean offline installation and an upgrade rehearsal on a separate machine remain untested. Windows 7 cannot run the current .NET 10 application and is not supported by these builds.
+- Physical keyboard-only navigation, screen-reader use and additional display scales need testing. Automated control access does not establish their usability.
+- Physical USB removal during a backup, power loss, replacement hardware and the operator's off-computer backup routine remain untested. Local safety copies are not an off-computer backup. No backup job runs while the application is closed.
+- A Windows installer and updater are not implemented.
+- Automated billing, late fees, adjustments/reversals, loans, workbook migration and statements remain outside this increment. No A4 statement pagination or PDF output has been validated.
+- No Linear tool was available. Specs remain in `docs/specs`; no tickets were created or updated.
