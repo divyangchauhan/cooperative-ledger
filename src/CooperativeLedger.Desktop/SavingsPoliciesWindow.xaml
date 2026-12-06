@@ -1,0 +1,27 @@
+<Window x:Class="CooperativeLedger.Desktop.SavingsPoliciesWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Society savings policies" Width="900" Height="600" MinWidth="780" MinHeight="500" Language="en-IN"
+ WindowStartupLocation="CenterOwner" Style="{StaticResource {x:Type Window}}">
+ <Grid Margin="24"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="Society savings policies" Style="{StaticResource Heading}"/>
+   <TextBlock Text="Create a policy once, then assign it to members from their savings accounts. These policies are shared across the society; creating one does not assign any member automatically." TextWrapping="Wrap" Margin="0,8,0,8"/>
+   <TextBlock Text="All dated versions are shown. Interest rates are recorded only; interest calculation and crediting are not enabled yet." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,14"/>
+  </StackPanel>
+  <DataGrid x:Name="SavingsPolicies" Grid.Row="1" AutomationProperties.Name="Society savings policies"><DataGrid.Columns>
+   <DataGridTextColumn Header="Policy" Binding="{Binding Name}" Width="*" MinWidth="150"/>
+   <DataGridTextColumn Header="Effective from" Binding="{Binding EffectiveMonth, StringFormat=MMM yyyy}" Width="135"/>
+   <DataGridTextColumn Header="Monthly INR" Binding="{Binding MonthlyAmount, StringFormat=N2}" Width="130"/>
+   <DataGridTextColumn Header="Due day" Binding="{Binding DueDay}" Width="95"/>
+   <DataGridTextColumn Header="Annual rate %" Binding="{Binding AnnualRatePercent}" Width="130"/>
+  </DataGrid.Columns></DataGrid>
+  <WrapPanel x:Name="SavingsPolicyActions" Grid.Row="2" Margin="0,12,0,0">
+   <Button Content="Create savings policy" Style="{StaticResource Primary}" Click="Create_Click"/>
+   <Button Content="Change selected policy" Click="Change_Click"/>
+  </WrapPanel>
+  <DockPanel Grid.Row="3" Margin="0,12,0,0">
+   <Button Content="Close" IsCancel="True" DockPanel.Dock="Right" Margin="12,0,0,0"/>
+   <TextBlock x:Name="PolicyStatus" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+  </DockPanel>
+ </Grid>
+</Window>

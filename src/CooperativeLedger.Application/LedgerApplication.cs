@@ -63,8 +63,10 @@ public sealed partial class LedgerApplication(ILedgerStore store, ILedgerExporte
             fullName = Required(fullName, "Full name", 200);
             var previous = id is null ? null : store.GetMembers().SingleOrDefault(m => m.Id == id);
             if (id is not null && previous is null) throw new LedgerException("This member no longer exists. Refresh the register.");
+            if (id is {} existingId && store.GetSavings().Accounts.Any(a => a.MemberId == existingId && a.OpenedOn < joiningDate))
+                throw new LedgerException("Joining date cannot be after this member's savings account opening date.");
             var proposed = new Member(id ?? Guid.NewGuid(), memberId, fullName, joiningDate, revision,
-                membership ?? previous?.Membership ?? new(joiningDate, null, MembershipFrequency.Monthly, BillingBasis.Calendar));
+                membership ?? previous?.Terms ?? new(joiningDate, null, MembershipFrequency.Yearly, BillingBasis.Calendar));
             ValidateMembership(proposed.Terms, joiningDate);
             return store.SaveMember(proposed, Audit(actor.Username, id is null ? "Member created" : "Member edited",
                 JsonSerializer.Serialize(new { Before = previous, After = proposed with { Revision = revision + 1 } })));

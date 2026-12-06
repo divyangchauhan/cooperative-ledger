@@ -11,7 +11,8 @@ public sealed record AuditEntry(Guid Id, DateTimeOffset RecordedAt, string Actor
 public sealed record ExportSnapshot(string SocietyName, DateTimeOffset ExportedAt,
     IReadOnlyList<Member> Members, IReadOnlyList<StaffAccount> Staff, IReadOnlyList<AuditEntry> History,
     IReadOnlyList<FeePolicy>? Fees = null, IReadOnlyList<DuesAssessment>? Assessments = null, IReadOnlyList<DuesPayment>? Payments = null,
-    IReadOnlyList<LoanRecord>? Loans = null, IReadOnlyList<LoanEntry>? LoanEntries = null);
+    IReadOnlyList<LoanRecord>? Loans = null, IReadOnlyList<LoanEntry>? LoanEntries = null,
+    IReadOnlyList<SavingsChange>? Savings = null);
 public sealed record BackupReceipt(string Path, DateTimeOffset CreatedAt);
 public sealed record RestoreReceipt(string PreviousDatabasePath);
 

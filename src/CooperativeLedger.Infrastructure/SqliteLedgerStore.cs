@@ -7,7 +7,7 @@ namespace CooperativeLedger.Infrastructure;
 
 public sealed partial class SqliteLedgerStore : ILedgerStore
 {
-    public const int SchemaVersion = 4;
+    public const int SchemaVersion = 5;
     private const int ApplicationId = 0x434C4447;
     private readonly string databasePath;
 
@@ -259,8 +259,9 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
         var fees = ReadFees(db, transaction); var assessments = ReadAssessments(db, transaction); var payments = ReadPayments(db, transaction);
         var loans = ReadLoans(db, transaction);
         var loanEntries = ReadLoanEntries(db, transaction);
+        var savings = ReadSavings(db, transaction);
         transaction.Commit();
-        return new(name, now, members, staff, history, fees, assessments, payments, loans, loanEntries);
+        return new(name, now, members, staff, history, fees, assessments, payments, loans, loanEntries, savings.Changes);
     }
 
     private static void Validate(SqliteConnection db, bool requireSetup, bool allowLegacy = false)
@@ -270,7 +271,7 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
             if (Convert.ToInt64(Scalar(db, "PRAGMA application_id")) != ApplicationId)
                 throw new LedgerException("This is not a Cooperative Ledger database.");
             var version = Convert.ToInt64(Scalar(db, "PRAGMA user_version"));
-            if (version != SchemaVersion && !(allowLegacy && version is 1 or 2 or 3))
+            if (version != SchemaVersion && !(allowLegacy && version is 1 or 2 or 3 or 4))
                 throw new LedgerException("This database uses an unsupported version. Use the matching application version.");
             if (Scalar(db, "PRAGMA integrity_check") as string != "ok") throw new LedgerException("The database failed its integrity check.");
             using (var command = Command(db, "PRAGMA foreign_key_check"))
@@ -290,6 +291,7 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
             if (version >= 2) ValidateDues(db);
             if (version >= 3) ValidateLoans(db);
             if (version >= 4) ValidateLoanEntries(db);
+            if (version >= 5) ValidateSavingsMembers(ReadSavings(db), members);
             using (var history = Command(db, "SELECT id,recorded_at,actor,action,details FROM history"))
             using (var reader = history.ExecuteReader())
                 while (reader.Read())

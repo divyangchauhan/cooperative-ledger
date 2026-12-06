@@ -18,7 +18,8 @@ public sealed class MemberDetailsTests : IDisposable
     [Fact]
     public void Details_include_only_selected_members_dues_and_loans_without_writing_records()
     {
-        var member = app.SaveMember(admin, null, "001", "Asha Shah", new(2024,7,16));
+        var member = app.SaveMember(admin, null, "001", "Asha Shah", new(2024,7,16),
+            membership: new(new(2024,7,16), null, MembershipFrequency.Monthly, BillingBasis.Calendar));
         var other = app.SaveMember(admin, null, "0012", "Asha Shah Other", new(2024,7,1));
         app.AddFeePolicy(admin,new(2024,1,1),310,3660,1,JoiningChargeMode.Prorated);
         var charge = app.GenerateDues(admin,member.Id,new(2024,7,20));

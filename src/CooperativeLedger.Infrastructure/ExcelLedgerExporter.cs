@@ -20,7 +20,7 @@ public sealed class ExcelLedgerExporter(int maximumDataRowsPerSheet = 1_048_575)
                 ["Society", snapshot.SocietyName], ["Exported at UTC", snapshot.ExportedAt.ToString("O")],
                 ["Schema version", SqliteLedgerStore.SchemaVersion.ToString()], ["Member count", snapshot.Members.Count.ToString()],
                 ["Staff count", snapshot.Staff.Count.ToString()], ["History count", snapshot.History.Count.ToString()],
-                ["Contents", "Members, accounts, fee policies, dues assessments, payments, loans, loan entries, allocations and change history."],
+                ["Contents", "Members, staff, fees, dues, loans, savings accounts, savings policies, enrollments, transactions, allocations and change history."],
                 ["Recovery", "Use a SQLite backup to restore the application, including account credentials. Excel is a readable export."],
                 ["Dates", "Joining dates use yyyy-MM-dd. History timestamps use UTC."],
                 ["Credentials", "Password hashes and salts are excluded."]
@@ -49,6 +49,18 @@ public sealed class ExcelLedgerExporter(int maximumDataRowsPerSheet = 1_048_575)
             AddSheets(workbook, "Loan allocations", ["Payment ID", "Installment ID", "Interest INR", "Principal INR"],
                 (snapshot.LoanEntries ?? []).Where(e => e.Kind == LoanEntryKind.Payment).SelectMany(e => e.Allocations.Select(a => new[] {
                     e.Id.ToString(), a.InstallmentId.ToString(), Money(a.InterestPaise), Money(a.PrincipalPaise) })));
+            var savings = new SavingsBook(snapshot.Savings);
+            AddSheets(workbook, "Savings accounts", ["Account ID", "Internal member ID", "Member ID", "Opened on", "Posted balance INR"],
+                savings.Accounts.Select(a => new[] { a.Id.ToString(), a.MemberId.ToString(), members[a.MemberId].MemberId, Date(a.OpenedOn), Money(savings.BalancePaise(a.Id, DateOnly.MaxValue)) }));
+            AddSheets(workbook, "Savings policies", ["Policy ID", "Scheme ID", "Scheme name", "Effective month", "Monthly INR", "Due day", "Annual rate percent", "Interest calculation"],
+                savings.Policies.Select(p => new[] { p.Id.ToString(), p.SchemeId.ToString(), p.Name, Date(p.EffectiveMonth), Money(p.MonthlyPaise), p.DueDay.ToString(),
+                    p.AnnualRatePercent.ToString(System.Globalization.CultureInfo.InvariantCulture), "Pending approved calculation and crediting rules" }));
+            AddSheets(workbook, "Savings enrollments", ["Enrollment ID", "Account ID", "Scheme ID", "First contribution month"],
+                savings.Enrollments.Select(e => new[] { e.Id.ToString(), e.AccountId.ToString(), e.SchemeId.ToString(), Date(e.FirstMonth) }));
+            AddSheets(workbook, "Savings transactions", ["Transaction ID", "Account ID", "Effective date", "Kind", "Amount INR", "Reference"],
+                savings.Transactions.Select(t => new[] { t.Id.ToString(), t.AccountId.ToString(), Date(t.Date), t.Kind.ToString(), Money(t.AmountPaise), t.Reference }));
+            AddSheets(workbook, "Savings allocations", ["Deposit ID", "Contribution month", "Policy ID", "Allocated INR"],
+                savings.Transactions.SelectMany(t => t.Allocations.Select(a => new[] { t.Id.ToString(), Date(a.Month), a.PolicyId.ToString(), Money(a.AmountPaise) })));
             using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))
             {
                 workbook.SaveAs(stream);

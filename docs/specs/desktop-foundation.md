@@ -14,7 +14,7 @@ Approved in conversation on 3 December 2026. Start in the fresh repository and l
 
 ## Following increments and unresolved inputs
 
-Membership billing is implemented in the [membership increment](membership-dues.md). The owner confirmed configurable calendar due days, anniversary due dates at period start, per-member calendar/anniversary billing and inclusive-day prorating. Late fees and a third partial-period option still need confirmation.
+Membership billing is implemented in the [membership increment](membership-dues.md). On 6 December 2026, the owner clarified that membership fees are yearly and monthly collections belong to a separate savings account. The [savings specification](member-savings.md) supersedes the earlier understanding of monthly membership collections. New members default to yearly membership, and savings accounts track deposits, withdrawals and monthly contributions separately. Savings interest rules remain pending. Previously confirmed configurable due days, per-member calendar/anniversary billing and inclusive-day prorating remain the basis for yearly fees unless revised. Existing monthly dues records remain intact. Late fees and a third partial-period option still need confirmation.
 
 Loans record approved disbursements with fixed approved annual rates, daily closing principal interest, monthly default interest posting independent of monthly/yearly repayments, and versioned calculation rules. Keep partial installments open, distinguish principal outstanding from overdue installments, and record late fees separately. Disable fortnightly repayment. Extra-payment allocations and term shortening require approved policy. No pre-save principal/interest preview is required.
 

@@ -12,6 +12,7 @@ public partial class MemberDetailsWindow : Window
     private readonly Guid session;
     private readonly Guid memberId;
     public bool OpenDuesRequested { get; private set; }
+    public bool OpenSavingsRequested { get; private set; }
     public DuesHistoryRow? SelectedDuesPeriod { get; private set; }
     public DateOnly BalanceDate => LedgerForm.Required(DetailsDate);
     public DateOnly LastViewedDate { get; private set; }
@@ -43,15 +44,25 @@ public partial class MemberDetailsWindow : Window
                 : calculated.Length == 0 ? $"{details.Loans.Count} loans. Balances are not calculated until their calculation policy is enabled."
                 : $"{details.Loans.Count} loans. Calculated balances: principal INR {calculated.Sum(l => l.Principal):N2} · posted interest INR {calculated.Sum(l => l.PostedInterest):N2} · overdue INR {calculated.Sum(l => l.Overdue):N2}. {details.Loans.Count - calculated.Length} loans not calculated.";
             MemberLoansHint.Text = details.Loans.Count == 0 ? "No loans recorded for this member as of this date." : "Balances use posted records. Unposted interest is excluded. Blank balances mean calculations are not enabled.";
-            DetailsStatus.Text = "Select a period or loan to open its ledger.";
+            var savings = details.Savings;
+            MemberSavingsGrid.ItemsSource = savings.Transactions.Reverse().ToArray();
+            MemberSavingsSummary.Text = savings.Account is null ? "No savings account open as of this date. Open the savings ledger to create one."
+                : $"Savings balance INR {savings.Balance:N2} · pending contributions INR {savings.Pending:N2} · overdue INR {savings.Overdue:N2}\nPrepaid future months INR {savings.Prepaid:N2}. Interest not calculated or credited. Savings are separate from membership fees and loans.";
+            DetailsStatus.Text = "Open dues, a loan or savings to continue working with this member.";
         }
         catch (Exception e)
         {
             MemberDuesGrid.ItemsSource = MemberLoansGrid.ItemsSource = null;
+            MemberSavingsGrid.ItemsSource = null; MemberSavingsSummary.Text = "";
             DetailsDuesSummary.Text = DetailsLoanSummary.Text = DetailsUnposted.Text = ""; DetailsStatus.Text = e.Message;
         }
     }
     private void Refresh_Click(object sender, RoutedEventArgs e) => Refresh();
+    private void Savings_Click(object sender, RoutedEventArgs e)
+    {
+        try { _ = BalanceDate; OpenSavingsRequested = true; DialogResult = true; }
+        catch (LedgerException error) { DetailsStatus.Text = error.Message; }
+    }
     private void Dues_Click(object sender, RoutedEventArgs e)
     {
         SelectedDuesPeriod = MemberDuesGrid.SelectedItem as DuesHistoryRow;

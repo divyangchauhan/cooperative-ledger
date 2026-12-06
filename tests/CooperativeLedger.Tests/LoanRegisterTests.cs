@@ -111,6 +111,7 @@ public sealed class LoanRegisterTests : IDisposable
     [Fact]
     public void Schema_two_upgrade_and_restore_keep_members_dues_and_original_backup()
     {
+        app.SetMembership(admin, member.Id, new(member.JoiningDate, null, MembershipFrequency.Monthly, BillingBasis.Calendar), member.Revision);
         app.AddFeePolicy(admin, new(2024, 1, 1), 100, 1200, 1, JoiningChargeMode.FullPeriod);
         var charge = app.GenerateDues(admin, member.Id, new(2024, 2, 1));
         Sql("DROP TABLE loan_entries; DROP TABLE loans; PRAGMA user_version=2;");

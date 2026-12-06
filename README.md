@@ -2,6 +2,26 @@
 
 A Windows desktop ledger for a small housing cooperative society in India. Staff work offline on one computer. Members do not sign in.
 
+## Membership and savings clarification
+
+On 6 December 2026, the owner clarified that membership fees are yearly. Monthly collections are savings deposits that build each member's own balance. New members now default to yearly membership; legacy monthly arrangements and posted records remain intact. The [savings specification](docs/specs/member-savings.md) records the approved contribution example and interest rules still awaiting confirmation. Existing dues are not converted to savings.
+
+## Member savings
+
+Under Savings, find a member and open their account with an opening date. Record deposits or withdrawals using their actual dates. The account balance is separate from membership fees, loan debt and pending savings contributions. Withdrawals cannot exceed available funds.
+
+Choose Society savings policies to view the global policy list. An administrator can create a policy before any members or savings accounts exist. The initial fields are INR 200 per month and 4% annual interest, both configurable. A due day must be entered explicitly, currently from 1 to 28.
+
+On a member's savings account, choose Assign savings policy, select from Available savings policies and enter the first full contribution month. The form shows the terms for that month. Members reference the same shared policy rather than receiving separate copies. Dated policy changes apply to all assigned members while preserving earlier allocations. Deposits made before assignment remain unallocated savings.
+
+Deposits cover the oldest unpaid month first and prepay later months. Withdrawals do not reopen fulfilled contributions. Monthly contributions shows required, paid and pending amounts, including prepaid future periods. Select a transaction to inspect the months its deposit fulfilled. The balance date limits which transactions contribute to the displayed balance and contribution fulfillment.
+
+Changed scheme terms start in a future month after any paid or prepaid months, preserving earlier allocations. Enter receipts and withdrawals in date order. Backdated corrections, reversals, scheme transfers, enrollment closure and month-end due days 29 to 31 are not implemented. Opening a screen creates no transactions.
+
+Interest rates are stored, but interest calculation and crediting remain disabled pending approved calculation and posting rules. The savings screen explicitly states this. Member details includes a Savings tab and a shortcut back to the selected account.
+
+Full backups and Excel exports include savings accounts, dated policies, enrollments, deposits, withdrawals and contribution allocations. Synthetic verification uses a separate data directory.
+
 ## Available in this increment
 
 - Set up a society and local administrator. Create staff accounts, reset staff passwords and change your own password.
@@ -83,7 +103,7 @@ On a replacement computer, create a temporary society/administrator, then restor
 
 Export all to Excel saves a readable snapshot of every implemented business record type. It is not a full restore file. Use SQLite backups to recover account credentials and settings. The workbook includes Members, Staff, Change history, Export information, Fee policies, Dues assessments, Dues payments, Loans, Loan entries and Loan allocations. Stable internal IDs connect payments to their installments or assessments and loans to their members. All amounts use INR with two decimal places. Annual rates retain their recorded precision.
 
-Opening an older database upgrades it to schema 4 and first saves the old file under `BeforeUpgrade`. Restoring an older backup upgrades a temporary copy before replacing the live database. The original backup stays unchanged. Backup validation also replays loan entries against their recorded policy to reject inconsistent balances or allocations.
+Opening an older database upgrades it to schema 5 and first saves the old file under `BeforeUpgrade`. Restoring an older backup upgrades a temporary copy before replacing the live database. The original backup stays unchanged. Backup validation replays loan and savings entries against their recorded policies to reject inconsistent balances or allocations.
 
 ## Development
 

@@ -13,7 +13,7 @@ public sealed record MemberLoanDetails(LoanListItem Item, LoanBalances? Balances
     public decimal? Overdue => Balances?.Overdue;
     public string Status => Balances is null ? "Not calculated" : InterestThrough is {} date ? $"Interest through {date:dd MMM yyyy}" : "No interest posted";
 }
-public sealed record MemberDetails(Member Member, DateOnly AsOf, IReadOnlyList<DuesHistoryRow> Dues, IReadOnlyList<MemberLoanDetails> Loans)
+public sealed record MemberDetails(Member Member, DateOnly AsOf, IReadOnlyList<DuesHistoryRow> Dues, IReadOnlyList<MemberLoanDetails> Loans, MemberSavings Savings)
 {
     public DuesHistorySummary DuesSummary => DuesHistorySummary.From(Dues);
 }
@@ -33,7 +33,7 @@ public sealed partial class LedgerApplication
                 var last = entries.LastOrDefault(e => e.Kind == LoanEntryKind.Interest && e.Date <= asOf)?.Date;
                 return new MemberLoanDetails(item, balances, last);
             }).ToArray();
-            return new(member, asOf, dues, loans);
+            return new(member, asOf, dues, loans, GetMemberSavings(session, memberId, asOf));
         }
     }
 }
