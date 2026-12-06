@@ -51,6 +51,18 @@
      <Button x:Name="OpenMemberLoan" Grid.Row="3" Content="Open selected loan" Click="Loan_Click" HorizontalAlignment="Left" Margin="0,12,0,0" IsEnabled="False"/>
     </Grid>
    </TabItem>
+   <TabItem Header="Savings">
+    <Grid Margin="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock x:Name="MemberSavingsSummary" TextWrapping="Wrap" Margin="0,0,0,12"/>
+     <DataGrid x:Name="MemberSavingsGrid" Grid.Row="1" AutomationProperties.Name="This member's savings"><DataGrid.Columns>
+      <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=dd MMM yyyy}" Width="140"/>
+      <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="140"/>
+      <DataGridTextColumn Header="Amount INR" Binding="{Binding Amount, StringFormat=N2}" Width="150"/>
+      <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="*"/>
+     </DataGrid.Columns></DataGrid>
+     <Button Grid.Row="2" Content="Open savings account ledger" Click="Savings_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+    </Grid>
+   </TabItem>
   </TabControl>
   <DockPanel Grid.Row="3" Margin="0,12,0,0"><Button Content="Close" IsCancel="True" DockPanel.Dock="Right" Margin="12,0,0,0"/><TextBlock x:Name="DetailsStatus" Text="Select a period or loan to open its ledger." TextWrapping="Wrap" VerticalAlignment="Center"/></DockPanel>
  </Grid>

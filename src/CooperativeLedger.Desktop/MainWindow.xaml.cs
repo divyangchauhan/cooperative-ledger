@@ -45,6 +45,7 @@ public partial class MainWindow : Window
         MembersGrid.ItemsSource = null; StaffGrid.ItemsSource = null;
         DuesHost.Content = null;
         LoanHost.Content = null;
+        SavingsHost.Content = null;
         editing = null; MemberIdInput.Clear(); MemberNameInput.Clear();
         memberDates.Clear();
         AccessHint.Text += setup ? "" : " Forgotten your staff password? Ask the administrator to reset it under Accounts. There is no email recovery. Administrator passwords cannot be reset here. Contact the person who keeps the society's administrator credentials.";
@@ -63,6 +64,7 @@ public partial class MainWindow : Window
             var account = ledger.CurrentAccount(session);
             DuesHost.Content = new DuesView(ledger, session);
             LoanHost.Content = new LoanView(ledger, session);
+            SavingsHost.Content = new SavingsView(ledger, session);
             SocietyHeading.Text = ledger.SocietyName;
             IdentityText.Text = $"{account.Username} · {account.Role}";
             AccessPanel.Visibility = Visibility.Collapsed;
@@ -124,6 +126,11 @@ public partial class MainWindow : Window
         var window = new MemberDetailsWindow(ledger, session, member.Id, memberDates.GetValueOrDefault(member.Id, DateOnly.FromDateTime(DateTime.Today))) { Owner = this };
         window.ShowDialog();
         memberDates[member.Id] = window.LastViewedDate;
+        if (window.OpenSavingsRequested)
+        {
+            Workspace.SelectedIndex = 5;
+            ((SavingsView)SavingsHost.Content).ShowMember(member.Id, window.BalanceDate);
+        }
         if (window.OpenDuesRequested)
         {
             Workspace.SelectedIndex = 3;

@@ -1,5 +1,27 @@
 # Windows validation
 
+## Global savings policies follow-up, 6 December 2026
+
+Savings policy management now opens independently of member selection. Administrators create society-wide policies, then assign an existing policy to each member from the available list. Assignment requires an explicit selection and displays the terms effective for the chosen first contribution month.
+
+All 96 application tests and 54 WPF checks passed. The added coverage verifies that a policy can exist before any members, that two members share its definition and later versions, and that their balances remain separate. The Release solution build passed with zero warnings and errors.
+
+The actual x64 and x86 executables each passed 26 Windows UI Automation savings checks on Windows 11 x64. These include creating a policy before members exist, rejecting an assignment without a selection and assigning the same policy to two members without duplicating it. Evidence folders are `artifacts/windows-ui-20261206-163205` and `artifacts/windows-ui-20261206-163329`. Windows 10 and a native 32-bit Windows installation remain untested.
+
+The updated binaries are under `artifacts/savings-policies/win-x64` and `artifacts/savings-policies/win-x86`. The existing `artifacts/savings/demo/Start-demo.cmd` launcher now uses the updated x64 executable with the same isolated demo database. The previously open app and its data were left untouched. No commit, push or release was made. Linear remains unavailable; the local spec is `docs/specs/member-savings.md`.
+
+## Savings increment, 6 December 2026
+
+The `feature/member-savings` increment uses isolated synthetic data. New accounts, configurable dated schemes, enrollment, deposits, withdrawals and oldest-first contribution allocation are covered by 11 additional application tests, for 95 total. Tests assert the owner-approved INR 100 and INR 500 deposits, INR 150 withdrawal, INR 450 closing balance and paid January/February plus prepaid March. They also cover overdrafts, backdated entries, idempotent retries, policy revisions, staff permissions, unallocated pre-enrollment deposits, schema 4 upgrades, backup tampering, restore, Excel and read-only member queries.
+
+The WPF suite passes 53 checks, including yearly membership defaults and savings balances, prepaid rows, staff restrictions, invalid dates and usable grids at the minimum window size. The savings workspace scrolls its right pane while the member list stays visible. Captures are `artifacts/ui/savings-minimum-transactions.png` and `artifacts/ui/savings-minimum-contributions.png`.
+
+The real Windows UI Automation savings journey passed 21 checks on each x64 and x86 executable. It creates accounts and policies, requires an explicit due day, enrolls a member, records the approved example, rejects invalid and out-of-order dates and an overdraft, checks historical balances and allocations, navigates from member details, saves backup/export through native dialogs and verifies restart persistence. Evidence folders are `artifacts/windows-ui-20261206-161757` for x64 and `artifacts/windows-ui-20261206-161926` for x86. Both ran on Windows 11 x64; this does not establish Windows 10 or native 32-bit Windows compatibility.
+
+Repeat the savings journey with `dotnet run --project tests/CooperativeLedger.WindowsUi -c Release -- artifacts/savings/win-x64/CooperativeLedger.Desktop.exe --savings`, or substitute `win-x86`. The full tests and Release build logs are under `artifacts/savings/verification`. The build passed with zero warnings or errors.
+
+The isolated demo launcher is `artifacts/savings/demo/Start-demo.cmd`, with synthetic credentials in the adjacent `CREDENTIALS.txt`. Live data and the previously open application were left untouched. No installer or release was published. SQLite now uses schema 5. Interest calculation/crediting, due days 29 to 31, scheme transfers, enrollment closure and reversals remain outside this increment. Existing monthly membership records remain intact; new members default to yearly membership.
+
 Updated on 4 December 2026 using synthetic records. The test computer runs Windows 11 Home Single Language x64, build 26300, with .NET SDK 10.0.404. Both the x64 executable and the x86 executable ran on this computer. This does not establish compatibility with a 32-bit Windows installation or with Windows 10.
 
 ## Staff workflow UX verification

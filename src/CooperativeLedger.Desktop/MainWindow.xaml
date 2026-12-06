@@ -95,6 +95,7 @@
     </TabItem>
     <TabItem Header="Membership dues"><ContentControl x:Name="DuesHost" /></TabItem>
     <TabItem Header="Loans"><ContentControl x:Name="LoanHost" /></TabItem>
+    <TabItem Header="Savings"><ContentControl x:Name="SavingsHost" /></TabItem>
    </TabControl>
   </Grid>
   <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,0"><TextBlock x:Name="StatusText" Text="Ready." AutomationProperties.LiveSetting="Polite" /></Border>

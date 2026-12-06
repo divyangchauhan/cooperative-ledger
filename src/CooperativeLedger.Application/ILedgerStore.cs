@@ -32,6 +32,8 @@ public interface ILedgerStore
     void EnableLoanCalculations(Guid loanId, AuditEntry audit);
     IReadOnlyList<LoanEntry> GetLoanEntries(Guid loanId);
     void AppendLoanEntries(Guid loanId, int expectedCount, IReadOnlyList<LoanEntry> entries, AuditEntry audit);
+    SavingsBook GetSavings();
+    void AppendSavings(SavingsChange change, int expectedCount, AuditEntry audit);
 }
 
 public interface ILedgerExporter

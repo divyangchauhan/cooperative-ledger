@@ -11,7 +11,7 @@ public sealed partial class SqliteLedgerStore
     {
         if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) == 1) Upgrade(db);
         if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) == 2) UpgradeLoanRegister(db);
-        if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) != 3) return;
+        if (Convert.ToInt64(Scalar(db, "PRAGMA user_version")) != 3) { UpgradeSavings(db); return; }
         using var transaction = db.BeginTransaction();
         using var command = Command(db, """
             CREATE TABLE loan_entries (
@@ -20,6 +20,7 @@ public sealed partial class SqliteLedgerStore
             PRAGMA user_version=4;
             """, transaction);
         command.ExecuteNonQuery(); transaction.Commit();
+        UpgradeSavings(db);
     }
     private static void UpgradeLoanRegister(SqliteConnection db)
     {

@@ -57,6 +57,7 @@ internal static partial class Program
                 VerifyLoans(); VerifyMonthlyLoan(); Console.WriteLine($"PASS: {passed} loans Windows UI checks."); return 0;
             }
             if (args.Length == 2 && args[1] == "--files") { FileRecovery(); return 0; }
+            if (args.Length == 2 && args[1] == "--savings") { SavingsJourney(); return 0; }
             Launch();
             Fill("SocietyInput", "UI Test Housing Society"); Fill("UsernameInput", "admin");
             Fill("PasswordInput", AdminPassword); Fill("ConfirmPasswordInput", AdminPassword);
@@ -252,6 +253,9 @@ internal static partial class Program
     private static void VerifyDues()
     {
         Tab("Membership dues");
+        // Retain a deliberate legacy monthly record in this regression journey.
+        Click("Membership dates"); FormChoice("Membership dates", "Billing frequency", 0);
+        Click("Save membership", "Membership dates"); DuesStatus("Membership dates saved");
         Check(Id("FeeNotice").Current.Name.Contains("Add fee policy", StringComparison.Ordinal), "Missing fee setup is visible before calculation");
         Check(!Id("CalculateButton").Current.IsEnabled && !Id("PostButton").Current.IsEnabled, "Unconfigured charges cannot be calculated or posted");
         Click("Add fee policy");
