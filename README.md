@@ -39,19 +39,21 @@ Periods without a posted charge appear as Not posted, with an estimate based on 
 
 ## Loan register
 
-Under Loans, choose a member and select Record disbursed loan. Copy the society's approved reference, original principal, fixed annual rate, approval date and actual disbursement date. References preserve leading zeros and must be unique after trimming and ignoring case. Monthly and yearly repayment are available; interest posting defaults to monthly and is a separate field. Optionally supply both the first installment date and agreed amount. No amount or rate is assumed for the society.
+The Loans workspace uses option B, a full-width register that opens a separate loan page. Search by reference, name or Member ID and filter for overdue installments, setup or terms review, or no posted debt. Select Open loan in a row, double-click a row or press Enter. Back to loan register preserves the search and filter.
+
+Select Record disbursed loan, then choose the member inside the form. Copy the society's approved reference, original principal, fixed annual rate, approval date and actual disbursement date. References preserve leading zeros and must be unique after trimming and ignoring case. Monthly and yearly repayment are available; interest posting defaults to monthly and is a separate field. Optionally supply both the first installment date and agreed amount. No amount or rate is assumed for the society.
 
 Saved terms are immutable in this increment. Search by reference, Member ID or member name, then select View loan details. Both staff and administrators can record loans. The register shows original principal, not a current loan balance.
 
 [Indian bank research](docs/research/indian-bank-loan-rules.md) documents daily reducing balances, monthly rests and differences between lenders. The owner approved the [monthly policy and worked example](docs/specs/loan-calculation-proposal.md). It uses daily closing principal, actual days over 365 or 366 by year, monthly rounding to paisa and no interest on unpaid interest.
 
-Select Open loan ledger. An administrator can enable the policy for monthly repayment with monthly posting, an agreed installment above initial monthly interest, and the first installment on the first of the month after disbursement. The policy assignment is preserved with the loan. Yearly or other first-due-date arrangements remain register-only.
+Open the loan page. An administrator can enable the policy for monthly repayment with monthly posting, an agreed installment above initial monthly interest, and the first installment on the first of the month after disbursement. The policy assignment is preserved with the loan. Yearly or other first-due-date arrangements remain register-only.
 
-Record loan payment accepts the receipt date, total amount and reference. It posts earlier completed months, then pays the oldest due installments, interest before principal. Remaining money reduces principal. Partial installments stay open. Extra principal keeps the agreed installment steady and reduces the remaining term, with a smaller final payment. The saved history shows the actual allocation after posting.
+Record payment accepts the receipt date, total amount and reference. It posts earlier completed months, then pays the oldest due installments, interest before principal. Remaining money reduces principal. Partial installments stay open. Extra principal keeps the agreed installment steady and reduces the remaining term, with a smaller final payment. The saved history shows the actual allocation after posting.
 
 Enter receipts in date order. Post monthly interest closes the selected completed month and earlier months, and records the following month's installment. Enter all receipts for a month before closing it. Repeating posting is safe. Receipts dated before a later entry or within a closed month are rejected; correction and reversal workflows are not implemented.
 
-The loan ledger shows posted principal, unpaid interest and overdue installments separately for the selected balance date. It also shows the latest closed month. Unposted accrual is excluded, and overdue installments are part of the existing debt. Fees and yearly interest due-date rules remain unresolved.
+The loan page shows posted principal, unpaid interest and overdue installments separately for the selected balance date. Its tabs show installments, posted history with receipt allocations, and recorded terms. At smaller window heights, scroll inside the card. The No posted debt status does not establish that all interest has been posted. It also shows the latest closed month. Unposted accrual is excluded, and overdue installments are part of the existing debt. Fees and yearly interest due-date rules remain unresolved.
 
 ## Run on Windows
 

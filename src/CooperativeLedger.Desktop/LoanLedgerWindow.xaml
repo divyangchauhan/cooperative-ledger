@@ -1,26 +1,3 @@
-<Window x:Class="CooperativeLedger.Desktop.LoanLedgerWindow"
- xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Loan ledger" Width="1060" Height="730" MinWidth="980" MinHeight="660" Language="en-IN"
- WindowStartupLocation="CenterOwner" Style="{StaticResource {x:Type Window}}">
- <Grid Margin="24">
-  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <StackPanel><TextBlock x:Name="LoanHeading" Style="{StaticResource Heading}"/><TextBlock x:Name="PolicyHint" TextWrapping="Wrap" Margin="0,0,0,12"/><Button x:Name="EnablePolicy" Content="Enable approved monthly policy" Click="Enable_Click" HorizontalAlignment="Left"/></StackPanel>
-  <WrapPanel Grid.Row="1" Margin="0,12,0,8">
-   <Button x:Name="PaymentButton" Content="Record loan payment" Style="{StaticResource Primary}" Click="Payment_Click"/>
-   <Button x:Name="InterestButton" Content="Post monthly interest" Click="Interest_Click"/>
-   <Label Content="Balances as of" Target="{Binding ElementName=LoanBalanceDate}"/>
-   <DatePicker x:Name="LoanBalanceDate" AutomationProperties.Name="Loan balances as of" Width="145"/>
-   <Button Content="Refresh loan balances" Click="Refresh_Click" Margin="12,0,0,0"/>
-  </WrapPanel>
-  <TextBlock x:Name="LoanTotals" Grid.Row="2" TextWrapping="Wrap" FontWeight="Bold" Margin="0,0,0,12"/>
-  <TabControl Grid.Row="3">
-   <TabItem Header="Installments"><DataGrid x:Name="LoanInstallments" Margin="8" AutomationProperties.Name="Loan installments">
-    <DataGrid.Columns><DataGridTextColumn Header="Due date" Binding="{Binding DueDate, StringFormat=dd MMM yyyy}" Width="150"/><DataGridTextColumn Header="Assessed INR" Binding="{Binding Assessed, StringFormat=N2}" Width="*"/><DataGridTextColumn Header="Paid INR" Binding="{Binding Paid, StringFormat=N2}" Width="*"/><DataGridTextColumn Header="Outstanding INR" Binding="{Binding Outstanding, StringFormat=N2}" Width="*"/></DataGrid.Columns>
-   </DataGrid></TabItem>
-   <TabItem Header="Posted history"><DataGrid x:Name="LoanTransactions" Margin="8" AutomationProperties.Name="Posted loan history">
-    <DataGrid.Columns><DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=dd MMM yyyy}" Width="115"/><DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="100"/><DataGridTextColumn Header="Amount INR" Binding="{Binding Amount, StringFormat=N2}" Width="110"/><DataGridTextColumn Header="Interest INR" Binding="{Binding Interest, StringFormat=N2}" Width="110"/><DataGridTextColumn Header="Principal INR" Binding="{Binding Principal, StringFormat=N2}" Width="115"/><DataGridTextColumn Header="Extra principal INR" Binding="{Binding ExtraPrincipal, StringFormat=N2}" Width="145"/><DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="*"/></DataGrid.Columns>
-   </DataGrid></TabItem>
-  </TabControl>
-  <StackPanel Grid.Row="4" Margin="0,12,0,0"><TextBlock x:Name="PostingNotice" TextWrapping="Wrap" Margin="0,0,0,8"/><TextBlock x:Name="LoanLedgerStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,12"/><Button Content="Close" IsCancel="True" HorizontalAlignment="Left"/></StackPanel>
- </Grid>
+<Window x:Class="CooperativeLedger.Desktop.LoanLedgerWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Loan ledger" Width="1000" Height="780" MinWidth="900" MinHeight="660" WindowStartupLocation="CenterOwner" Style="{StaticResource {x:Type Window}}" Language="en-IN">
+ <DockPanel Margin="24"><Button DockPanel.Dock="Bottom" Content="Close" IsCancel="True" HorizontalAlignment="Right" Margin="0,16,0,0"/><ContentControl x:Name="DetailHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/></DockPanel>
 </Window>
