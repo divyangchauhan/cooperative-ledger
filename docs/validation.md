@@ -1,5 +1,9 @@
 # Windows validation
 
+## Microsoft Store preparation and ledger folders, 8 December 2026
+
+The [Store verification record](store/verification.md) documents the logo, package assets, installed Windows checks and submission history. The first submission failed policy 10.6.3 for unvirtualizedResources. Version 1.0.1 replaces fixed AppData storage with user-selected ledger folders and removes that capability. Its replacement Store submission is pending. The detailed record distinguishes local validation from certification and lists untested environments.
+
 ## Global savings policies follow-up, 6 December 2026
 
 Savings policy management now opens independently of member selection. Administrators create society-wide policies, then assign an existing policy to each member from the available list. Assignment requires an explicit selection and displays the terms effective for the chosen first contribution month.

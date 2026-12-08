@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ClosedXML",
+    "source": "https://raw.githubusercontent.com/ClosedXML/ClosedXML/b4ebe47bd3ecebf8480dea7422188d16b35b9d9a/LICENSE",
+    "bytes": 1066
+  },
+  {
+    "name": "ClosedXML.Parser",
+    "source": "https://raw.githubusercontent.com/ClosedXML/ClosedXML.Parser/658973aeedc2fe289e0ccba2bb9959f67692ded5/LICENSE.txt",
+    "bytes": 1072
+  },
+  {
+    "name": "OpenXML",
+    "source": "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/f9e6ad7524e22b6b1f932deabc9055201b7870c0/LICENSE",
+    "bytes": 1119
+  },
+  {
+    "name": "ExcelNumberFormat",
+    "source": "https://raw.githubusercontent.com/andersnm/ExcelNumberFormat/v1.1.0/LICENSE",
+    "bytes": 1074
+  },
+  {
+    "name": "RBush",
+    "source": "https://raw.githubusercontent.com/viceroypenguin/RBush/b8690322abac35d835baa2fdca4a3918ed77a910/LICENSE",
+    "bytes": 1070
+  },
+  {
+    "name": "Fonts",
+    "source": "https://raw.githubusercontent.com/SixLabors/Fonts/32bef42997adb10268369ca149777f00e4241ce9/LICENSE",
+    "bytes": 11339
+  },
+  {
+    "name": "SQLitePCLRaw",
+    "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/v2.1.12/LICENSE.TXT",
+    "notice": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/v2.1.12/NOTICE.TXT",
+    "note": "NuGet 2.1.13 declares Apache-2.0 and no commit. Upstream has no v2.1.13 tag; notices retained from the preceding v2.1.12 tag."
+  }
+]

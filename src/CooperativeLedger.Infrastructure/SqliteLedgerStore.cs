@@ -13,12 +13,15 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
 
     public SqliteLedgerStore(string databasePath) : this(databasePath, initialize: true) { }
 
-    private SqliteLedgerStore(string databasePath, bool initialize)
+    public static SqliteLedgerStore OpenExisting(string databasePath) => new(databasePath, initialize: true, requireExisting: true);
+
+    private SqliteLedgerStore(string databasePath, bool initialize, bool requireExisting = false)
     {
         this.databasePath = Path.GetFullPath(databasePath);
-        Directory.CreateDirectory(Path.GetDirectoryName(this.databasePath)!);
+        if (!requireExisting) Directory.CreateDirectory(Path.GetDirectoryName(this.databasePath)!);
         if (!initialize) return;
         var existed = File.Exists(this.databasePath);
+        if (!existed && requireExisting) throw new LedgerException("The ledger file was not found. Locate the existing ledger instead of creating a replacement.");
         if (!existed) CreateDatabase();
         using var db = Open();
         Validate(db, requireSetup: false, allowLegacy: true);
@@ -41,6 +44,25 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
     // exclusive ownership of this data folder, just as for normal restore.
     public static RestoreReceipt RecoverUnavailableDatabase(string databasePath, string backupPath)
         => new SqliteLedgerStore(databasePath, initialize: false).Restore(backupPath);
+
+    // The caller holds both folder leases. Read the source without upgrading it,
+    // and use SQLite backup so committed WAL pages are included in the copy.
+    internal static void CopyForMigration(string source, string destination)
+    {
+        var staged = destination + $".{Guid.NewGuid():N}.tmp";
+        try
+        {
+            using (var db = OpenFile(source, SqliteOpenMode.ReadOnly))
+            using (var target = OpenFile(staged, SqliteOpenMode.ReadWriteCreate))
+            {
+                Validate(db, requireSetup: false, allowLegacy: true);
+                db.BackupDatabase(target);
+                Validate(target, requireSetup: false, allowLegacy: true);
+            }
+            File.Move(staged, destination, overwrite: false);
+        }
+        finally { if (File.Exists(staged)) File.Delete(staged); }
+    }
 
     private SqliteConnection Open() => OpenFile(databasePath, SqliteOpenMode.ReadWrite);
     private static SqliteConnection OpenFile(string path, SqliteOpenMode mode)

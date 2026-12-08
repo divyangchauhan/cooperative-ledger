@@ -17,11 +17,19 @@ public partial class MainWindow : Window
     private Member? editing;
     private DateTime blankJoiningDate = DateTime.Today;
     private bool busy;
+    private readonly Action? chooseLedger;
     private readonly Dictionary<Guid, DateOnly> memberDates = [];
 
-    public MainWindow(LedgerApplication ledger, string dataDirectory)
+    private void About_Click(object sender, RoutedEventArgs e) => new AboutWindow { Owner = this }.ShowDialog();
+    private void ChooseLedger_Click(object sender, RoutedEventArgs e)
+    {
+        if (!busy && session == Guid.Empty) chooseLedger?.Invoke();
+    }
+
+    public MainWindow(LedgerApplication ledger, string dataDirectory, Action? chooseLedger = null)
     {
         this.ledger = ledger;
+        this.chooseLedger = chooseLedger;
         InitializeComponent();
         DataFolderText.Text = dataDirectory;
         ShowAccess();
@@ -30,6 +38,7 @@ public partial class MainWindow : Window
     private void ShowAccess()
     {
         session = Guid.Empty;
+        ChooseLedgerButton.Visibility = chooseLedger is null ? Visibility.Collapsed : Visibility.Visible;
         Workspace.Visibility = Visibility.Collapsed;
         AccessPanel.Visibility = Visibility.Visible;
         SignOutButton.Visibility = Visibility.Collapsed;
@@ -68,6 +77,7 @@ public partial class MainWindow : Window
             SocietyHeading.Text = ledger.SocietyName;
             IdentityText.Text = $"{account.Username} · {account.Role}";
             AccessPanel.Visibility = Visibility.Collapsed;
+            ChooseLedgerButton.Visibility = Visibility.Collapsed;
             Workspace.Visibility = SignOutButton.Visibility = Visibility.Visible;
             AdminAccountsPanel.Visibility = RestorePanel.Visibility = account.Role == StaffRole.Administrator ? Visibility.Visible : Visibility.Collapsed;
             RestoreRestriction.Visibility = account.Role == StaffRole.Administrator ? Visibility.Collapsed : Visibility.Visible;

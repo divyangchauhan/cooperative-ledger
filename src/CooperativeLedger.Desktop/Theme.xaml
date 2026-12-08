@@ -6,7 +6,7 @@
  <SolidColorBrush x:Key="Accent" Color="#a9bf63" />
  <local:BusinessLabel x:Key="BusinessLabel"/>
  <Style TargetType="DataGridRow"><Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource BusinessLabel}}"/></Style>
- <Style TargetType="Window"><Setter Property="FontFamily" Value="Arial" /><Setter Property="FontSize" Value="15" /><Setter Property="Foreground" Value="{StaticResource Ink}" /><Setter Property="Background" Value="{StaticResource Paper}" /></Style>
+ <Style TargetType="Window"><Setter Property="Icon" Value="/CooperativeLedger.Desktop;component/Assets/App.ico" /><Setter Property="FontFamily" Value="Arial" /><Setter Property="FontSize" Value="15" /><Setter Property="Foreground" Value="{StaticResource Ink}" /><Setter Property="Background" Value="{StaticResource Paper}" /></Style>
  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
  <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontFamily" Value="Georgia" /><Setter Property="FontSize" Value="30" /><Setter Property="Margin" Value="0,0,0,16" /></Style>
  <Style x:Key="Hint" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="{StaticResource Muted}" /><Setter Property="LineHeight" Value="22" /><Setter Property="Margin" Value="0,0,0,16" /></Style>

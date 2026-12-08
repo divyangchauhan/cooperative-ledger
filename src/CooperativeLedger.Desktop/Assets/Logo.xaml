@@ -1,0 +1,10 @@
+<DrawingImage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+ <DrawingImage.Drawing>
+  <DrawingGroup>
+   <GeometryDrawing Brush="#183c34"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,256,256" RadiusX="52" RadiusY="52" /></GeometryDrawing.Geometry></GeometryDrawing>
+   <GeometryDrawing Brush="#f7f8f3" Geometry="M 56,52 L 116,52 Q 128,52 128,64 Q 128,52 140,52 L 200,52 L 200,194 L 144,194 Q 132,194 128,204 Q 124,194 112,194 L 56,194 Z" />
+   <GeometryDrawing Brush="#183c34" Geometry="M 124,70 L 132,70 L 132,184 L 124,184 Z M 72,88 L 108,88 L 108,96 L 72,96 Z M 72,116 L 108,116 L 108,124 L 72,124 Z M 72,144 L 108,144 L 108,152 L 72,152 Z M 148,88 L 184,88 L 184,96 L 148,96 Z M 148,116 L 184,116 L 184,124 L 148,124 Z" />
+   <GeometryDrawing Brush="#a9bf63" Geometry="M 148,144 L 184,144 L 184,168 L 148,168 Z" />
+  </DrawingGroup>
+ </DrawingImage.Drawing>
+</DrawingImage>
