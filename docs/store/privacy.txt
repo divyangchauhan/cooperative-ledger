@@ -1,0 +1,19 @@
+Cooperative Ledger privacy policy
+Updated 8 December 2026
+
+Cooperative Ledger stores the society details, member records, membership dues, savings, loans, staff accounts and change history you enter on your computer. The app does not send these records to the developer. It has no advertising, analytics, telemetry or cloud synchronization.
+
+Data and access
+You choose the local folder that holds the ledger. The app remembers that folder in your Windows user profile. Staff accounts use the same selected ledger. Passwords are stored as salted hashes. The database and backup files are not encrypted by this app. Anyone with sufficient access to your Windows files may be able to read or copy them. Protect the Windows account and any backup drives.
+
+Backups and exports
+The app writes backups and Excel exports only to destinations you choose, or local safety folders before database upgrades and restoration. Backups include account password hashes and all ledger records. Excel exports exclude password hashes. You control whether to share these files. A destination you synchronize with a cloud service is subject to that service's policies.
+
+Retention and deletion
+The ledger stays in your chosen folder after uninstall. Reinstall the app and choose Open an existing ledger to use it again. Copy previous ledger preserves the original database and its older backups too. To remove the data, close the app and delete its data folder and any copies, backups and exports you no longer need. Check the data folder shown under Backup and export. Keep any records your society needs before deleting files. The developer cannot recover deleted local data or reset your administrator password.
+
+Microsoft Store and Windows
+Microsoft may process installation, update and diagnostic information under its own privacy settings and policy. This is separate from the app's local ledger records.
+
+Support
+Report software issues at https://github.com/divyangchauhan/cooperative-ledger/issues. Issues are public. Do not post member names, passwords, financial records, databases or unredacted screenshots. For questions about records held by a society, contact that society's administrator.

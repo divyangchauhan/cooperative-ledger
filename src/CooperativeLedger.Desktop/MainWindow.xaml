@@ -9,6 +9,7 @@
      <TextBlock x:Name="IdentityText" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="{StaticResource Muted}" />
      <Button x:Name="SignOutButton" Content="Sign out" Click="SignOut_Click" Visibility="Collapsed" />
     </StackPanel>
+    <Image Source="Assets/Logo.png" Width="48" Height="48" Margin="0,0,14,0" DockPanel.Dock="Left" VerticalAlignment="Center" AutomationProperties.Name="Cooperative Ledger logo" />
     <StackPanel><TextBlock Text="COOPERATIVE LEDGER" FontSize="13" FontWeight="Bold" /><TextBlock x:Name="SocietyHeading" FontFamily="Georgia" FontSize="25" Margin="0,6,0,0" /></StackPanel>
    </DockPanel>
   </Border>
@@ -98,6 +99,6 @@
     <TabItem Header="Savings"><ContentControl x:Name="SavingsHost" /></TabItem>
    </TabControl>
   </Grid>
-  <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,0"><TextBlock x:Name="StatusText" Text="Ready." AutomationProperties.LiveSetting="Polite" /></Border>
+  <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,0"><DockPanel><Button DockPanel.Dock="Right" Content="About and privacy" Click="About_Click" Margin="16,0,0,0" /><Button x:Name="ChooseLedgerButton" DockPanel.Dock="Right" Content="Choose another ledger" Click="ChooseLedger_Click" Visibility="Collapsed" Margin="16,0,0,0" /><TextBlock x:Name="StatusText" Text="Ready." VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" /></DockPanel></Border>
  </Grid>
 </Window>

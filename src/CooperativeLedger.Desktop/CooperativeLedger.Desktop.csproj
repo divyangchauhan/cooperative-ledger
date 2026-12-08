@@ -4,7 +4,16 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.0</Version>
+    <Version>1.0.1</Version>
+    <ApplicationIcon>Assets/App.ico</ApplicationIcon>
+    <Product>Cooperative Ledger</Product>
+    <Description>Offline member, dues, savings and loan records for cooperative societies.</Description>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../CooperativeLedger.Infrastructure/CooperativeLedger.Infrastructure.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/App.ico" />
+    <Resource Include="Assets/Logo.png" />
+    <EmbeddedResource Include="../../docs/store/privacy.txt" Link="Privacy.txt" LogicalName="CooperativeLedger.Privacy.txt" />
+    <Content Include="../../docs/store/licenses/**" Link="Licenses/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

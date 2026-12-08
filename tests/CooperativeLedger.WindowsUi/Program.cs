@@ -39,6 +39,8 @@ internal static partial class Program
         Console.WriteLine("Evidence: " + folder);
         try
         {
+            if (args.Length == 2 && args[1] == "--locations") { LocationJourney(); return 0; }
+            if (args.Length == 2 && args[1] == "--store") { StoreScreenshots(); return 0; }
             if (args.Length == 2 && args[1] == "--journeys") { Journeys(); return 0; }
             if (args.Length == 2 && args[1] == "--dues")
             {
@@ -167,8 +169,11 @@ internal static partial class Program
         Check(Find(Window("Loan ledger"),new PropertyCondition(AutomationElement.AutomationIdProperty,"LoanHeading")).Current.Name.Contains("monthly-1",StringComparison.Ordinal), "Member details open the selected loan ledger");
         Click("Close","Loan ledger");
         ((SelectionItemPattern)Named(Window("Member details"),"Membership dues",ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
-        Click("Open membership dues","Member details"); DuesStatus("Member selected from details");
-        Check(Id("TermsText").Current.Name.Contains("15 Aug 2024",StringComparison.Ordinal), "Member details open dues with the correct member selected");
+        Click("Open membership dues","Member details");
+        Wait(() => Id("TermsText").Current.Name.Contains("Member 0012", StringComparison.Ordinal), "member selected from details");
+        Check(Id("MemberHeading").Current.Name == "Asha S. Shah" &&
+            ((SelectionPattern)Id("MemberChoice").GetCurrentPattern(SelectionPattern.Pattern)).Current.GetSelection().Single().Current.Name.Contains("0012", StringComparison.Ordinal),
+            "Member details open dues with the correct member selected");
         Tab("Members"); SelectRow("MembersGrid", "0012"); Id("MembersGrid").SetFocus();
         System.Windows.Forms.SendKeys.SendWait("{ENTER}");
         Check(Window("Member details") != null, "Enter opens member details from the register");
@@ -325,10 +330,24 @@ internal static partial class Program
         System.Windows.Forms.SendKeys.SendWait("{HOME}" + string.Concat(Enumerable.Repeat("{DOWN}", index)));
     }
 
-    private static void Launch()
+    private static void Launch(string option = "--data-dir", string? location = null)
     {
+        location ??= Path.Combine(folder, "data");
+        var applicationId = Environment.GetEnvironmentVariable("LEDGER_PACKAGE_AUMID");
+        if (!string.IsNullOrWhiteSpace(applicationId))
+        {
+            var activator = (IApplicationActivationManager)new ApplicationActivationManager();
+            try
+            {
+                Marshal.ThrowExceptionForHR(activator.ActivateApplication(applicationId, option + " \"" + location + "\"", 0, out var processId));
+                process = Process.GetProcessById((int)processId);
+            }
+            finally { Marshal.ReleaseComObject(activator); }
+            Wait(() => Windows().Length > 0, "packaged application window");
+            return;
+        }
         var start = new ProcessStartInfo(executable) { UseShellExecute = false };
-        start.ArgumentList.Add("--data-dir"); start.ArgumentList.Add(Path.Combine(folder, "data"));
+        start.ArgumentList.Add(option); start.ArgumentList.Add(location);
         process = Process.Start(start)!;
         Wait(() => Windows().Length > 0, "application window");
     }

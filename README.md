@@ -81,9 +81,11 @@ Target Windows 10 and 11 on x86 and x64 computers. Windows 7 remains a compatibi
 
 For a portable build, extract the entire distribution ZIP and run `CooperativeLedger.Desktop.exe`. Keep the files together. The distribution includes the .NET runtime and needs no internet or separate database installation. This is a portable build, not a Windows installer.
 
-First run asks for the society name and administrator credentials. Under Accounts, create a separate staff account for daily use. Passwords require 8 to 256 characters without additional composition rules. Keep the administrator password available for staff password recovery. There is no email/password recovery service.
+First run asks you to create a ledger in an empty local folder or open a folder containing `ledger.sqlite`. A new ledger then asks for the society name and administrator credentials. Under Accounts, create a separate staff account for daily use. Passwords require 8 to 256 characters without additional composition rules. Keep the administrator password available for staff password recovery. There is no email/password recovery service.
 
-The application stores its database at `%LOCALAPPDATA%\CooperativeLedger\ledger.sqlite`, outside the installation folder. Updating or replacing application files preserves it. Application accounts share this Windows user profile; different Windows profiles do not automatically share the ledger. One application instance may use a data folder at a time.
+The application remembers your chosen folder. Records and safety copies stay there when the app is updated or uninstalled. If the folder moves or becomes unavailable, choose its new location; the app will not create an empty replacement. Sign out to use Choose another ledger. One application instance may use a data folder at a time. App accounts control access within the app; Windows file permissions control access to the database itself.
+
+If a previous ledger exists at `%LOCALAPPDATA%\CooperativeLedger`, first launch also offers Copy previous ledger. Close the old app, choose an empty destination, and use the new copy afterwards. The original database and its backups stay in place. The two copies do not synchronize. Copy any older backups you want to keep separately.
 
 For development with isolated synthetic data:
 
@@ -121,7 +123,7 @@ Each script accepts `-DotNet <path-to-dotnet.exe>` for a user-local SDK. The tes
 dotnet run --project tests/CooperativeLedger.Desktop.Smoke -- --inspect
 ```
 
-`publish.ps1` produces a self-contained Windows x64 ZIP. Use `-Runtime win-x86` for the 32-bit Windows build. No installer, automatic updater or release publication is included.
+`publish.ps1` produces a self-contained Windows x64 ZIP. Use `-Runtime win-x86` for the 32-bit Windows build. `package-msix.ps1` creates an unsigned x64/x86 MSIX bundle for the reserved Microsoft Store product. See the [Store release checklist](docs/store/README.md) for identity, assets, test results and remaining submission gates. Building a package does not publish it.
 
 To test the published executable and native dialogs through Windows UI Automation, run this on an unlocked interactive desktop. The driver creates synthetic data under `artifacts/windows-ui-*`, saves screenshots, and closes its own application process.
 

@@ -1,0 +1,119 @@
+[
+  {
+    "name": "ClosedXML",
+    "version": "0.105.1",
+    "license": "MIT",
+    "copyright": null,
+    "repository": "https://github.com/ClosedXML/ClosedXML",
+    "commit": "b4ebe47bd3ecebf8480dea7422188d16b35b9d9a",
+    "project": "https://github.com/ClosedXML/ClosedXML"
+  },
+  {
+    "name": "ClosedXML.Parser",
+    "version": "2.0.0",
+    "license": "MIT",
+    "copyright": null,
+    "repository": "https://github.com/ClosedXML/ClosedXML.Parser",
+    "commit": "658973aeedc2fe289e0ccba2bb9959f67692ded5",
+    "project": "https://github.com/ClosedXML/ClosedXML.Parser"
+  },
+  {
+    "name": "DocumentFormat.OpenXml",
+    "version": "3.1.1",
+    "license": "MIT",
+    "copyright": "© Microsoft Corporation. All rights reserved.",
+    "repository": "https://github.com/dotnet/Open-XML-SDK",
+    "commit": "f9e6ad7524e22b6b1f932deabc9055201b7870c0",
+    "project": "https://github.com/dotnet/Open-XML-SDK"
+  },
+  {
+    "name": "DocumentFormat.OpenXml.Framework",
+    "version": "3.1.1",
+    "license": "MIT",
+    "copyright": "© Microsoft Corporation. All rights reserved.",
+    "repository": "https://github.com/dotnet/Open-XML-SDK",
+    "commit": "f9e6ad7524e22b6b1f932deabc9055201b7870c0",
+    "project": "https://github.com/dotnet/Open-XML-SDK"
+  },
+  {
+    "name": "ExcelNumberFormat",
+    "version": "1.1.0",
+    "license": "MIT",
+    "copyright": null,
+    "repository": null,
+    "commit": null,
+    "project": "https://github.com/andersnm/ExcelNumberFormat"
+  },
+  {
+    "name": "Microsoft.Data.Sqlite",
+    "version": "10.0.15",
+    "license": "MIT",
+    "copyright": "© Microsoft Corporation. All rights reserved.",
+    "repository": "https://github.com/dotnet/dotnet",
+    "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "project": "https://docs.microsoft.com/dotnet/standard/data/sqlite/"
+  },
+  {
+    "name": "Microsoft.Data.Sqlite.Core",
+    "version": "10.0.15",
+    "license": "MIT",
+    "copyright": "© Microsoft Corporation. All rights reserved.",
+    "repository": "https://github.com/dotnet/dotnet",
+    "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "project": "https://docs.microsoft.com/dotnet/standard/data/sqlite/"
+  },
+  {
+    "name": "RBush.Signed",
+    "version": "4.0.0",
+    "license": "MIT",
+    "copyright": "Copyright © 2017-2024 Turning Code, LLC (and others)",
+    "repository": "https://github.com/viceroypenguin/RBush",
+    "commit": "b8690322abac35d835baa2fdca4a3918ed77a910",
+    "project": null
+  },
+  {
+    "name": "SixLabors.Fonts",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "copyright": "Copyright © Six Labors",
+    "repository": "https://github.com/SixLabors/Fonts",
+    "commit": "32bef42997adb10268369ca149777f00e4241ce9",
+    "project": "https://github.com/SixLabors/Fonts"
+  },
+  {
+    "name": "SQLitePCLRaw.bundle_e_sqlite3",
+    "version": "2.1.13",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2014-2024 SourceGear, LLC",
+    "repository": "https://github.com/ericsink/SQLitePCL.raw",
+    "commit": null,
+    "project": null
+  },
+  {
+    "name": "SQLitePCLRaw.core",
+    "version": "2.1.13",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2014-2024 SourceGear, LLC",
+    "repository": "https://github.com/ericsink/SQLitePCL.raw",
+    "commit": null,
+    "project": null
+  },
+  {
+    "name": "SQLitePCLRaw.lib.e_sqlite3",
+    "version": "2.1.13",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2014-2024 SourceGear, LLC",
+    "repository": "https://github.com/ericsink/SQLitePCL.raw",
+    "commit": null,
+    "project": null
+  },
+  {
+    "name": "SQLitePCLRaw.provider.e_sqlite3",
+    "version": "2.1.13",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2014-2024 SourceGear, LLC",
+    "repository": "https://github.com/ericsink/SQLitePCL.raw",
+    "commit": null,
+    "project": null
+  }
+]
