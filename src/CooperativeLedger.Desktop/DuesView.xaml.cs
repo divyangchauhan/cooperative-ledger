@@ -129,6 +129,7 @@ public partial class DuesView : UserControl
                 ActionNotice.Text = $"Due {posted.DueDate:dd MMM yyyy}. Displayed balances are as of {LedgerForm.Required(BalanceDate):dd MMM yyyy}.";
                 if (activeCharge.Outstanding <= 0) { ActionNotice.Text += " This charge is fully paid after all recorded receipts."; return; }
                 PaymentPanel.Visibility = Visibility.Visible;
+                PaymentReview.Text = $"Member {option.Member.MemberId} · {period.Start:dd MMM yyyy} to {period.End:dd MMM yyyy}\nRemaining after all receipts: INR {activeCharge.Outstanding:N2}.";
                 PaymentContext.Text = $"{option.Label} · Charge INR {posted.Assessed:N2}. Remaining after all recorded payments: INR {activeCharge.Outstanding:N2}.";
                 PaymentAmount.Text = activeCharge.Outstanding.ToString("0.00", CultureInfo.GetCultureInfo("en-IN"));
                 PaymentDate.SelectedDate = DateTime.Today;
@@ -176,6 +177,7 @@ public partial class DuesView : UserControl
         QuoteText.Text = $"{quote.Period.Start:dd MMM yyyy} to {quote.Period.End:dd MMM yyyy}: INR {quote.Amount:N2}. Due {due:dd MMM yyyy}. Active {quote.ActiveDays} of {quote.PeriodDays} days.";
         QuoteText.Visibility = Visibility.Visible; reviewed = true; PostButton.IsEnabled = true;
         DuesStatus.Text = "Preview only. Choose Post charge to add it to the ledger.";
+        Dispatcher.BeginInvoke(() => ChargePanel.BringIntoView());
     });
     private void Post_Click(object sender, RoutedEventArgs e) => Execute(() =>
     {

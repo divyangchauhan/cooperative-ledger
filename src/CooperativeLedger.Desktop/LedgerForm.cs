@@ -23,6 +23,8 @@ internal sealed class LedgerForm : Window
     public LedgerForm(Window owner, string title, string save, Action submit)
     {
         Owner = owner; Title = title; Width = 460; SizeToContent = SizeToContent.Height; MaxHeight = 740;
+        Style = (Style)FindResource(typeof(Window));
+        error.Visibility = Visibility.Collapsed;
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ResizeMode = ResizeMode.NoResize;
         Language = System.Windows.Markup.XmlLanguage.GetLanguage("en-IN");
         MaxHeight = Math.Min(740, SystemParameters.WorkArea.Height - 40);
@@ -41,7 +43,11 @@ internal sealed class LedgerForm : Window
             try { foreach (var date in dates) DateInput.Validate(date); submit(); submitted = true; DialogResult = true; }
             catch (Exception e)
             {
-                error.Text = e.Message; error.Visibility = Visibility.Visible;
+                error.Text = e.Message;
+                if (e.Message.Contains("Backdated corrections", StringComparison.OrdinalIgnoreCase)
+                    || e.Message.Contains("date order", StringComparison.OrdinalIgnoreCase))
+                    error.Text += " No entry was saved. If this is the actual receipt date, cancel and keep the original receipt for administrator review. Leave it unposted until a correction route is approved. Do not use a different date to bypass this check.";
+                error.Visibility = Visibility.Visible;
                 var target = namedFields.Select(item => (Key: item.Label.Replace(" in INR", "").Replace(" INR", "").Replace("Approved ", "").TrimEnd(' ', '%'), item.Field))
                     .OrderByDescending(item => item.Key.Length).FirstOrDefault(item => e.Message.Contains(item.Key, StringComparison.OrdinalIgnoreCase)).Field;
                 if (target is not null) { target.BringIntoView(); target.Focus(); if (target is TextBox text) text.SelectAll(); }
@@ -113,7 +119,15 @@ internal sealed class LedgerForm : Window
     private T Add<T>(string label, T control) where T : Control
     {
         fields.Children.Add(new Label { Content = label, Target = control });
+        void ClearError() { error.Text = ""; error.Visibility = Visibility.Collapsed; }
+        if (control is TextBox text) text.TextChanged += (_, _) => ClearError();
+        if (control is ComboBox choice) choice.SelectionChanged += (_, _) => ClearError();
         AutomationProperties.SetName(control, label); namedFields.Add((label, control)); fields.Children.Add(control); return control;
+    }
+    public CheckBox Confirmation(string label)
+    {
+        var field = new CheckBox { Content = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap }, Margin = new(0, 12, 0, 12) };
+        AutomationProperties.SetName(field, label); fields.Children.Add(field); return field;
     }
     public TextBox Text(string label, string value = "")
     {

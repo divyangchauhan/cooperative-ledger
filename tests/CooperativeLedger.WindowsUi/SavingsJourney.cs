@@ -77,9 +77,13 @@ internal static partial class Program
             && Query("SELECT COUNT(DISTINCT json_extract(payload,'$.Enrollment.SchemeId')) FROM savings_entries") == "1", "Two members attach to the same policy without duplicating it");
         Check(Id("SavingsTotals").Current.Name.Contains("balance INR 0.00"),"Members sharing a policy retain separate savings balances");
         Fill("SavingsSearch","0001"); AsOf("11 February 2026");
+        if (!BackgroundReview)
+        {
         Tab("Backup and export"); Click("Back up now"); SaveDialog("Save a complete backup","savings.sqlite"); Status("Backup saved");
         Click("Export all to Excel"); SaveDialog("Export all to Excel","savings.xlsx"); Status("Excel export saved");
         Check(System.IO.File.Exists(System.IO.Path.Combine(folder,"savings.xlsx")), "Savings export saved through native dialog");
+        }
+        else Console.WriteLine("UNTESTED: Native backup/export dialogs in background mode.");
         CloseApp(); Launch(); SignIn("admin",AdminPassword); Tab("Savings"); AsOf("11 February 2026");
         Check(Id("SavingsTotals").Current.Name.Contains("450.00"), "Savings balance survives application restart");
         Check(Query("SELECT COUNT(*) FROM savings_entries WHERE json_extract(payload,'$.Transaction.Id') IS NOT NULL") == "3", "Rejected and cancelled forms did not create transactions");

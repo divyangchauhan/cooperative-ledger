@@ -8,3 +8,6 @@ TestResults/
 *.db*
 *.xlsx
 *.backup
+
+# Local desktop review reports, captures and scoring artifacts.
+/docs/reviews/desktop-ui/

@@ -7,6 +7,7 @@ namespace CooperativeLedger.Desktop;
 
 public partial class LoanDetailView : UserControl
 {
+    public event Action? EntryRecorded;
     private readonly LedgerApplication ledger;
     private readonly Guid session;
     private LoanRecord loan;
@@ -99,22 +100,31 @@ public partial class LoanDetailView : UserControl
         {
             if (LoanBalanceDate.SelectedDate < receipt!.Date.ToDateTime(TimeOnly.MinValue)) LoanBalanceDate.SelectedDate = receipt.Date.ToDateTime(TimeOnly.MinValue);
             Refresh(); LoanLedgerStatus.Text = $"Payment recorded: INR {receipt.Amount:N2} on {receipt.Date:dd MMM yyyy}. Interest INR {receipt.Interest:N2}; principal INR {receipt.Principal:N2}, including extra principal INR {receipt.ExtraPrincipal:N2}. Balances above include this receipt.";
+            EntryRecorded?.Invoke();
         }
     });
     private void Interest_Click(object sender, RoutedEventArgs e) => Execute(() =>
     {
-        DatePicker end = null!;
-        var form = new LedgerForm(Window.GetWindow(this), "Post loan interest", "Post interest", () => ledger.PostLoanInterest(session, loan.Id, LedgerForm.Required(end)));
+        DatePicker end = null!; CheckBox receiptsReviewed = null!;
+        var form = new LedgerForm(Window.GetWindow(this), "Post loan interest", "Post interest", () =>
+        {
+            var through = LedgerForm.Required(end);
+            if (receiptsReviewed.IsChecked != true) throw new LedgerException("Confirm that all receipts through the chosen month have been entered before closing it.");
+            ledger.PostLoanInterest(session, loan.Id, through);
+        });
         form.UseLoanLayout(form.Title);
         form.Context($"{identity.FullName} · {loan.Reference} · Member {identity.MemberId}");
         form.Hint(ClosedHeading.Text + ". " + PostingNotice.Text);
         form.Hint("Enter all receipts through the selected month first. Posting closes that month and earlier months. You cannot enter receipts into a closed month, and reopening or reversing it is not available. Repeating a posting does not duplicate interest or installments.");
-        end = form.Date("Close through month end", DateOnly.FromDateTime(new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddDays(-1)));
+        end = form.Date("Close through month end", null);
+        receiptsReviewed = form.Confirmation("I have entered all receipts through the chosen month.");
+        end.SelectedDateChanged += (_, _) => receiptsReviewed.IsChecked = false;
         if (form.ShowDialog() == true)
         {
             var postedThrough = LedgerForm.Required(end);
             if (LoanBalanceDate.SelectedDate < postedThrough.ToDateTime(TimeOnly.MinValue)) LoanBalanceDate.SelectedDate = postedThrough.ToDateTime(TimeOnly.MinValue);
             Refresh(); LoanLedgerStatus.Text = $"Interest posted through {postedThrough:dd MMM yyyy}. Balances above include this posting. The next installment appears from its due date.";
+            EntryRecorded?.Invoke();
         }
     });
 }
