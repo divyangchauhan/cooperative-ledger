@@ -31,7 +31,9 @@ Full backups and Excel exports include savings accounts, dated policies, enrollm
 - Save a complete SQLite backup to a chosen folder or removable drive. Restore a validated backup as an administrator, with a retained copy of the previous database.
 - Export society details, members, fee policies, dues assessments, payments, loan records, staff and change history to Excel. Password hashes stay out of Excel. Exports split large tables across worksheets. Excel does not need to be installed.
 
-Yearly loan calculations, historical Excel import, late fees and printable statements remain planned. Their requirements and unresolved financial rules are in [the foundation spec](docs/specs/desktop-foundation.md). No payment allocation preview or in-app Excel importer is required.
+Administrators can import the app's Excel exports or a simplified template containing member details, monthly loans, EMI payments and savings transactions. Each format has its own import and save-template buttons. Imports show record counts, errors and per-member totals before adding records. Identical records are skipped and conflicts block the import. See [the Excel import contract](docs/specs/excel-import.md).
+
+Yearly loan calculations, arbitrary spreadsheet migration, opening balances, late fees and printable statements remain planned. Their requirements and unresolved financial rules are in [the foundation spec](docs/specs/desktop-foundation.md).
 
 ## Membership dues
 
@@ -79,7 +81,9 @@ The loan page shows posted principal, unpaid interest and overdue installments s
 
 Target Windows 10 and 11 on x86 and x64 computers. Windows 7 remains a compatibility goal, not a supported target: the current .NET 10 runtime cannot run there. Verify the exact Windows edition/build before rollout; a Windows 11 development run does not establish Windows 10 compatibility. See [validation](docs/validation.md) for tested environments.
 
-For a portable build, extract the entire distribution ZIP and run `CooperativeLedger.Desktop.exe`. Keep the files together. The distribution includes the .NET runtime and needs no internet or separate database installation. This is a portable build, not a Windows installer.
+For the regular installer, run `CooperativeLedger-1.0.2-Setup.exe`. It installs for the current Windows user, adds a Start menu shortcut and provides an uninstaller. It chooses x64 or x86 for the computer and includes the .NET runtime. It contains no ledger, sample records or preset accounts. Updates and uninstall leave the selected ledger folder intact. The direct-download installer is unsigned, so Windows can show an unknown-publisher warning.
+
+For a portable build, extract the entire distribution ZIP and run `CooperativeLedger.Desktop.exe`. Keep the files together. The distribution includes the .NET runtime and needs no internet or separate database installation.
 
 First run asks you to create a ledger in an empty local folder or open a folder containing `ledger.sqlite`. A new ledger then asks for the society name and administrator credentials. Under Accounts, create a separate staff account for daily use. Passwords require 8 to 256 characters without additional composition rules. Keep the administrator password available for staff password recovery. There is no email/password recovery service.
 
@@ -103,7 +107,23 @@ To restore, sign in as administrator and choose a backup. The app checks the dat
 
 On a replacement computer, create a temporary society/administrator, then restore the backup. The backup replaces those temporary records. If the current database is damaged and cannot open, startup offers backup recovery and retains the damaged file. This recovery path relies on access to the local Windows profile, consistent with the agreed simple local-security model.
 
-Export all to Excel saves a readable snapshot of every implemented business record type. It is not a full restore file. Use SQLite backups to recover account credentials and settings. The workbook includes Members, Staff, Change history, Export information, Fee policies, Dues assessments, Dues payments, Loans, Loan entries and Loan allocations. Stable internal IDs connect payments to their installments or assessments and loans to their members. All amounts use INR with two decimal places. Annual rates retain their recorded precision.
+Export all to Excel saves a readable, importable snapshot of every implemented business record type. Use SQLite backups to recover account credentials and settings. The workbook includes members, staff, change history, export information, fees, dues, loans and savings, with their posted transactions and allocations. Stable internal IDs connect records. All amounts use INR with two decimal places. Annual rates retain their recorded precision.
+
+### Import from Excel
+
+Sign in as an administrator and open Backup and export. Choose Import using export template for an app-exported .xlsx workbook. Review Records, Balances after import and Errors. Click Import records only after checking the totals. Cancelling the preview changes nothing.
+
+Save export template creates the original full-record layout. Save simplified template creates five blank sheets for Members, Loans, Loan payments, Savings deposits and Savings withdrawals, plus a guide. Paste values into the simplified sheets from row 8 and keep headers in row 7. Keep Member ID and loan reference cells formatted as Text before pasting so leading zeros survive. Use yyyy-MM-dd dates or Excel date cells. Blank membership fields default to yearly/calendar membership starting on the joining date.
+
+Choose Import using simplified template for the simple workbook. Enter missing loan approval dates and savings opening dates in the setup window. Choose a shared savings policy and first full contribution month for each listed account, or explicitly choose balance only. Confirm the actual order if deposits and withdrawals share a date. Existing assigned accounts retain their policy.
+
+Select the completed month-end through which to post loan interest. The app processes receipts in date order, calculates interest and principal allocations with the approved monthly policy, then closes through that month. Include every receipt for those months before importing; backdated corrections to closed history are not supported. The default cutoff is the last completed month. Review Calculations and Balances after import before confirming.
+
+The simplified import calculates savings balances and contribution allocations for assigned accounts. Savings interest remains uncredited pending approved rules. It does not create membership charges or receipts. Different EMI due-date arrangements and yearly loan calculations remain unsupported. Give separate payments with the same date and amount distinct references. Use the exported workbook when same-day savings transactions need a more detailed order than all deposits before withdrawals or the reverse.
+
+Keep the exported IDs, linked rows, allocations and savings Entry order when importing financial history. Formulas, broken links, conflicting records and inconsistent totals block the entire import. Balance cells are checks against transactions; they cannot create opening balances. This version does not convert arbitrary spreadsheets.
+
+Excel import adds records and skips exact matches. It retains current society details, staff accounts, passwords and local change history. A complete SQLite safety backup is saved in BeforeImport inside the data folder. The preview expires after 30 minutes and must be repeated if ledger records change before confirmation. Supported workbooks are .xlsx, up to 25 MB and 100,000 data rows.
 
 Opening an older database upgrades it to schema 5 and first saves the old file under `BeforeUpgrade`. Restoring an older backup upgrades a temporary copy before replacing the live database. The original backup stays unchanged. Backup validation replays loan and savings entries against their recorded policies to reject inconsistent balances or allocations.
 
@@ -125,6 +145,8 @@ dotnet run --project tests/CooperativeLedger.Desktop.Smoke -- --inspect
 
 `publish.ps1` produces a self-contained Windows x64 ZIP. Use `-Runtime win-x86` for the 32-bit Windows build. `package-msix.ps1` creates an unsigned x64/x86 MSIX bundle for the reserved Microsoft Store product. See the [Store release checklist](docs/store/README.md) for identity, assets, test results and remaining submission gates. Building a package does not publish it.
 
+`package-installer.ps1 -Iscc <path-to-ISCC.exe>` builds the regular x64/x86 Windows installer using Inno Setup 6. It also accepts `-DotNet`. Each build uses a fresh staging folder and rejects database files, workbooks, signing keys and development artifacts. Application and Store versions derive from the desktop project. The installer keeps a fixed application ID and installation folder for later updates.
+
 To test the published executable and native dialogs through Windows UI Automation, run this on an unlocked interactive desktop. The driver creates synthetic data under `artifacts/windows-ui-*`, saves screenshots, and closes its own application process.
 
 ```powershell
@@ -135,7 +157,7 @@ dotnet run --project tests/CooperativeLedger.WindowsUi -c Release -- artifacts/p
 
 The [staff workflow UX review](docs/reviews/staff-ux/README.md) contains the independent council scores, task sequences and Windows evidence. The local isolated demo starts with `artifacts/staff-ux-demo/Start-demo.cmd`; its synthetic account details are in that folder's `CREDENTIALS.txt`. The launcher supplies a separate data directory.
 
-[ADR 0002](docs/adr/0002-local-windows-desktop.md) supersedes the old cloud architecture. Domain types and application operations have no WPF dependency. Infrastructure owns SQLite and Excel output. The desktop handles interaction and calls application operations directly. There is no HTTP listener or Windows service.
+[ADR 0002](docs/adr/0002-local-windows-desktop.md) supersedes the old cloud architecture. Domain types and application operations have no WPF dependency. Infrastructure owns SQLite and Excel reading and writing. The desktop handles interaction and calls application operations directly. There is no HTTP listener or Windows service.
 
 The theme preserves the earlier ink `#183c34`, muted `#62736b`, paper `#f7f8f3`, line `#dce3d9` and Arial/Georgia typography. The login layout was provisional and has been replaced.
 

@@ -79,7 +79,7 @@ public partial class MainWindow : Window
             AccessPanel.Visibility = Visibility.Collapsed;
             ChooseLedgerButton.Visibility = Visibility.Collapsed;
             Workspace.Visibility = SignOutButton.Visibility = Visibility.Visible;
-            AdminAccountsPanel.Visibility = RestorePanel.Visibility = account.Role == StaffRole.Administrator ? Visibility.Visible : Visibility.Collapsed;
+            AdminAccountsPanel.Visibility = RestorePanel.Visibility = ExcelImportPanel.Visibility = account.Role == StaffRole.Administrator ? Visibility.Visible : Visibility.Collapsed;
             RestoreRestriction.Visibility = account.Role == StaffRole.Administrator ? Visibility.Collapsed : Visibility.Visible;
             Workspace.SelectedIndex = 0;
             if (account.Role == StaffRole.Administrator) StaffGrid.ItemsSource = ledger.GetStaff(session);
@@ -195,6 +195,58 @@ public partial class MainWindow : Window
             ShowAccess();
             MessageBox.Show(this, "Backup restored. The previous database is saved at:\n\n" + result.PreviousDatabasePath, "Restore complete");
         }, "Backup restored. Sign in using an account from that backup.", "Restore could not finish. If the backup was rejected, the current ledger is unchanged. Choose another valid backup. ");
+    }
+    private async void ExcelTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog { Title = "Save Excel import template", Filter = "Excel workbook (*.xlsx)|*.xlsx", FileName = "cooperative-import-template.xlsx", OverwritePrompt = false };
+        if (!ChooseDestination(dialog)) return;
+        await Run(() => Task.Run(() => ledger.SaveExcelTemplate(session, dialog.FileName)), "Excel import template saved to " + dialog.FileName);
+    }
+    private async void ExcelImport_Click(object sender, RoutedEventArgs e)
+    {
+        if (!CanDiscard()) return;
+        var dialog = new OpenFileDialog { Title = "Choose Excel workbook to import", Filter = "Excel workbook (*.xlsx)|*.xlsx" };
+        if (dialog.ShowDialog(this) != true) return;
+        ExcelImportPreview? preview = null;
+        await Run(async () => preview = await Task.Run(() => ledger.PreviewExcelImport(session, dialog.FileName)), "Excel workbook checked. Review the preview before importing.");
+        if (preview is null) return;
+        var window = new ExcelImportWindow(ledger, session, preview) { Owner = this };
+        try
+        {
+            if (window.ShowDialog() != true) { SetStatus("Excel import cancelled. No records were changed."); return; }
+            FinishExcelImport(window.Receipt!);
+        }
+        finally { ledger.CancelExcelImport(session, preview.Id); }
+    }
+    private async void SimpleExcelTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog { Title = "Save simplified Excel template", Filter = "Excel workbook (*.xlsx)|*.xlsx", FileName = "cooperative-simple-import.xlsx", OverwritePrompt = false };
+        if (!ChooseDestination(dialog)) return;
+        await Run(() => Task.Run(() => ledger.SaveSimpleExcelTemplate(session, dialog.FileName)), "Simplified Excel template saved to " + dialog.FileName);
+    }
+    private async void SimpleExcelImport_Click(object sender, RoutedEventArgs e)
+    {
+        if (!CanDiscard()) return;
+        var dialog = new OpenFileDialog { Title = "Choose simplified Excel workbook", Filter = "Excel workbook (*.xlsx)|*.xlsx" };
+        if (dialog.ShowDialog(this) != true) return;
+        SimpleImportSetup? setup = null;
+        await Run(async () => setup = await Task.Run(() => ledger.PrepareSimpleExcelImport(session, dialog.FileName)), "Simplified workbook checked. Complete the import setup and review the calculated balances.");
+        if (setup is null) return;
+        try
+        {
+            var window = new SimpleImportSetupWindow(ledger, session, setup) { Owner = this };
+            if (window.ShowDialog() == true) FinishExcelImport(window.Receipt!);
+            else SetStatus("Simplified import cancelled. No records were changed.");
+        }
+        finally { ledger.CancelSimpleExcelImport(session, setup.Id); }
+    }
+    private void FinishExcelImport(ExcelImportReceipt receipt)
+    {
+        SearchInput.Clear(); RefreshMembers(); ClearEditor();
+        DuesHost.Content = new DuesView(ledger, session);
+        LoanHost.Content = new LoanView(ledger, session);
+        SavingsHost.Content = new SavingsView(ledger, session);
+        SetStatus($"Imported {receipt.Added} records. Safety backup: {receipt.SafetyBackupPath}");
     }
     private bool ChooseDestination(SaveFileDialog dialog)
     {

@@ -13,7 +13,7 @@ Partner Center says the reserved app must be submitted within three months. The 
 
 ## Build
 
-The desktop project owns application version 1.0.1. Packaging derives 1.0.1.0, keeping the Store revision at zero. identity.json contains the values read from Partner Center.
+The desktop project owns application version 1.0.2. Packaging derives 1.0.2.0, keeping the Store revision at zero. identity.json contains the values read from Partner Center. The 1.0.2 package adds both Excel import formats. Its local build does not establish submission or certification. The submission status above is historical and must be checked in Partner Center before upload.
 
 ```powershell
 .\scripts\generate-brand-assets.ps1

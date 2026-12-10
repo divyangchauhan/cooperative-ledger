@@ -270,6 +270,13 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
     {
         using var db = Open();
         using var transaction = db.BeginTransaction(deferred: true);
+        var result = ReadExport(db, transaction, now);
+        transaction.Commit();
+        return result;
+    }
+
+    private static ExportSnapshot ReadExport(SqliteConnection db, SqliteTransaction transaction, DateTimeOffset now)
+    {
         using var society = Command(db, "SELECT name FROM society WHERE id=1", transaction);
         var name = (string)society.ExecuteScalar()!;
         var members = ReadMembers(db, transaction);
@@ -282,7 +289,6 @@ public sealed partial class SqliteLedgerStore : ILedgerStore
         var loans = ReadLoans(db, transaction);
         var loanEntries = ReadLoanEntries(db, transaction);
         var savings = ReadSavings(db, transaction);
-        transaction.Commit();
         return new(name, now, members, staff, history, fees, assessments, payments, loans, loanEntries, savings.Changes);
     }
 

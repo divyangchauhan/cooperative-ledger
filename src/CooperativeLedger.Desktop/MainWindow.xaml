@@ -73,7 +73,13 @@
       <TextBlock Text="Export all to Excel" FontFamily="Georgia" FontSize="23" Margin="0,0,0,12" />
       <TextBlock Text="Export society details, members, fee policies, dues, payments, loans, staff and change history. Member IDs stay as text. Excel does not need to be installed." Style="{StaticResource Hint}" />
       <Button Content="Export all to Excel" HorizontalAlignment="Left" Click="Export_Click" />
-      <TextBlock Text="Use a complete backup to restore the application. Excel exports are for reading and sharing your records." Style="{StaticResource Hint}" Margin="0,12,0,28" />
+      <TextBlock Text="Excel exports can be imported as business records after validation. Use a complete SQLite backup to recover login accounts and settings too." Style="{StaticResource Hint}" Margin="0,12,0,20" />
+      <StackPanel x:Name="ExcelImportPanel" Margin="0,0,0,28">
+       <TextBlock Text="Import from Excel" FontFamily="Georgia" FontSize="23" Margin="0,0,0,12" />
+       <TextBlock Text="Export template keeps the app's saved records and allocations. Simplified template takes member details, monthly loans, total EMI payments and savings transactions, then calculates supported figures in the app. Both show a preview and retain a safety backup." Style="{StaticResource Hint}" />
+       <WrapPanel><Button Content="Import using export template" Click="ExcelImport_Click"/><Button Content="Save export template" Click="ExcelTemplate_Click"/></WrapPanel>
+       <WrapPanel><Button Content="Import using simplified template" Click="SimpleExcelImport_Click"/><Button Content="Save simplified template" Click="SimpleExcelTemplate_Click"/></WrapPanel>
+      </StackPanel>
       <StackPanel x:Name="RestorePanel"><TextBlock Text="Restore a backup" FontFamily="Georgia" FontSize="23" Margin="0,0,0,12" /><TextBlock Text="Restore replaces the current ledger and signs everyone out. The current database is kept as a safety copy. Sign in afterwards using an account from the restored backup." Style="{StaticResource Hint}" /><Button Content="Choose backup to restore" HorizontalAlignment="Left" Click="Restore_Click" /></StackPanel>
       <TextBlock x:Name="RestoreRestriction" Text="Restoring a backup requires an administrator. Sign in as administrator to choose a backup; staff can still back up and export records." Margin="0,12,0,0"/>
       <TextBlock Text="Data folder" FontWeight="Bold" Margin="0,28,0,6" /><TextBlock x:Name="DataFolderText" Foreground="{StaticResource Muted}" />

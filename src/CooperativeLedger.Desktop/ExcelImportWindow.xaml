@@ -1,0 +1,36 @@
+<Window x:Class="CooperativeLedger.Desktop.ExcelImportWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Review Excel import" Width="1100" Height="760" MinWidth="850" MinHeight="580" Language="en-IN"
+ WindowStartupLocation="CenterOwner" Style="{StaticResource {x:Type Window}}">
+ <Grid Margin="24">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel><TextBlock Text="Review Excel import" Style="{StaticResource Heading}"/>
+   <TextBlock x:Name="ImportSource" TextWrapping="Wrap"/>
+   <TextBlock Text="Adds new business records and skips identical records. Conflicts block the entire import. Current society details, passwords, staff accounts and local change history are retained." Style="{StaticResource Hint}" Margin="0,8,0,0"/>
+  </StackPanel>
+  <TextBlock x:Name="ImportSummary" Grid.Row="1" FontWeight="Bold" TextWrapping="Wrap" Margin="0,12" AutomationProperties.LiveSetting="Polite"/>
+  <TabControl Grid.Row="2" x:Name="ImportTabs">
+   <TabItem x:Name="CalculationsTab" Header="Calculations" Visibility="Collapsed"><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="CalculationDetails" TextWrapping="Wrap" Margin="16"/></ScrollViewer></TabItem>
+   <TabItem Header="Records"><DataGrid x:Name="ImportCounts" Margin="12" AutoGenerateColumns="False" AutomationProperties.Name="Import record counts">
+    <DataGrid.Columns><DataGridTextColumn Header="Records" Binding="{Binding Records}" Width="*"/><DataGridTextColumn Header="New" Binding="{Binding Added}" Width="100"/><DataGridTextColumn Header="Already present" Binding="{Binding Skipped}" Width="140"/></DataGrid.Columns>
+   </DataGrid></TabItem>
+   <TabItem Header="Balances after import"><Grid Margin="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <TextBlock Text="INR totals include all saved entries. Loan principal and interest cover calculated loans only; register-only loans are counted separately. Unposted interest and expected savings contributions are excluded." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
+    <DataGrid x:Name="ImportBalances" Grid.Row="1" AutoGenerateColumns="False" AutomationProperties.Name="Balances after import">
+     <DataGrid.Columns><DataGridTextColumn Header="Member ID" Binding="{Binding MemberId}" Width="95"/><DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" MinWidth="130"/>
+      <DataGridTextColumn Header="Dues unpaid" Binding="{Binding DuesUnpaid, StringFormat=N2}" Width="105"/><DataGridTextColumn Header="Savings" Binding="{Binding Savings, StringFormat=N2}" Width="105"/>
+      <DataGridTextColumn Header="Loan principal" Binding="{Binding CalculatedLoanPrincipal, StringFormat=N2}" Width="115"/><DataGridTextColumn Header="Posted interest" Binding="{Binding PostedLoanInterest, StringFormat=N2}" Width="120"/>
+      <DataGridTextColumn Header="Register-only loans" Binding="{Binding RegisterOnlyLoans}" Width="150"/>
+     </DataGrid.Columns>
+    </DataGrid></Grid></TabItem>
+   <TabItem x:Name="ErrorsTab" Header="Errors"><DataGrid x:Name="ImportErrors" Margin="12" RowHeight="NaN" MinRowHeight="42" AutoGenerateColumns="False" AutomationProperties.Name="Import errors">
+    <DataGrid.Columns><DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="190"/><DataGridTextColumn Header="What to fix" Binding="{Binding Message}" Width="*"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Padding" Value="4"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn></DataGrid.Columns>
+   </DataGrid></TabItem>
+  </TabControl>
+  <StackPanel Grid.Row="3" Margin="0,14,0,0"><TextBlock x:Name="ImportStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+   <DockPanel Margin="0,10,0,0"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button x:Name="ImportCancel" Content="Cancel" IsCancel="True"/><Button x:Name="ImportConfirm" Content="Import records" Style="{StaticResource Primary}" Click="Import_Click"/></StackPanel>
+    <TextBlock Text="A complete safety backup will be saved before import." VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+   </DockPanel>
+  </StackPanel>
+ </Grid>
+</Window>
