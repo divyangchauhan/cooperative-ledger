@@ -48,6 +48,8 @@ internal static partial class Program
         Console.WriteLine("Evidence: " + folder);
         try
         {
+            if (args.Length == 2 && args[1] == "--excel") { ExcelImportJourney(); return 0; }
+            if (args.Length == 2 && args[1] == "--simple-excel") { SimpleExcelJourney(); return 0; }
             if (args.Length == 2 && args[1] == "--locations") { LocationJourney(); return 0; }
             if (args.Length == 2 && args[1] == "--store") { StoreScreenshots(); return 0; }
             if (args.Length == 2 && args[1] == "--core-background") { if (!BackgroundReview) throw new InvalidOperationException("Requires isolated desktop."); BackgroundCore(); return 0; }

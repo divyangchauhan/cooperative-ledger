@@ -38,7 +38,15 @@ public sealed partial class LedgerApplication(ILedgerStore store, ILedgerExporte
         }
     }
 
-    public void SignOut(Guid session) { lock (gate) sessions.Remove(session); }
+    public void SignOut(Guid session)
+    {
+        lock (gate)
+        {
+            sessions.Remove(session);
+            foreach (var key in importPlans.Where(p => p.Value.Session == session).Select(p => p.Key).ToArray()) importPlans.Remove(key);
+            foreach (var key in simplePlans.Where(p => p.Value.Session == session).Select(p => p.Key).ToArray()) simplePlans.Remove(key);
+        }
+    }
     public StaffAccount CurrentAccount(Guid session) { lock (gate) return Authorize(session); }
     public BackupReceipt? LastBackup(Guid session) { lock (gate) { Authorize(session); return store.LastBackup; } }
 
@@ -128,6 +136,8 @@ public sealed partial class LedgerApplication(ILedgerStore store, ILedgerExporte
             Authorize(session, admin: true);
             var receipt = store.Restore(source);
             sessions.Clear();
+            importPlans.Clear();
+            simplePlans.Clear();
             return receipt;
         }
     }

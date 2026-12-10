@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <ApplicationIcon>Assets/App.ico</ApplicationIcon>
     <Product>Cooperative Ledger</Product>
     <Description>Offline member, dues, savings and loan records for cooperative societies.</Description>

@@ -13,6 +13,12 @@ Cooperative Ledger is a Windows WPF desktop application for local society record
 7. Use Backup and export to save a backup and an Excel workbook to new filenames. Restoring a backup requires an administrator and signs out the current session.
 8. About and privacy is available on the first-run, sign-in and signed-in screens without internet access.
 
+## Excel import in 1.0.2
+
+Sign in as administrator and open Backup and export. Save export template and Save simplified template produce blank workbooks. Import using export template accepts app exports. Import using simplified template accepts member details, monthly loans, EMI payments and savings transactions, then asks for missing setup dates and shared savings policies. Calculate and preview shows the financial results before confirmation. Cancel changes nothing. Confirmation creates a complete safety backup before adding records. Repeating the same workbook skips identical records; conflicts block the import.
+
+The package contains no sample ledger or preset accounts. Savings interest remains uncredited, and membership charges remain a separate reviewed operation.
+
 ## Restricted capabilities
 
 runFullTrust is required for the WPF desktop executable, SQLite database access and native file dialogs. The process runs with the signed-in Windows user's ordinary permissions; it does not request elevation.
