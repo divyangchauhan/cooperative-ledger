@@ -28,7 +28,8 @@ public partial class MemberDetailsWindow : Window
         {
             var details = ledger.GetMemberDetails(session, memberId, BalanceDate); var member = details.Member;
             LastViewedDate = BalanceDate;
-            DetailsHeading.Text = $"{member.MemberId} · {member.FullName}";
+            DetailsHeading.Text = member.FullName;
+            DetailsIdentifier.Text = $"Member ID {member.MemberId}";
             DetailsMembership.Text = $"Joined {member.JoiningDate:dd MMM yyyy}. Membership {member.Terms.StartDate:dd MMM yyyy} to {(member.Terms.EndDate is {} end ? end.ToString("dd MMM yyyy") : "no end date")}. {member.Terms.Frequency}, {member.Terms.Basis} billing.";
             var totals = details.DuesSummary;
             DetailsDuesSummary.Text = $"Membership dues: assessed INR {totals.Assessed:N2} · paid INR {totals.Paid:N2} · outstanding INR {totals.Outstanding:N2} · overdue INR {totals.Overdue:N2}\n{totals.PendingCount} unpaid posted periods, {totals.OverdueCount} overdue.";
@@ -43,7 +44,7 @@ public partial class MemberDetailsWindow : Window
             DetailsLoanSummary.Text = details.Loans.Count == 0 ? "No loans recorded for this member as of this date."
                 : calculated.Length == 0 ? $"{details.Loans.Count} loans. Balances are not calculated until their calculation policy is enabled."
                 : $"{details.Loans.Count} loans. Calculated balances: principal INR {calculated.Sum(l => l.Principal):N2} · posted interest INR {calculated.Sum(l => l.PostedInterest):N2} · overdue INR {calculated.Sum(l => l.Overdue):N2}. {details.Loans.Count - calculated.Length} loans not calculated.";
-            MemberLoansHint.Text = details.Loans.Count == 0 ? "No loans recorded for this member as of this date." : "Balances use posted records. Unposted interest is excluded. Blank balances mean calculations are not enabled.";
+            MemberLoansHint.Text = details.Loans.Count == 0 ? "No loans recorded for this member as of this date." : "Posted balances only. Overdue installments are included in principal and interest; do not add them again. Unposted interest is excluded. Blank balances mean calculations are not enabled.";
             var savings = details.Savings;
             MemberSavingsGrid.ItemsSource = savings.Transactions.Reverse().ToArray();
             MemberSavingsSummary.Text = savings.Account is null ? "No savings account open as of this date. Open the savings ledger to create one."
@@ -74,8 +75,9 @@ public partial class MemberDetailsWindow : Window
     {
         if (MemberLoanTerms is null) return;
         OpenMemberLoan.IsEnabled = MemberLoansGrid.SelectedItem is MemberLoanDetails;
-        if (MemberLoansGrid.SelectedItem is not MemberLoanDetails selected) { MemberLoanTerms.Text = ""; return; }
+        if (MemberLoansGrid.SelectedItem is not MemberLoanDetails selected) { MemberLoanTerms.Text = ""; SelectedLoanReference.Text = "Select a loan above."; return; }
         var loan = selected.Item.Loan;
+        SelectedLoanReference.Text = "Selected loan " + loan.Reference;
         MemberLoanTerms.Text = $"Approved {loan.ApprovedOn:dd MMM yyyy} · Disbursed {loan.DisbursedOn:dd MMM yyyy} · Repayment {loan.RepaymentFrequency} · Interest posting {loan.InterestPostingFrequency}\n"
             + (loan.FirstInstallmentOn is {} first ? $"First installment {first:dd MMM yyyy}, agreed INR {loan.AgreedInstallment:N2}. " : "Agreed installment not recorded. ")
             + $"Calculation rules: {(loan.CalculationRulesVersion == MonthlyLoans.Policy ? "Approved monthly policy" : loan.CalculationStatus)}.\n{loan.Notes}";

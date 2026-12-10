@@ -21,6 +21,7 @@ internal static partial class Program
     private static string folder = "";
     private static int passed;
     private static int step;
+    private static readonly bool BackgroundReview = Environment.GetEnvironmentVariable("LEDGER_BACKGROUND_REVIEW") == "1";
     private static readonly bool Review = Environment.GetEnvironmentVariable("LEDGER_UX_REVIEW") == "1";
     private static readonly bool Updated = Environment.GetEnvironmentVariable("LEDGER_UX_BASELINE") != "1";
     private static readonly bool Round2 = Updated && Environment.GetEnvironmentVariable("LEDGER_UX_ROUND") != "1";
@@ -32,15 +33,24 @@ internal static partial class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        if (BackgroundReview)
+        {
+            var log = Environment.GetEnvironmentVariable("LEDGER_BACKGROUND_LOG") ?? throw new InvalidOperationException("Background log required.");
+            var writer = new StreamWriter(log) { AutoFlush = true }; Console.SetOut(writer); Console.SetError(writer);
+            AssertIsolatedDesktop();
+            if (args.Length != 2 || args[1] is not ("--visual" or "--savings" or "--core-background"))
+                throw new InvalidOperationException("Only control-based visual and savings journeys are allowed in background mode.");
+        }
         if (args.Length is < 1 or > 2) { Console.Error.WriteLine("Pass the published application executable, optionally --journeys."); return 2; }
         executable = Path.GetFullPath(args[0]);
-        folder = Path.GetFullPath(Path.Combine("artifacts", "windows-ui-" + DateTime.Now.ToString("yyyyMMdd-HHmmss")));
+        folder = Path.GetFullPath(Path.Combine("artifacts", "windows-ui-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Environment.ProcessId));
         Directory.CreateDirectory(folder);
         Console.WriteLine("Evidence: " + folder);
         try
         {
             if (args.Length == 2 && args[1] == "--locations") { LocationJourney(); return 0; }
             if (args.Length == 2 && args[1] == "--store") { StoreScreenshots(); return 0; }
+            if (args.Length == 2 && args[1] == "--core-background") { if (!BackgroundReview) throw new InvalidOperationException("Requires isolated desktop."); BackgroundCore(); return 0; }
             if (args.Length == 2 && args[1] == "--journeys") { Journeys(); return 0; }
             if (args.Length == 2 && args[1] == "--dues")
             {
@@ -60,6 +70,7 @@ internal static partial class Program
             }
             if (args.Length == 2 && args[1] == "--files") { FileRecovery(); return 0; }
             if (args.Length == 2 && args[1] == "--savings") { SavingsJourney(); return 0; }
+            if (args.Length == 2 && args[1] == "--visual") { VisualReview(); return 0; }
             Launch();
             Fill("SocietyInput", "UI Test Housing Society"); Fill("UsernameInput", "admin");
             Fill("PasswordInput", AdminPassword); Fill("ConfirmPasswordInput", AdminPassword);
@@ -151,13 +162,19 @@ internal static partial class Program
         Tab("Members"); SelectRow("MembersGrid", "0012");
         var row = Id("MembersGrid").FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.DataItem))
             .Cast<AutomationElement>().Single();
+        if (BackgroundReview) Click("View details");
+        else
+        {
         SetForegroundWindow(new IntPtr(Window().Current.NativeWindowHandle));
         var bounds = row.Current.BoundingRectangle;
         SetCursorPos((int)bounds.Left + 70, (int)(bounds.Top + bounds.Height / 2));
         mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero);
         mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero);
+        }
         var details = Window("Member details");
-        Check(Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"DetailsHeading")).Current.Name.Contains("0012",StringComparison.Ordinal), "Double-clicking a member opens that member's details");
+        var identifier = details.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "DetailsIdentifier"))
+            ?? Find(details, new PropertyCondition(AutomationElement.AutomationIdProperty, "DetailsHeading"));
+        Check(identifier.Current.Name.Contains("0012",StringComparison.Ordinal), BackgroundReview ? "View details opens the chosen member through control invocation" : "Double-clicking a member opens that member's details");
         Check(Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"DetailsDuesSummary")).Current.Name.Contains("7,730.00",StringComparison.Ordinal), "Member details include posted membership balances");
         Check(((GridPattern)Find(details,new PropertyCondition(AutomationElement.AutomationIdProperty,"MemberDuesGrid")).GetCurrentPattern(GridPattern.Pattern)).Current.RowCount > 1, "Member details show past and unposted dues periods");
         ((SelectionItemPattern)Named(details,"Loans",ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
@@ -174,6 +191,8 @@ internal static partial class Program
         Check(Id("MemberHeading").Current.Name == "Asha S. Shah" &&
             ((SelectionPattern)Id("MemberChoice").GetCurrentPattern(SelectionPattern.Pattern)).Current.GetSelection().Single().Current.Name.Contains("0012", StringComparison.Ordinal),
             "Member details open dues with the correct member selected");
+        Check(Id("TermsText").Current.Name.Contains("Anniversary",StringComparison.Ordinal), "Member details open dues with the correct member and billing basis selected");
+        if (BackgroundReview) { Console.WriteLine("UNTESTED: Physical double-click and Enter navigation in background mode."); return; }
         Tab("Members"); SelectRow("MembersGrid", "0012"); Id("MembersGrid").SetFocus();
         System.Windows.Forms.SendKeys.SendWait("{ENTER}");
         Check(Window("Member details") != null, "Enter opens member details from the register");
@@ -205,7 +224,7 @@ internal static partial class Program
         var totals = Find(Window("Cooperative Ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
         Check(totals.Contains("395.68", StringComparison.Ordinal) && totals.Contains("4,500.00", StringComparison.Ordinal), "Partial installment stays open with unpaid interest and overdue balance");
         Pay("15 March 2026", "14500", "extra"); Click("Post monthly interest", "Cooperative Ledger");
-        FormFill("Post loan interest", "Close through month end", "31 March 2026"); Click("Post interest", "Post loan interest");
+        FormFill("Post loan interest", "Close through month end", "31 March 2026"); ConfirmInterestReceipts(); Click("Post interest", "Post loan interest");
         Wait(() => Query("SELECT COUNT(*) FROM loan_entries WHERE json_extract(payload,'$.Kind')=0 AND json_extract(payload,'$.Date')='2026-03-31'") == "1", "March interest committed");
         FormFill("Cooperative Ledger", "Loan balances as of", "2 April 2026"); Click("Refresh loan balances", "Cooperative Ledger");
         totals = Find(Window("Cooperative Ledger"), new PropertyCondition(AutomationElement.AutomationIdProperty, "LoanTotals")).Current.Name;
@@ -315,16 +334,38 @@ internal static partial class Program
         Capture("06-yearly-history"); Click("Close", "Year and past dues");
         Capture("04-membership-dues");
     }
+    private static void ConfirmInterestReceipts()
+    {
+        var checkbox = Window("Post loan interest").FindFirst(TreeScope.Descendants, new AndCondition(
+            new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.CheckBox),
+            new PropertyCondition(AutomationElement.NameProperty, "I have entered all receipts through the chosen month.")));
+        if (checkbox is null) return; // Archived baseline predates this UI safeguard.
+        Trace("Confirm all receipts through the chosen month have been entered", true);
+        var toggle = (TogglePattern)checkbox.GetCurrentPattern(TogglePattern.Pattern);
+        if (toggle.Current.ToggleState != ToggleState.On) toggle.Toggle();
+    }
     private static void DuesStatus(string text) => Wait(() => Id("DuesStatus").Current.Name.Contains(text, StringComparison.Ordinal), "dues status " + text);
     private static void FormFill(string window, string name, string value)
     {
         Trace($"Enter {name} = {(name.Contains("password", StringComparison.OrdinalIgnoreCase) ? "[redacted]" : value)} in {window}");
+        if (BackgroundReview && BackgroundAction("set", window, name, value)) return;
         var field = Window(window).FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, name))
             .Cast<AutomationElement>().First(e => e.TryGetCurrentPattern(ValuePattern.Pattern, out _));
         ((ValuePattern)field.GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
     }
     private static void FormChoice(string window, string name, int index)
     {
+        if (BackgroundReview)
+        {
+            Trace($"Choose option {index} for {name} in {window} through control API");
+            if (BackgroundAction("choice", window, name, index.ToString())) return;
+            var choice = Named(Window(window), name, ControlType.ComboBox);
+            ((ExpandCollapsePattern)choice.GetCurrentPattern(ExpandCollapsePattern.Pattern)).Expand();
+            var items = choice.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.ListItem)).Cast<AutomationElement>().ToArray();
+            ((SelectionItemPattern)items[index].GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+            ((ExpandCollapsePattern)choice.GetCurrentPattern(ExpandCollapsePattern.Pattern)).Collapse();
+            return;
+        }
         Trace($"Choose option {index} for {name} in {window}");
         var combo = Named(Window(window), name, ControlType.ComboBox); combo.SetFocus();
         System.Windows.Forms.SendKeys.SendWait("{HOME}" + string.Concat(Enumerable.Repeat("{DOWN}", index)));
@@ -376,6 +417,7 @@ internal static partial class Program
     {
         if (id == "PeriodDate") OpenBillingTools();
         Trace($"Enter {id} = {(id.Contains("Password") || id.Contains("Confirm") ? "[redacted]" : value)}");
+        if (BackgroundReview && BackgroundAction("set", "Cooperative Ledger", id, value, true)) return;
         ((ValuePattern)Id(id).GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
     }
     private static void OpenBillingTools()
@@ -388,7 +430,26 @@ internal static partial class Program
     {
         if (window == "Cooperative Ledger" && name is "Add fee policy" or "Membership dates" or "Year and past dues") OpenBillingTools();
         Trace($"Click {name} in {window}", true);
+        if (BackgroundReview && BackgroundAction("invoke", window, name))
+        {
+            Thread.Sleep(150);
+            if (name == "Cancel" && window != "Cooperative Ledger")
+            {
+                Wait(() => !Windows().Any(w => w.Current.Name == window) || Windows().Any(w => w.Current.Name == "Unsaved changes"), "cancel or discard confirmation");
+                if (Windows().Any(w => w.Current.Name == "Unsaved changes")) Click("Yes", "Unsaved changes");
+                Wait(() => !Windows().Any(w => w.Current.Name == window), "cancelled form closes");
+            }
+            return;
+        }
         var button = Named(Window(window), name, ControlType.Button);
+        if (BackgroundReview)
+        {
+            var handle = new IntPtr(button.Current.NativeWindowHandle);
+            if (handle == IntPtr.Zero) throw new InvalidOperationException("Native background button has no window handle: " + name);
+            PostMessage(handle, 0x00F5, IntPtr.Zero, IntPtr.Zero); // BM_CLICK to this isolated native control only.
+            Thread.Sleep(150);
+            return;
+        }
         var action = Task.Run(() => ((InvokePattern)button.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
         if (action.Wait(TimeSpan.FromSeconds(3))) action.GetAwaiter().GetResult(); // A modal may keep the provider invocation open.
         if (name == "OK" && window == "Choose a new filename")
@@ -405,9 +466,14 @@ internal static partial class Program
     private static void Tab(string name)
     {
         Trace("Navigate to " + name);
+        if (BackgroundReview && BackgroundAction("tab", "Cooperative Ledger", name)) return;
         ((SelectionItemPattern)Named(Window(), name, ControlType.TabItem).GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
     }
-    private static void Status(string text) => Wait(() => Id("StatusText").Current.Name.Contains(text, StringComparison.Ordinal), "status " + text);
+    private static void Status(string text) => Wait(() =>
+    {
+        var feedback = Window().FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "AccessFeedback"));
+        return (feedback ?? Id("StatusText")).Current.Name.Contains(text, StringComparison.Ordinal);
+    }, "status " + text);
     private static void SelectRow(string grid, string text)
     {
         Trace($"Select {text} in {grid}");
@@ -420,6 +486,7 @@ internal static partial class Program
     private static void SaveDialog(string title, string filename) => FileDialog(title, filename, "Save");
     private static void FileDialog(string title, string filename, string action)
     {
+        if (BackgroundReview) throw new InvalidOperationException("Native file entry is not driven in background review.");
         var dialog = Window(title);
         var edits = dialog.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Edit)).Cast<AutomationElement>().ToArray();
         File.WriteAllLines(Path.Combine(folder, "file-dialog-fields.txt"), edits.Select(e => $"id={e.Current.AutomationId}, name={e.Current.Name}"));
@@ -440,7 +507,22 @@ internal static partial class Program
         Fill("UsernameInput", username); Fill("PasswordInput", password); Click("Sign in"); Status("Signed in.");
     }
     private static void PasswordDialog(string name, string value)
-        => ((ValuePattern)Named(Window("Change my password"), name, ControlType.Edit).GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
+    {
+        if (BackgroundReview && BackgroundAction("set", "Change my password", name, value)) return;
+        ((ValuePattern)Named(Window("Change my password"), name, ControlType.Edit).GetCurrentPattern(ValuePattern.Pattern)).SetValue(value);
+    }
+    private static bool BackgroundAction(string kind, string window, string target, string value = "", bool byId = false)
+    {
+        using var pipe = new System.IO.Pipes.NamedPipeClientStream(".", "ledger-review-capture-" + process.Id, System.IO.Pipes.PipeDirection.InOut);
+        pipe.Connect(5000);
+        using var writer = new StreamWriter(pipe, leaveOpen: true) { AutoFlush = true };
+        using var reader = new StreamReader(pipe, leaveOpen: true);
+        writer.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { Kind = kind, Window = window, Target = target, Value = value, ById = byId }));
+        var result = reader.ReadLine();
+        if (result == "native") return false;
+        if (result != "done") throw new InvalidOperationException(result);
+        return true;
+    }
     private static void CloseApp()
     {
         ((WindowPattern)Window().GetCurrentPattern(WindowPattern.Pattern)).Close();
@@ -504,19 +586,46 @@ internal static partial class Program
             }
         }
     }
-    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr handle);
-    [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
-    [DllImport("user32.dll")] private static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+    [DllImport("user32.dll", EntryPoint="SetForegroundWindow")] private static extern bool NativeSetForegroundWindow(IntPtr handle);
+    [DllImport("user32.dll", EntryPoint="SetCursorPos")] private static extern bool NativeSetCursorPos(int x, int y);
+    [DllImport("user32.dll", EntryPoint="mouse_event")] private static extern void NativeMouseEvent(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+    private static bool SetForegroundWindow(IntPtr handle) => !BackgroundReview && NativeSetForegroundWindow(handle);
+    private static bool SetCursorPos(int x, int y) => !BackgroundReview && NativeSetCursorPos(x, y);
+    private static void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra)
+    { if (BackgroundReview) throw new InvalidOperationException("Mouse injection is disabled."); NativeMouseEvent(flags, dx, dy, data, extra); }
+    [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+    [DllImport("kernel32.dll")] private static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll")] private static extern IntPtr GetThreadDesktop(uint thread);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] private static extern bool GetUserObjectInformation(IntPtr handle, int index, System.Text.StringBuilder text, int length, out int needed);
+    private static void AssertIsolatedDesktop()
+    {
+        var name = new System.Text.StringBuilder(256);
+        if (!GetUserObjectInformation(GetThreadDesktop(GetCurrentThreadId()), 2, name, 512, out _) || !name.ToString().StartsWith("LedgerReview_", StringComparison.Ordinal))
+            throw new InvalidOperationException("Background review refuses to run on the user's desktop.");
+        Console.WriteLine("Background desktop verified: " + name + ". No global input injection.");
+    }
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr handle, out Rect rect);
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
-    private static void Capture(string name)
+    private static void Capture(string name, string? window = null)
     {
-        var handle = new IntPtr(Windows().Last(w => w.Current.ControlType == ControlType.Window && w.TryGetCurrentPattern(WindowPattern.Pattern, out _)).Current.NativeWindowHandle);
-        SetForegroundWindow(handle); Thread.Sleep(200); GetWindowRect(handle, out var r);
-        SetCursorPos(r.Left + 20, r.Top + 20); Thread.Sleep(200);
+        var handle = new IntPtr((window is null ? Windows().Last(w => w.Current.ControlType == ControlType.Window && w.TryGetCurrentPattern(WindowPattern.Pattern, out _)) : Window(window)).Current.NativeWindowHandle);
+        if (BackgroundReview)
+        {
+            using var pipe = new System.IO.Pipes.NamedPipeClientStream(".", "ledger-review-capture-" + process.Id, System.IO.Pipes.PipeDirection.InOut);
+            pipe.Connect(5000);
+            using var writer = new StreamWriter(pipe, leaveOpen: true) { AutoFlush = true };
+            using var reader = new StreamReader(pipe, leaveOpen: true);
+            writer.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { Handle = handle.ToInt64(), Path = Path.Combine(folder, name + ".png") }));
+            var result = reader.ReadLine();
+            if (result == "rendered") return;
+            if (result != "native") throw new InvalidOperationException(result);
+        }
+        Thread.Sleep(150); GetWindowRect(handle, out var r);
         using var bitmap = new Bitmap(r.Right - r.Left, r.Bottom - r.Top);
         using var graphics = Graphics.FromImage(bitmap);
-        graphics.CopyFromScreen(r.Left, r.Top, 0, 0, bitmap.Size);
+        var dc = graphics.GetHdc();
+        try { if (!PrintWindow(handle, dc, 2)) throw new InvalidOperationException("Window rendering failed."); }
+        finally { graphics.ReleaseHdc(dc); }
         bitmap.Save(Path.Combine(folder, name + ".png"), ImageFormat.Png);
     }
 }

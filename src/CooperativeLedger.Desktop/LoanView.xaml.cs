@@ -36,6 +36,10 @@ public partial class LoanView : UserControl
         LoansGrid.SelectedItem = rows.FirstOrDefault(row => row.Loan.Id == selected);
         LoanCount.Text = $"{rows.Length} recorded disbursements";
         EmptyLoans.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyLoans.Text = ledger.SearchLoans(session).Count == 0
+            ? ledger.SearchMembers(session).Count == 0 ? "No loans yet. Add a member in Members, then choose Record disbursed loan."
+                : "No loans yet. Choose Record disbursed loan to enter an approved disbursement."
+            : "No loans match this view. Clear Find loan or change Show to All loans.";
         LoanStatus.Text = "";
     }
     private void Search_Changed(object sender, TextChangedEventArgs e) { if (IsLoaded) Execute(Refresh); }
@@ -83,6 +87,7 @@ public partial class LoanView : UserControl
     private void OpenLoan(LoanListItem row)
     {
         var detail = new LoanDetailView(ledger, session, row, balanceDates.GetValueOrDefault(row.Loan.Id, LedgerForm.Required(RegisterDate)));
+        detail.EntryRecorded += () => LoanStatus.Text = "";
         DetailHost.Content = detail; RegisterPanel.Visibility = Visibility.Collapsed; DetailPanel.Visibility = Visibility.Visible;
         LoanStatus.Text = "";
     }

@@ -35,7 +35,7 @@
       <DataGridTextColumn Header="Amount INR" Binding="{Binding Amount, StringFormat=N2}" Width="130"/>
       <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="*"/>
      </DataGrid.Columns></DataGrid>
-     <TextBlock x:Name="SavingsAllocationText" Grid.Row="1" TextWrapping="Wrap" Margin="0,8,0,0" MaxHeight="70"/>
+     <ScrollViewer Grid.Row="1" MaxHeight="100" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"><TextBlock x:Name="SavingsAllocationText" TextWrapping="Wrap"/></ScrollViewer>
     </Grid></TabItem>
     <TabItem Header="Monthly contributions"><Grid Margin="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
      <TextBlock Text="Deposits pay the oldest unpaid month first, then future months. Withdrawals do not reopen paid contributions. Pending contributions are not part of the account balance." TextWrapping="Wrap" Margin="0,0,0,10"/>

@@ -7,10 +7,10 @@
  </UserControl.Resources>
  <Grid Margin="0,18,0,0">
   <Grid.ColumnDefinitions><ColumnDefinition Width="215"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Grid.ColumnSpan="3" Margin="0,0,0,20"><Button DockPanel.Dock="Right" Content="Billing information" Click="BillingInfo_Click" VerticalAlignment="Top"/><StackPanel><TextBlock Text="Membership dues" FontFamily="Georgia" FontSize="28"/><TextBlock Text="Find a member, review a period and record their payment." Foreground="{StaticResource Muted}" Margin="0,10,0,0"/></StackPanel></DockPanel>
 
-  <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="18">
+  <Border Grid.Row="1" Grid.RowSpan="2" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="18">
    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <TextBlock Text="Members" FontFamily="Georgia" FontSize="22"/>
     <StackPanel Grid.Row="1" Margin="0,8,0,12"><Label Content="Find member" Target="{Binding ElementName=MemberSearch}"/><TextBox x:Name="MemberSearch" AutomationProperties.Name="Find dues member" TextChanged="Search_Changed"/><TextBlock x:Name="MemberCount" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,6,0,0"/></StackPanel>
@@ -45,20 +45,28 @@
       <TextBlock x:Name="ActionHeading" Text="Choose a billing period" FontFamily="Georgia" FontSize="21"/>
       <Expander x:Name="BillingTools" Header="Billing period and settings" Margin="0,8,0,12"><WrapPanel Margin="0,8,0,0"><StackPanel Width="170" Margin="0,0,12,0"><Label Content="Date in billing period"/><DatePicker x:Name="PeriodDate" AutomationProperties.Name="Date in billing period" SelectedDateChanged="Period_Changed"/></StackPanel><Button Content="Membership dates" Click="Membership_Click" VerticalAlignment="Bottom"/><Button Content="Year and past dues" Click="History_Click" VerticalAlignment="Bottom"/><Button x:Name="FeeButton" Content="Add fee policy" Click="Fees_Click" VerticalAlignment="Bottom"><Button.ToolTip><TextBlock x:Name="FeeSummary" MaxWidth="400"/></Button.ToolTip></Button></WrapPanel></Expander>
       <TextBlock x:Name="FeeNotice" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8"/>
-      <StackPanel x:Name="ChargePanel"><WrapPanel><Button x:Name="CalculateButton" Content="Calculate charge" Click="Calculate_Click"/><Button x:Name="PostButton" Content="Post charge" Style="{StaticResource Primary}" Click="Post_Click"/></WrapPanel><TextBlock x:Name="QuoteText" Visibility="Collapsed" Margin="0,8,0,0"/></StackPanel>
+      <StackPanel x:Name="ChargePanel"><TextBlock x:Name="QuoteText" Visibility="Collapsed" Margin="0,0,0,10" FontWeight="SemiBold"/><WrapPanel><Button x:Name="CalculateButton" Content="Calculate charge" Click="Calculate_Click"/><Button x:Name="PostButton" Content="Post charge" Style="{StaticResource Primary}" Click="Post_Click"/></WrapPanel></StackPanel>
       <StackPanel x:Name="PaymentPanel" Visibility="Collapsed">
        <TextBlock x:Name="PaymentContext"/>
        <Grid Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel><Label Content="Amount received, INR" Target="{Binding ElementName=PaymentAmount}"/><TextBox x:Name="PaymentAmount" AutomationProperties.Name="Payment in INR"/></StackPanel><StackPanel Grid.Column="2"><Label Content="Receipt date"/><DatePicker x:Name="PaymentDate" AutomationProperties.Name="Payment date"/></StackPanel></Grid>
        <Label Content="Receipt reference, optional"/><TextBox x:Name="PaymentReference" AutomationProperties.Name="Receipt or reference"/>
        <TextBlock Text="Check the member, period and amount. Recording a payment saves a receipt; reversals are not available." FontSize="12" Foreground="{StaticResource Muted}" Margin="0,8,0,8"/>
-       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"><Button Content="Cancel payment" Click="CancelPayment_Click"/><Button x:Name="PaymentButton" Content="Record payment" Style="{StaticResource Primary}" Click="Payment_Click" Margin="0"/></StackPanel>
       </StackPanel>
       <TextBlock x:Name="ActionNotice"/>
      </StackPanel>
     </Border>
-    <TextBlock x:Name="DuesStatus" AutomationProperties.LiveSetting="Polite" Margin="0,10,0,8"/>
    </StackPanel>
    </Border>
   </ScrollViewer>
+  <StackPanel Grid.Row="2" Grid.Column="2">
+   <Border Visibility="{Binding ElementName=PaymentPanel, Path=Visibility}" Background="{StaticResource Paper}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="10,8">
+    <StackPanel>
+     <TextBlock x:Name="PaymentReview" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <WrapPanel Margin="0,4,0,6"><TextBlock FontSize="13"><Run Text="Entered INR "/><Run Text="{Binding ElementName=PaymentAmount, Path=Text}"/></TextBlock><TextBlock FontSize="13" Margin="14,0,0,0"><Run Text="Receipt date "/><Run Text="{Binding ElementName=PaymentDate, Path=Text}"/></TextBlock></WrapPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Content="Cancel payment" Click="CancelPayment_Click"/><Button x:Name="PaymentButton" Content="Record payment" Style="{StaticResource Primary}" Click="Payment_Click" Margin="0"/></StackPanel>
+    </StackPanel>
+   </Border>
+   <TextBlock x:Name="DuesStatus" AutomationProperties.LiveSetting="Polite" Margin="0,6,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
  </Grid>
 </UserControl>

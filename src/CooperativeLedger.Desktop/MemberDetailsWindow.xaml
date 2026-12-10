@@ -2,10 +2,16 @@
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="Member details" Width="1120" Height="780" MinWidth="980" MinHeight="660" Language="en-IN"
  WindowStartupLocation="CenterOwner" Style="{StaticResource {x:Type Window}}">
- <Grid Margin="24">
+ <Window.Resources>
+  <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="8,12"/></Style>
+  <Style x:Key="AmountCell" TargetType="TextBlock"><Setter Property="TextAlignment" Value="Right"/><Setter Property="HorizontalAlignment" Value="Right"/></Style>
+  <Style x:Key="LoanReferenceCell" TargetType="TextBlock"><Setter Property="TextWrapping" Value="NoWrap"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="ToolTip" Value="{Binding Reference}"/></Style>
+ </Window.Resources>
+ <Grid Margin="20">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <StackPanel>
-   <TextBlock x:Name="DetailsHeading" FontFamily="Georgia" FontSize="25" Margin="0,0,0,6" TextWrapping="Wrap"/>
+   <TextBlock x:Name="DetailsHeading" FontFamily="Georgia" FontSize="22" Margin="0,0,0,4" TextWrapping="Wrap"/>
+   <TextBlock x:Name="DetailsIdentifier" FontWeight="Bold" FontSize="13" Margin="0,0,0,6"/>
    <TextBlock x:Name="DetailsMembership" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
    <TextBlock x:Name="DetailsDuesSummary" FontWeight="Bold" TextWrapping="Wrap"/>
    <TextBlock x:Name="DetailsLoanSummary" TextWrapping="Wrap" Margin="0,6,0,0"/>
@@ -21,13 +27,13 @@
      <TextBlock x:Name="DetailsUnposted" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
      <DataGrid x:Name="MemberDuesGrid" Grid.Row="1" AutomationProperties.Name="This member's dues">
       <DataGrid.Columns>
-       <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="235"/>
-       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
-       <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=dd MMM yyyy}" Width="115"/>
-       <DataGridTextColumn Header="Charge INR" Binding="{Binding Charge, StringFormat=N2}" Width="*"/>
-       <DataGridTextColumn Header="Paid INR" Binding="{Binding Paid, StringFormat=N2}" Width="*"/>
-       <DataGridTextColumn Header="Outstanding INR" Binding="{Binding Outstanding, StringFormat=N2}" Width="*"/>
-       <DataGridTextColumn Header="Overdue INR" Binding="{Binding Overdue, StringFormat=N2}" Width="*"/>
+       <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="220"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="105"/>
+       <DataGridTextColumn Header="Due" Binding="{Binding DueDate, StringFormat=dd MMM yyyy}" Width="112"/>
+       <DataGridTextColumn Header="Charge INR" Binding="{Binding Charge, StringFormat=N2}" Width="*" MinWidth="110" ElementStyle="{StaticResource AmountCell}"/>
+       <DataGridTextColumn Header="Paid INR" Binding="{Binding Paid, StringFormat=N2}" Width="*" MinWidth="100" ElementStyle="{StaticResource AmountCell}"/>
+       <DataGridTextColumn Header="Unpaid INR" Binding="{Binding Outstanding, StringFormat=N2}" Width="*" MinWidth="110" ElementStyle="{StaticResource AmountCell}"/>
+       <DataGridTextColumn Header="Overdue INR" Binding="{Binding Overdue, StringFormat=N2}" Width="*" MinWidth="110" ElementStyle="{StaticResource AmountCell}"/>
       </DataGrid.Columns>
      </DataGrid>
      <Button Grid.Row="2" Content="Open membership dues" Click="Dues_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
@@ -36,19 +42,19 @@
    <TabItem Header="Loans">
     <Grid Margin="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <TextBlock x:Name="MemberLoansHint" Text="Balances use posted records. Unposted interest is excluded. Select a loan to see its terms." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,10"/>
-     <DataGrid x:Name="MemberLoansGrid" Grid.Row="1" AutomationProperties.Name="This member's loans" SelectionChanged="Loan_Changed" MouseDoubleClick="Loan_DoubleClick">
+     <DataGrid x:Name="MemberLoansGrid" Grid.Row="1" MinHeight="120" AutomationProperties.Name="This member's loans" SelectionChanged="Loan_Changed" MouseDoubleClick="Loan_DoubleClick">
       <DataGrid.Columns>
-       <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="110"/>
+       <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="150" ElementStyle="{StaticResource LoanReferenceCell}"/>
        <DataGridTextColumn Header="Original INR" Binding="{Binding OriginalPrincipal, StringFormat=N2}" Width="115"/>
        <DataGridTextColumn Header="Rate %" Binding="{Binding AnnualRatePercent}" Width="75"/>
        <DataGridTextColumn Header="Principal INR" Binding="{Binding Principal, StringFormat=N2}" Width="115"/>
        <DataGridTextColumn Header="Interest INR" Binding="{Binding PostedInterest, StringFormat=N2}" Width="110"/>
        <DataGridTextColumn Header="Overdue INR" Binding="{Binding Overdue, StringFormat=N2}" Width="110"/>
-       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="180"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="140"/>
       </DataGrid.Columns>
      </DataGrid>
-     <ScrollViewer Grid.Row="2" MaxHeight="110" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0"><TextBlock x:Name="MemberLoanTerms" TextWrapping="Wrap"/></ScrollViewer>
-     <Button x:Name="OpenMemberLoan" Grid.Row="3" Content="Open selected loan" Click="Loan_Click" HorizontalAlignment="Left" Margin="0,12,0,0" IsEnabled="False"/>
+     <Expander Grid.Row="2" Header="Selected loan terms and notes" Margin="0,8,0,0"><ScrollViewer MaxHeight="100" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"><TextBlock x:Name="MemberLoanTerms" TextWrapping="Wrap"/></ScrollViewer></Expander>
+     <DockPanel Grid.Row="3" Margin="0,8,0,0"><Button x:Name="OpenMemberLoan" Content="Open selected loan" Click="Loan_Click" DockPanel.Dock="Right" IsEnabled="False"/><TextBlock x:Name="SelectedLoanReference" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12" Margin="0,0,12,0"/></DockPanel>
     </Grid>
    </TabItem>
    <TabItem Header="Savings">

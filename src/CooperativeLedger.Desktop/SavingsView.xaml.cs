@@ -123,8 +123,9 @@ public partial class SavingsView : UserControl
     {
         if (SavingsAllocationText is null) return;
         SavingsAllocationText.Text = SavingsTransactions.SelectedItem is SavingsTransaction entry
-            ? entry.Allocations.Count == 0 ? "No contribution allocation. Withdrawals do not reopen contributions."
-                : string.Join(" · ", entry.Allocations.Select(a => $"{a.Month:MMM yyyy}: INR {a.AmountPaise / 100m:N2}")) : "Select a deposit to see the months it paid.";
+            ? $"{entry.Kind} INR {entry.Amount:N2} on {entry.Date:dd MMM yyyy}. " + (entry.Allocations.Count == 0 ? "No contribution allocation. Withdrawals do not reopen contributions."
+                : string.Join(" · ", entry.Allocations.Select(a => $"{a.Month:MMM yyyy}: INR {a.AmountPaise / 100m:N2}"))) : "Select a deposit to see the months it paid.";
+        if (SavingsTransactions.SelectedItem is not null) Dispatcher.BeginInvoke(() => SavingsAllocationText.BringIntoView());
     }
     private void Execute(Action action)
     {
